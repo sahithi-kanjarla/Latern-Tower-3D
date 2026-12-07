@@ -175,7 +175,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .lchip{display:none!important}.forestWrap{height:min(42vh,420px)!important}
 
 /* calendar view: smaller title, glass calendar button and date picker */
-#mainUI h1{font-size:clamp(17px,1.55vw,22px)}#mainUI .eyebrow{font-size:9px;margin-bottom:5px}#mainUI .sub{font-size:12px;margin-top:3px}#mainUI .title{border-left-width:2px;padding-left:10px}
+#mainUI .title{pointer-events:auto;cursor:pointer}#mainUI .title:hover h1{color:#ffd98a}#mainUI h1{transition:color .2s;font-size:clamp(17px,1.55vw,22px)}#mainUI .eyebrow{font-size:9px;margin-bottom:5px}#mainUI .sub{font-size:12px;margin-top:3px}#mainUI .title{border-left-width:2px;padding-left:10px}
 .tonight{background:rgba(20,16,56,.62)!important;border:1.5px solid rgba(242,196,109,.7)!important;color:#f6eedd!important;backdrop-filter:blur(12px);gap:10px!important;padding:0 8px 0 16px!important;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .tonight span{background:linear-gradient(180deg,#ffd978,#f4b244)!important;color:#2a1a08!important;font-size:15px!important;width:32px!important;height:32px!important}
 .cal{position:fixed;right:max(18px,3vw);bottom:calc(max(18px,2.6vw) + 66px);width:min(318px,calc(100vw - 36px));padding:16px 16px 14px;border-radius:20px;background:rgba(16,12,46,.86);border:1px solid rgba(242,196,109,.32);backdrop-filter:blur(16px);box-shadow:0 24px 60px rgba(0,0,0,.5);color:#f4ecdc;opacity:0;transform:translateY(10px) scale(.98);transform-origin:bottom right;transition:opacity .22s,transform .22s;pointer-events:none;z-index:20}
@@ -202,6 +202,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .letter .media img{display:block!important;width:100%;border:9px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.2);margin:4px 0 16px;transform:rotate(-1.2deg)}
 .letter .media.vid iframe,.letter .media.vid video{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000;box-shadow:0 8px 20px rgba(0,0,0,.25);margin:4px 0 16px}
 .letter .media .novid{padding:30px;text-align:center;color:#7d778a;border:1.5px dashed #cfc3a5;border-radius:10px;margin-bottom:14px}
+.fortune{position:relative;margin:10px 6px 20px;padding:18px 22px 14px;background:#fffdf7;border-radius:2px;box-shadow:0 10px 24px rgba(90,40,10,.22),inset 0 0 0 1px rgba(180,40,50,.15);text-align:center;transform:rotate(-1.4deg)}.fortune:before,.fortune:after{content:"";position:absolute;top:0;bottom:0;width:10px;background:repeating-linear-gradient(#fbf5e6 0 4px,transparent 4px 8px)}.fortune:before{left:-5px}.fortune:after{right:-5px}.fortune .fk{font:700 10px "Zen Maru Gothic",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#b3242f;opacity:.8}.fortune .fs{font:700 24px/1.25 "Shippori Mincho",Georgia,serif;color:#b3242f;margin:8px 0 10px}.fortune .fn{font:600 12px "Zen Maru Gothic",sans-serif;color:#8a7d62;letter-spacing:.06em}
 .ticket{position:relative;margin:6px 0 18px;padding:22px 20px 18px;border-radius:14px;background:linear-gradient(135deg,#ffe3a0,#f4b244 60%,#e89a2c);color:#3a2208;box-shadow:0 10px 26px rgba(160,90,10,.35);text-align:center;overflow:hidden}
 .ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:#fbf5e6;transform:translateY(-50%)}.ticket:before{left:-11px}.ticket:after{right:-11px}
 .ticket .tk1{font:700 11px "Zen Maru Gothic",sans-serif;letter-spacing:.24em;text-transform:uppercase;opacity:.75}
@@ -217,6 +218,18 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .drawer input[type=url]{width:100%;font:16px "Zen Maru Gothic",sans-serif;color:var(--ink);background:#0c1331;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:10px 12px}
 .gideas{font-size:13px;line-height:1.5;color:#c9c2e6;background:rgba(242,196,109,.08);border:1px solid rgba(242,196,109,.25);border-radius:10px;padding:10px 12px;margin-top:8px}
 .hint2{display:block;font-size:12px;color:#9a93bf;margin-top:4px}
+
+.seg.rooms button{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:6px 6px 8px;min-height:0;font-size:12px}
+.seg.rooms button[aria-pressed=true]{background:#0c1331;color:var(--ink);box-shadow:0 0 0 2px var(--amber)}
+.rsw{display:block;height:54px;border-radius:7px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.rsw:after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:var(--fl)}
+.rsw:before{content:"";position:absolute;left:0;right:0;bottom:30%;height:12%;background:var(--wn)}
+.r-any{background:conic-gradient(from 30deg,#8e2330,#a06a3e,#ece7dd,#1b2752,#e98a9a,#8e2330)}.r-any:after,.r-any:before{display:none}
+.r-hearth{background:radial-gradient(circle,rgba(242,205,140,.7) 1.2px,transparent 2px) 0 0/9px 9px,#8e2330;--wn:#5e3b23;--fl:repeating-linear-gradient(#8a5a36 0 5px,#6f4527 5px 6px)}
+.r-cabin{background:repeating-linear-gradient(#a06a3e 0 6px,#7a4a2a 6px 9px,#4a2c18 9px 10px);--wn:#3b2416;--fl:repeating-linear-gradient(#8a5a36 0 5px,#6f4527 5px 6px)}
+.r-nordic{background:repeating-linear-gradient(90deg,#ece7dd 0 8px,#d9d2c4 8px 9px);--wn:#d8d0c2;--fl:repeating-linear-gradient(#d9c4a3 0 5px,#c2ab86 5px 6px)}
+.r-library{background:linear-gradient(90deg,transparent 72%,#8e1f2c 72% 76%,#2f5a46 76% 80%,#d9b26a 80% 84%,#1e3a6b 84% 89%,#e9dcc0 89% 93%,#4a2c1a 93%),radial-gradient(circle,rgba(232,196,120,.8) 1px,transparent 1.6px) 0 0/8px 8px,#1b2752;--wn:#3a2416;--fl:repeating-linear-gradient(#8a5a36 0 5px,#6f4527 5px 6px)}
+.r-candy{background:repeating-linear-gradient(60deg,#f7e9e4 0 6px,#d0404f 6px 9px);--wn:#f2e6dc;--fl:repeating-conic-gradient(#c93a4a 0 25%,#f4e6dc 0 50%) 0 0/10px 10px}
 </style>
 </head>
 <body>
@@ -224,7 +237,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 <div class="veil"></div>
 <div class="ui" id="mainUI">
   <div class="top">
-    <div class="title"><div class="eyebrow">An advent calendar</div><h1>The Lantern Tower</h1><div class="sub" id="sub"></div></div>
+    <div class="title" id="titleHome" role="link" tabindex="0" title="Back to the start"><div class="eyebrow">An advent calendar</div><h1>The Lantern Tower</h1><div class="sub" id="sub"></div></div>
     <div class="tr"><button class="pill main mkTop" id="mkTop">Make your own</button><button class="round" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button></div>
   </div>
   <div class="hint" id="hint">Drag to walk around the tower. Tap any door to step inside.</div>
@@ -271,14 +284,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   <span class="lbl">Door</span>
   <div class="days" id="days"></div>
   <span class="lbl">What waits inside</span>
-  <div class="seg" id="kinds"><button data-k="Letter" aria-pressed="true">Letter</button><button data-k="Gift" aria-pressed="false">Gift box</button><button data-k="Photo" aria-pressed="false">Picture</button><button data-k="Video" aria-pressed="false">Video</button></div>
+  <div class="seg" id="kinds"><button data-k="Letter" aria-pressed="true">Letter</button><button data-k="Gift" aria-pressed="false">Fortune cookie</button><button data-k="Photo" aria-pressed="false">Picture</button><button data-k="Video" aria-pressed="false">Video</button></div>
   <span class="lbl">Room style</span>
-  <div class="seg rooms" id="rooms"><button data-r="" aria-pressed="true">Surprise</button><button data-r="hearth" aria-pressed="false">Hearth</button><button data-r="cabin" aria-pressed="false">Log cabin</button><button data-r="nordic" aria-pressed="false">Nordic</button><button data-r="library" aria-pressed="false">Library</button><button data-r="candy" aria-pressed="false">Candy</button></div>
+  <div class="seg rooms" id="rooms"><button data-r="" aria-pressed="true"><i class="rsw r-any"></i>Surprise</button><button data-r="hearth" aria-pressed="false"><i class="rsw r-hearth"></i>Hearth</button><button data-r="cabin" aria-pressed="false"><i class="rsw r-cabin"></i>Log cabin</button><button data-r="nordic" aria-pressed="false"><i class="rsw r-nordic"></i>Nordic</button><button data-r="library" aria-pressed="false"><i class="rsw r-library"></i>Library</button><button data-r="candy" aria-pressed="false"><i class="rsw r-candy"></i>Candy</button></div>
   <label class="lbl" for="fT">Title</label><input type="text" id="fT">
   <label class="lbl" for="fB">Message</label><textarea id="fB"></textarea><small class="hint2">Long letters turn into pages by themselves. To choose where a page ends, type --- on its own line.</small>
   <div id="xLink"><label class="lbl" for="fLink" id="fLinkL">Link</label><input type="url" id="fLink" placeholder="https://"></div>
   <div id="xCode"><label class="lbl" for="fCode">Gift code (optional)</label><input type="text" id="fCode" placeholder="A gift card or voucher code"></div>
-  <div class="gideas" id="xIdeas">Gift ideas that fit in a box: a coupon like "Good for one breakfast in bed", a song or playlist link, an e-gift card code, concert or movie tickets, a recipe, or a clue to where a real present is hidden.</div>
+  <div class="gideas" id="xIdeas">A gift box opens and a fortune cookie floats out. When they break it, the title is the fortune on the slip and the message is written below it. Try a wish, a promise, or a clue to where a real present is hidden.</div>
   <div id="xVid"><span class="lbl">Or a video file (gift file only)</span><div class="photo"><label class="pill" for="fVid">Choose video<input type="file" id="fVid" accept="video/*"></label><small id="fVidN"></small><button class="pill" id="fVClr" style="display:none">Remove</button></div></div>
   <span class="lbl">Photo (optional)</span>
   <div class="photo"><label class="pill" for="fImg">Choose photo<input type="file" id="fImg" accept="image/*"></label><img id="fPrev" alt="Chosen photo"><button class="pill" id="fClr" style="display:none">Remove</button></div>
@@ -1032,8 +1045,12 @@ function buildCenter(d){const c=content[d-1],kind=centerOf(c),G=RP.center;G.clea
  if(kind==='Gift'){const box=new THREE.Group(),P=[[red,goldM],[green,red],[M(0x2f4f8a),goldM],[cream,red]][d%4];
   add(box,RB(.62,.5,.62,.03),paperMat(P[0]),0,.25,0);add(box,B(.64,.51,.1),satin(P[1]),0,.25,0,false);add(box,B(.1,.51,.64),satin(P[1]),0,.25,0,false);
   const lid=new THREE.Group();add(lid,RB(.68,.13,.68,.025),paperMat(P[0]),0,.065,0);add(lid,B(.7,.135,.11),satin(P[1]),0,.065,0,false);add(lid,B(.11,.135,.7),satin(P[1]),0,.065,0,false);[-1,1].forEach(s=>{const l=add(lid,new THREE.TorusGeometry(.1,.03,8,18),satin(P[1]),s*.09,.19,0,false);l.rotation.y=s*.5;l.rotation.z=s*.3;l.scale.y=.75});add(lid,S(.045,10),satin(P[1]),0,.16,0,false);lid.position.y=.5;box.add(lid);
-  const inner=glow(box,.1,0,.45,0,0);const star=add(box,new THREE.PlaneGeometry(.46,.3),new THREE.MeshBasicMaterial({map:canvasTex(320,210,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#ffe7a8');gr.addColorStop(.6,'#f4b244');gr.addColorStop(1,'#e08a20');g.fillStyle=gr;g.fillRect(0,0,w,h);g.strokeStyle='rgba(90,50,10,.55)';g.setLineDash([8,6]);g.lineWidth=3;g.strokeRect(12,12,w-24,h-24);g.fillStyle='#3a2208';g.font='700 15px sans-serif';g.textAlign='center';g.fillText('A  GIFT  FOR  YOU',w/2,70);g.font='italic 700 34px Georgia,serif';g.fillText(String(c.t||'').slice(0,16),w/2,125);g.fillStyle='rgba(255,255,255,.8)';for(let i=0;i<14;i++)g.fillRect(rnd()*w,rnd()*h,2,2)}),side:THREE.DoubleSide,transparent:true}),0,.2,0,false);star.visible=false;
-  box.position.set(.55,0,.55);box.rotation.y=-.35;G.add(box);Object.assign(centerState,{box,lid,inner,star,target:box});}
+  const inner=glow(box,.1,0,.45,0,0);const star=new THREE.Group(),ckM=new THREE.MeshStandardMaterial({color:0xdca35a,roughness:.55,metalness:.05,side:THREE.DoubleSide}),ckD=new THREE.MeshStandardMaterial({color:0xb87a36,roughness:.6,side:THREE.DoubleSide});
+  const halves=[-1,1].map(sd=>{const h=new THREE.Group(),sh=add(h,new THREE.SphereGeometry(.13,28,14,0,Math.PI,0,Math.PI*.62),ckM,0,0,0,false);sh.scale.set(1,.62,1.05);sh.rotation.set(Math.PI/2,0,sd*.5);
+   const rim=add(h,new THREE.TorusGeometry(.13,.012,6,28,Math.PI),ckD,0,0,0,false);rim.rotation.set(0,Math.PI/2,0);rim.scale.set(1,1,.62);rim.rotation.z=sd*.5;h.position.x=sd*.055;h.rotation.y=sd*.55;star.add(h);return h});
+  const slip=add(star,new THREE.PlaneGeometry(.2,.035),new THREE.MeshBasicMaterial({map:canvasTex(256,48,(g,w,h)=>{g.fillStyle='#fffdf6';g.fillRect(0,0,w,h);g.fillStyle='#b3242f';g.font='700 18px Georgia,serif';g.textAlign='center';g.fillText(String(c.t||'Good fortune').slice(0,26),w/2,30)}),side:THREE.DoubleSide}),0,-.04,.02,false);slip.rotation.x=-.3;
+  star.position.y=.2;star.visible=false;star.userData={halves,slip};
+  box.position.set(.55,0,.55);box.rotation.y=-.35;G.add(box);Object.assign(centerState,{box,lid,inner,star,target:box,cracked:false,ct:0});}
  else if(kind==='Photo'||kind==='Video'){const e=new THREE.Group(),wd=M(0x6b4528);[[-.32,.12],[.32,-.12]].forEach(([x,r])=>{const l=add(e,B(.05,1.55,.05),wd,x,.75,.1,false);l.rotation.z=r});const bl=add(e,B(.05,1.5,.05),wd,0,.72,-.25,false);bl.rotation.x=-.3;add(e,B(.8,.05,.1),wd,0,.72,.14,false);
   const tex=kind==='Video'?new THREE.CanvasTexture(videoPoster(c)):c.img?new THREE.TextureLoader().load(c.img,t=>{t.encoding=THREE.sRGBEncoding}):new THREE.CanvasTexture(painting(d));tex.encoding=THREE.sRGBEncoding;
   const fr=add(e,B(.86,.68,.05),goldM,0,1.1,.16,false);const pic=add(e,new THREE.PlaneGeometry(.76,.58),new THREE.MeshBasicMaterial({map:tex}),0,1.1,.19,false);
@@ -1046,11 +1063,11 @@ function buildCenter(d){const c=content[d-1],kind=centerOf(c),G=RP.center;G.clea
  G.traverse(o=>{if(o.isMesh)o.userData.cp=true});
  $('tap').textContent='Tap the gift to open it';$('tap').style.display=kind==='Gift'?'block':'none';
 }
-function openCenter(){const s=centerState;if(!s)return;if(s.opened){if(s.t>.5)showLetter(s.d,s.url);return}s.opened=true;s.t=0;$('tap').style.display='none';chime(true);
- const wp=new THREE.Vector3();s.target.getWorldPosition(wp);wp.y+=(s.kind==='Photo'||s.kind==='Video')?1.1:s.kind==='Gift'?.6:.35;if(s.kind==='Gift')setTimeout(()=>rburst(wp),250);
- const d=s.d;setTimeout(()=>showLetter(d,s.url),s.kind==='Gift'?1700:350)}
+function openCenter(){const s=centerState;if(!s)return;if(s.kind==='Gift'&&s.opened&&!s.cracked){if(s.t<1.2)return;s.cracked=true;s.ct=0;const wp=new THREE.Vector3();s.star.getWorldPosition(wp);rburst(wp);$('tap').style.display='none';setTimeout(()=>showLetter(s.d,s.url),900);return}if(s.opened){if(s.kind!=='Gift'||s.cracked)showLetter(s.d,s.url);return}s.opened=true;s.t=0;$('tap').style.display='none';chime(true);
+ const wp=new THREE.Vector3();s.target.getWorldPosition(wp);wp.y+=(s.kind==='Photo'||s.kind==='Video')?1.1:s.kind==='Gift'?.6:.35;if(s.kind==='Gift'){setTimeout(()=>rburst(wp),250);setTimeout(()=>{if(centerState===s&&!s.cracked){$('tap').textContent='Tap the fortune cookie to break it';$('tap').style.display='block'}},1300);return}
+ const d=s.d;setTimeout(()=>showLetter(d,s.url),350)}
 function tickCenter(dt,t){const s=centerState;if(!s)return;
- if(s.kind==='Gift'){if(!s.opened){s.box.rotation.z=Math.sin(t*3)*.015;s.lid.position.y=.5+Math.max(0,Math.sin(t*3.2))*.015}else{s.t+=dt;const k=Math.min(1,s.t/.8);s.lid.position.set(-k*.5,.5+Math.sin(k*Math.PI)*.6+k*0,k*.25);s.lid.rotation.z=k*1.1;if(k>=1)s.lid.position.y=Math.max(.13,s.lid.position.y-dt);s.star.visible=true;const u=Math.min(1,s.t/1.4),e2=1-Math.pow(1-u,3);s.star.position.y=.2+e2*.8;s.star.rotation.y=-.35+Math.sin(t*1.2)*.25*(1-e2)+(1-e2)*6.283;s.star.rotation.x=-.15;s.star.scale.setScalar(.6+e2*.6);s.inner.material.opacity=u*.9;s.inner.scale.setScalar(.1+u*1.2)}}
+ if(s.kind==='Gift'){if(!s.opened){s.box.rotation.z=Math.sin(t*3)*.015;s.lid.position.y=.5+Math.max(0,Math.sin(t*3.2))*.015}else{s.t+=dt;const k=Math.min(1,s.t/.8);s.lid.position.set(-k*.5,.5+Math.sin(k*Math.PI)*.6+k*0,k*.25);s.lid.rotation.z=k*1.1;if(k>=1)s.lid.position.y=Math.max(.13,s.lid.position.y-dt);s.star.visible=true;const u=Math.min(1,s.t/1.4),e2=1-Math.pow(1-u,3);s.star.position.y=.2+e2*.62+Math.sin(t*2)*.012*e2;if(!s.cracked){s.star.rotation.y=-.35+Math.sin(t*1.1)*.35;s.star.rotation.z=Math.sin(t*1.7)*.06;s.star.scale.setScalar(.8+e2*.9)}else{s.ct+=dt;const q=Math.min(1,s.ct/.6),[hA,hB]=s.star.userData.halves;hA.position.set(-.055-q*.16,-q*.05,0);hA.rotation.z=q*.9;hB.position.set(.055+q*.16,-q*.05,0);hB.rotation.z=-q*.9;const sl=s.star.userData.slip;sl.position.set(0,-.04+q*.12,.02+q*.05);sl.rotation.x=-.3+q*.3;sl.scale.set(1+q*.6,1+q*.6,1)}s.inner.material.opacity=u*.9;s.inner.scale.setScalar(.1+u*1.2)}}
  else if(s.kind==='Photo'||s.kind==='Video'){if(s.opened){s.t+=dt;const k=Math.min(1,s.t/.7);s.cloth.position.y=1.1-k*1.0;s.cloth.scale.y=Math.max(.05,1-k*.9);s.cloth.rotation.x=k*.5}}
  else{s.t+=dt;s.sheet.rotation.z=Math.sin(t*1.3)*.01}}
 
@@ -1114,10 +1131,10 @@ function renderPage(anim){const go=()=>{const {pages,i}=LP,n=pages.length;$('lB'
   $('lPg').hidden=n<2;$('lPn').textContent=`${i+1} / ${n}`;$('lPrev').disabled=i===0;$('lNext').disabled=i===n-1;$('lNext').textContent=i===n-1?'The end':'Next page ›';const bd=$('lBody');if(bd.scrollTop!==undefined)bd.scrollTop=0;bd.classList.remove('turn')};
  if(anim){$('lBody').classList.add('turn');setTimeout(go,220)}else go()}
 $('lPrev').onclick=()=>{if(LP.i>0){LP.i--;renderPage(true)}};$('lNext').onclick=()=>{if(LP.i<LP.pages.length-1){LP.i++;renderPage(true)}};
-function showLetter(d,url){const c=content[d-1],k=centerOf(c);$('lN').textContent='December '+d;$('lK').textContent={Gift:'A gift',Photo:'A picture',Video:'A video',Letter:'A letter'}[k]||'A letter';
+function showLetter(d,url){const c=content[d-1],k=centerOf(c);$('lN').textContent='December '+d;$('lK').textContent={Gift:'A fortune cookie',Photo:'A picture',Video:'A video',Letter:'A letter'}[k]||'A letter';
  const md=$('lMedia');md.innerHTML='';md.className='media';LP={pages:splitPages(c.b),i:0,showT:k!=='Gift'};$('lT').textContent=c.t;
  if(k==='Video'){md.className='media vid';const yt=ytId(c.link);if(yt)md.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="${escH(c.t)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;else if(c.video||safeUrl(c.link)){const v=document.createElement('video');v.src=c.video||safeUrl(c.link);v.controls=true;v.playsInline=true;v.preload='metadata';md.appendChild(v)}else md.innerHTML='<div class="novid">No video was added to this door yet.</div>'}
- else if(k==='Gift'){const L=safeUrl(c.link);md.className='media gift';md.innerHTML=`<div class="ticket"><div class="tk1">A gift for ${escH(names.to)}</div><div class="tk2">${escH(c.t)}</div>${c.code?`<div class="tkc"><code>${escH(c.code)}</code><button class="pill" id="lCopy">Copy</button></div>`:''}${L?`<a class="pill main" href="${escH(L)}" target="_blank" rel="noopener">Open your gift</a>`:''}</div>`;const cb=$('lCopy');if(cb&&c.code)cb.onclick=()=>{try{navigator.clipboard.writeText(c.code);toast('Code copied.')}catch(e){}}}
+ else if(k==='Gift'){md.className='media gift';let sd=d*131;const rr=()=>(sd=sd*16807%2147483647)%49+1,nums=[...new Set(Array.from({length:9},rr))].slice(0,6).sort((x,y)=>x-y);md.innerHTML=`<div class="fortune"><div class="fk">Your fortune</div><div class="fs">${escH(c.t)}</div><div class="fn">Lucky numbers ${nums.join(' · ')}</div></div>`}
  if(k!=='Video'&&k!=='Gift'){const src=c.img||(k==='Photo'?url:null);if(src){const im=document.createElement('img');im.src=src;im.alt='Picture behind this door';md.appendChild(im)}}
  else if(k==='Gift'&&c.img){const im=document.createElement('img');im.src=c.img;im.alt='Picture behind this door';md.appendChild(im)}
  renderPage(false);$('lS').textContent='Love, '+names.from;$('lSm').textContent=c.mine?'Written by '+names.from:'Sample message';$('letter').classList.add('on')}
@@ -1141,7 +1158,7 @@ function pick(e){ndc(e);ray.setFromCamera(mp,camera);const hit=ray.intersectObje
 function pickCenter(e){ndc(e);ray.setFromCamera(mp,rcam);return ray.intersectObjects(RP.center.children,true).some(h=>h.object.userData.cp)}
 cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,moved:false}});
 cv.addEventListener('pointermove',e=>{if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>6)down.moved=true;
- if(inRoom){if(down){rlookT.x=Math.max(-.5,Math.min(.5,-(e.clientX-down.x)*.0025));rlookT.y=Math.max(-.2,Math.min(.2,(e.clientY-down.y)*.0015))}else if(e.pointerType==='mouse')cv.style.cursor=pickCenter(e)&&!centerState.opened?'pointer':'default';return}
+ if(inRoom){if(down){rlookT.x=Math.max(-.5,Math.min(.5,-(e.clientX-down.x)*.0025));rlookT.y=Math.max(-.2,Math.min(.2,(e.clientY-down.y)*.0015))}else if(e.pointerType==='mouse')cv.style.cursor=pickCenter(e)?'pointer':'default';return}
  if(e.pointerType==='mouse'&&!down){hov=pick(e);cv.style.cursor=hov?'pointer':'grab'}});
 cv.addEventListener('pointerup',e=>{if(down&&!down.moved){if(inRoom){if(pickCenter(e))openCenter()}else if(!busy){const d=pick(e);if(d)openDoor(d)}}if(inRoom){rlookT.x*=.3;rlookT.y*=.3}down=null});
 controls.addEventListener('start',()=>{if(!inRoom&&!busy){fly=null;$('hint').style.opacity=0}});
@@ -1165,7 +1182,7 @@ $('dl').onclick=()=>{applyMine();const D=giftData(true);let html=PRISTINE.replac
 function renderDays(){$('days').innerHTML=Array.from({length:24},(_,i)=>`<button class="${mine[i+1]?'f':''} ${sel===i+1?'s':''}" data-d="${i+1}" aria-label="Door ${i+1}">${i+1}</button>`).join('')}
 function setRoom(r){roomSel=r||'';[...$('rooms').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===roomSel))}
 $('rooms').onclick=e=>{const b=e.target.closest('button');if(b)setRoom(b.dataset.r)};
-function setKind(k){kindSel=k;[...$('kinds').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));const sh=(id,on)=>{const e=$(id);if(e&&e.style)e.style.display=on?'':'none'};sh('xLink',k==='Gift'||k==='Video');sh('xCode',k==='Gift');sh('xIdeas',k==='Gift');sh('xVid',k==='Video');$('fLinkL').textContent=k==='Video'?'Video link (YouTube or a video file link)':'Gift link (optional): a song, voucher or e-gift card';$('fLink').placeholder=k==='Video'?'https://youtu.be/…':'https://'}
+function setKind(k){kindSel=k;[...$('kinds').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('fT').placeholder=k==='Gift'?'The fortune, e.g. A happy surprise is near':'Title for door '+sel;const sh=(id,on)=>{const e=$(id);if(e&&e.style)e.style.display=on?'':'none'};sh('xLink',k==='Video');sh('xCode',false);sh('xIdeas',k==='Gift');sh('xVid',k==='Video');$('fLinkL').textContent=k==='Video'?'Video link (YouTube or a video file link)':'Gift link (optional): a song, voucher or e-gift card';$('fLink').placeholder=k==='Video'?'https://youtu.be/…':'https://'}
 let pendingVid=null;function showVid(u,name){pendingVid=u;$('fVidN').textContent=u?(name||'Video added'):'';$('fVClr').style.display=u?'inline-flex':'none'}
 $('fVid').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>40e6){toast('That video is over 40 MB. Use a YouTube link instead.');return}const r=new FileReader();r.onload=()=>showVid(r.result,f.name);r.readAsDataURL(f)};$('fVClr').onclick=()=>showVid(null)
 function showImg(u){pendingImg=u;$('fPrev').src=u||'';$('fPrev').style.display=u?'block':'none';$('fClr').style.display=u?'inline-flex':'none'}
@@ -1188,6 +1205,7 @@ function flyHome(cb){busy=true;controls.autoRotate=false;$('hint').style.opacity
 function flyLand(){busy=true;controls.maxDistance=160;flyTo(land.p.clone(),land.t.clone(),RM?.6:2.4,()=>{busy=false;controls.autoRotate=false})}
 function goPublic(){flyHome();resetContent();applyData(PUBLIC_DATA,false);setMode('public');refreshNames();for(let d=1;d<=24;d++)setPhoto(d,content[d-1].img);if(!unlockedUpTo&&!preview)toast('The first door opens on 1 December.')}
 function goMake(){const was=mode;setMode('maker');applyMine();if(was==='choose')flyHome(()=>$('dr').classList.add('on'));else $('dr').classList.add('on')}
+$('titleHome').onclick=()=>$('homeBtn').onclick();$('titleHome').onkeydown=e=>{if(e.key==='Enter')$('homeBtn').onclick()};
 $('goAll').onclick=goPublic;$('goMake').onclick=goMake;
 $('mkLink').onclick=()=>{$('menu').classList.remove('on');goMake()};
 $('homeBtn').onclick=()=>{if(busy||inRoom)return;$('menu').classList.remove('on');$('dr').classList.remove('on');setMode('choose');fitLand();flyLand()};

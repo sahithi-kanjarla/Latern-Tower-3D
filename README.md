@@ -2,9 +2,9 @@
 
 Open `index.html` in Chrome, Edge, Safari or Firefox. It needs an internet connection, because the 3D library loads from the web.
 
-It opens with two choices:
+It opens on a floating winter island with the tower on it, and two buttons below:
 
-## 1. Open the calendar (for everyone)
+## 1. View the calendar (for everyone)
 
 This shows the 24 days you write in `days.js`.
 
@@ -15,7 +15,7 @@ This shows the 24 days you write in `days.js`.
 - `to` and `from` at the top of `days.js` set the names on the plaque.
 - Doors open on their own date in December. To check every door early, add `#preview` to the end of the address, for example `index.html#preview`.
 
-## 2. Make your own
+## 2. Create your own
 
 People write a letter, a gift or a photo for each door. Their work is kept in their browser, so they can carry on later. When they're done, there are two ways to send it:
 
@@ -25,5 +25,7 @@ People write a letter, a gift or a photo for each door. Their work is kept in th
 ## Putting it online (free)
 
 Upload this folder to Netlify Drop (drag the folder onto app.netlify.com/drop), GitHub Pages or Vercel. After that, anyone can open the site and share links work.
+
+"Back to the start" in the menu flies you back out to the island.
 
 Photos inside the 3D rooms only show once the site is online, or when it runs from a local server. When the page is opened straight from your computer, the browser blocks pictures in 3D, but photos on the letter cards still show.

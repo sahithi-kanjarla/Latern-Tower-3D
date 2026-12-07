@@ -1,0 +1,2 @@
+Put pictures for your doors in this folder, then name them in days.js, for example:
+  photo: "photos/day-3.jpg"

@@ -1,8 +1,14 @@
 // Fill in what waits behind each door. Save this file, then refresh the page.
-// kind:    "Letter", "Gift" or "Photo" (how it appears in the room)
-// title:   the heading on the card
+// kind:    "Letter", "Gift", "Photo" or "Video" (how it appears in the room)
+//          Letter: a paper letter. Long messages turn into pages; put --- on its own line to choose where a page ends.
+//          Gift:   a gift box with a fortune cookie inside. The title is the fortune on the slip (keep it short).
+//          Photo:  a framed picture with a caption.
+//          Video:  set link to a YouTube link or a video file link.
+// title:   the heading on the card (the fortune, for a Gift)
 // message: the words inside
 // photo:   optional. Put the picture in the photos folder and write "photos/your-picture.jpg"
+// link:    optional, for Video doors
+// room:    optional room style: "hearth", "cabin", "nordic", "library" or "candy". Leave it out for a surprise.
 window.ADVENT_DAYS = {
   to: "you",
   from: "the Lantern Tower",

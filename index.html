@@ -151,7 +151,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .days button{min-height:44px;border-radius:8px;border:1px solid var(--edge);background:#0c1331;color:var(--ink);font:800 16px "Shippori Mincho",serif;cursor:pointer}
 .days button.f{border-color:var(--amber);color:var(--amber)}
 .days button.s{background:var(--amber);color:#3b2410;border-color:var(--amber)}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.seg.rooms button{font-size:13px;min-height:40px}
 .seg button{min-height:44px;border-radius:10px;border:1px solid var(--edge);background:#0c1331;color:var(--ink);font:700 15px "Zen Maru Gothic",sans-serif;cursor:pointer}
 .seg button[aria-pressed=true]{border-color:var(--amber);color:#3b2410;background:var(--amber)}
 .pill{font:700 15px "Zen Maru Gothic",sans-serif;color:var(--ink);background:#1f2a58;border:1px solid var(--edge);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
@@ -173,6 +173,25 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 }
 @media(prefers-reduced-motion:reduce){.letter,.drawer,.menu,.toast,#fade,.ui{transition:none}.tap{animation:none}}
 .lchip{display:none!important}.forestWrap{height:min(42vh,420px)!important}
+
+/* calendar view: smaller title, glass calendar button and date picker */
+#mainUI h1{font-size:clamp(17px,1.55vw,22px)}#mainUI .eyebrow{font-size:9px;margin-bottom:5px}#mainUI .sub{font-size:12px;margin-top:3px}#mainUI .title{border-left-width:2px;padding-left:10px}
+.tonight{background:rgba(20,16,56,.62)!important;border:1.5px solid rgba(242,196,109,.7)!important;color:#f6eedd!important;backdrop-filter:blur(12px);gap:10px!important;padding:0 8px 0 16px!important;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.tonight span{background:linear-gradient(180deg,#ffd978,#f4b244)!important;color:#2a1a08!important;font-size:15px!important;width:32px!important;height:32px!important}
+.cal{position:fixed;right:max(18px,3vw);bottom:calc(max(18px,2.6vw) + 66px);width:min(318px,calc(100vw - 36px));padding:16px 16px 14px;border-radius:20px;background:rgba(16,12,46,.86);border:1px solid rgba(242,196,109,.32);backdrop-filter:blur(16px);box-shadow:0 24px 60px rgba(0,0,0,.5);color:#f4ecdc;opacity:0;transform:translateY(10px) scale(.98);transform-origin:bottom right;transition:opacity .22s,transform .22s;pointer-events:none;z-index:20}
+.cal.on{opacity:1;transform:none;pointer-events:auto}
+.calh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}.calh b{font:700 20px "Shippori Mincho",Georgia,serif;color:#ffd98a}.calh small{font-size:11px;color:#b9b0d8}
+.calw,.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.calw span{font:700 10px "Zen Maru Gothic",sans-serif;letter-spacing:.1em;color:#8f86b8;padding-bottom:4px}
+.calg button,.calg i{aspect-ratio:1;border-radius:10px;font:700 14px "Zen Maru Gothic",sans-serif;display:grid;place-items:center;font-style:normal}
+.calg button{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#f4ecdc;cursor:pointer;transition:transform .12s,background .15s}
+.calg button:hover{transform:translateY(-1px);background:rgba(255,255,255,.1)}
+.calg button.op{background:linear-gradient(180deg,#ffd978,#f4b244);color:#2a1a08;border-color:transparent}
+.calg button.rd{border-color:rgba(242,196,109,.85)}
+.calg button.lk{color:#7d76a3;border-style:dashed;border-color:rgba(255,255,255,.12)}
+.calg button.td{box-shadow:0 0 0 2px #16123a,0 0 0 4px #ffd98a,0 0 18px rgba(255,200,110,.6)}
+.calg i.xm{color:#ff9a8a;border:1px solid rgba(255,140,120,.35);font-size:15px}
+.calk{display:flex;gap:14px;justify-content:center;margin-top:12px;font-size:11px;color:#b9b0d8}.calk i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.k1{background:#f4c25a}.k2{border:1.5px solid #f2c46d}.k3{border:1.5px dashed #6f689a}
 </style>
 </head>
 <body>
@@ -184,7 +203,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
     <div class="tr"><button class="pill main mkTop" id="mkTop">Make your own</button><button class="round" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button></div>
   </div>
   <div class="hint" id="hint">Drag to walk around the tower. Tap any door to step inside.</div>
-  <div class="foot"><div class="pill" id="cnt"><b>0</b> of 24 rooms lit</div><button class="tonight" id="tonight">Open tonight’s door <span id="tN">7</span></button></div>
+  <div class="foot"><div class="pill" id="cnt"><b>0</b> of 24 rooms lit</div><button class="tonight" id="tonight" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#f2c46d" stroke-width="1.6" stroke-linecap="round"><rect x="2.5" y="4" width="15" height="13.5" rx="2.5"/><path d="M2.5 8.5h15M6.5 2.5v3M13.5 2.5v3"/></svg>Calendar <span id="tN">7</span></button></div>
+  <div class="cal" id="cal" role="dialog" aria-label="Pick a door"><div class="calh"><b id="calM">December</b><small id="calS">Tap a date to open its door</small></div><div class="calw"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div><div class="calg" id="calg"></div><div class="calk"><span><i class="k1"></i>Opened</span><span><i class="k2"></i>Ready</span><span><i class="k3"></i>Not yet</span></div></div>
 </div>
 <canvas class="flakes" id="flakes" aria-hidden="true"></canvas><div class="lglow" aria-hidden="true"></div><div class="forestWrap" aria-hidden="true"><canvas id="forest" style="width:100%;height:100%;display:block"></canvas></div><div class="grain" aria-hidden="true"></div>
 <div class="choose" id="choose">
@@ -194,7 +214,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 </div>
 <div class="menu" id="menu" role="menu">
   <label id="prevRow">Open every door <input type="checkbox" class="sw" id="prev"></label>
-  <label>Sound <input type="checkbox" class="sw" id="snd" checked></label>
+  
   <button id="reset">Close all the doors</button>
   <hr>
   <button id="mk">Make your own calendar</button><button id="mkLink">Make one for someone</button><button id="homeBtn">Back to the start</button>
@@ -226,6 +246,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   <div class="days" id="days"></div>
   <span class="lbl">What waits inside</span>
   <div class="seg" id="kinds"><button data-k="Letter" aria-pressed="true">A letter</button><button data-k="Gift" aria-pressed="false">A gift box</button><button data-k="Photo" aria-pressed="false">A picture</button></div>
+  <span class="lbl">Room style</span>
+  <div class="seg rooms" id="rooms"><button data-r="" aria-pressed="true">Surprise</button><button data-r="hearth" aria-pressed="false">Hearth</button><button data-r="cabin" aria-pressed="false">Log cabin</button><button data-r="nordic" aria-pressed="false">Nordic</button><button data-r="library" aria-pressed="false">Library</button><button data-r="candy" aria-pressed="false">Candy</button></div>
   <label class="lbl" for="fT">Title</label><input type="text" id="fT">
   <label class="lbl" for="fB">Message</label><textarea id="fB"></textarea>
   <span class="lbl">Photo (optional)</span>
@@ -274,7 +296,7 @@ const SAMPLE=[
 let content=SAMPLE.map(a=>({kind:a[0],t:a[1],b:a[2]}));
 const names={to:'you',from:'a friend'};
 let mode=MODE;
-function applyData(D,personal){if(!D)return;if(D.to)names.to=String(D.to);if(D.from)names.from=String(D.from);(D.days||[]).forEach((x,i)=>{if(!x)return;const d=x.day||i+1;if(d<1||d>24)return;content[d-1]={kind:x.kind||'Letter',t:x.title||('December '+d),b:x.message||'',img:x.photo||null,mine:!!personal}})}
+function applyData(D,personal){if(!D)return;if(D.to)names.to=String(D.to);if(D.from)names.from=String(D.from);(D.days||[]).forEach((x,i)=>{if(!x)return;const d=x.day||i+1;if(d<1||d>24)return;content[d-1]={kind:x.kind||'Letter',t:x.title||('December '+d),b:x.message||'',img:x.photo||null,room:x.room||'',mine:!!personal}})}
 const PUBLIC_DATA=window.ADVENT_DAYS||null;
 if(window.ADVENT_DATA){applyData(window.ADVENT_DATA,true);mode='gift'}else mode=location.hash.startsWith('#c=')?'gift':'choose';
 function setMode(m){mode=m;document.documentElement.className='mode-'+m}
@@ -824,7 +846,7 @@ scene.add(new THREE.Points(bg,new THREE.PointsMaterial({size:.07,map:flake,verte
 function burst(p,n){const cols=[[1,.82,.4],[1,1,1],[1,.45,.35],[1,.7,.2]];for(let k=0;k<90;k++){const i=bi=(bi+1)%BN;bp[i*3]=p.x;bp[i*3+1]=p.y;bp[i*3+2]=p.z;const sp=1+rnd()*2.2;const v=new THREE.Vector3(rnd()-.5,rnd()*.9,rnd()-.5).normalize().multiplyScalar(sp).addScaledVector(n,1.2+rnd());bv[i*3]=v.x;bv[i*3+1]=v.y+.8;bv[i*3+2]=v.z;bl[i]=1;const c=cols[k%4];bb[i*3]=c[0];bb[i*3+1]=c[1];bb[i*3+2]=c[2]}}
 
 // sound
-let AC=null,soundOn=true;
+let AC=null,soundOn=false;
 function tone(f,t0,dur,vol,type='sine'){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+dur+.05)}
 function chime(ok){if(!soundOn)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;if(!ok){tone(150,t,.18,.15,'triangle');tone(120,t+.08,.2,.12,'triangle');return}
  const b=AC.createBuffer(1,AC.sampleRate*.35,AC.sampleRate),dd=b.getChannelData(0);for(let i=0;i<dd.length;i++)dd[i]=(Math.random()*2-1)*Math.pow(1-i/dd.length,2)*.4;const ns=AC.createBufferSource(),bf=AC.createBiquadFilter(),ng=AC.createGain();bf.type='bandpass';bf.frequency.value=900;ng.gain.value=.25;ns.buffer=b;ns.connect(bf).connect(ng).connect(AC.destination);ns.start(t);
@@ -895,6 +917,29 @@ const RP={},roomTicks=[];
  // room snow drifting past the window
  RP.flakes=[];for(let i=0;i<40;i++){const f=add(rs,S(.008,4),white,-.5+(rnd()-.5)*1.1,1.1+rnd()*1.3,-2.2-.01,false);RP.flakes.push(f)}
  roomTicks.push((t,dt)=>{RP.flakes.forEach((f,i)=>{f.position.y-=dt*(.12+(i%5)*.03);f.position.x+=Math.sin(t+i)*dt*.04;if(f.position.y<1.08)f.position.y=2.42});tlights.forEach((b,i)=>b.visible=Math.sin(t*2+i*1.3)>-.7)});
+ // ---- room styles ----
+ const flM=fl.material;RP.flM=flM;RP.floors={dark:plank,pale:canvasTex(256,256,(g,w)=>{for(let i=0;i<8;i++){g.fillStyle=['#d9c4a3','#cfb894','#e0ccab','#d4bd99'][i%4];g.fillRect(0,i*32,w,32);g.fillStyle='rgba(90,60,30,.18)';g.fillRect(0,i*32,w,2);g.fillRect((i*97)%w,i*32,2,32);for(let k=0;k<7;k++){g.fillStyle='rgba(120,80,40,.1)';g.fillRect(rnd()*w,i*32+4+rnd()*24,30+rnd()*70,1.5)}}}),
+  candy:canvasTex(256,256,(g,w)=>{for(let y=0;y<8;y++)for(let x=0;x<8;x++){g.fillStyle=(x+y)%2?'#f4e6dc':'#c93a4a';g.fillRect(x*32,y*32,32,32)}g.fillStyle='rgba(0,0,0,.08)';for(let i=0;i<=8;i++){g.fillRect(i*32,0,1.5,w);g.fillRect(0,i*32,w,1.5)}})};
+ Object.values(RP.floors).forEach(t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,2.5)});RP.floors.candy.repeat.set(4,3.3);
+ const wallTex=draw=>{const t=canvasTex(256,256,draw);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,1.6);return t};
+ RP.walls={
+  cabin:wallTex((g,w)=>{for(let i=0;i<6;i++){const y=i*w/6,hh=w/6,gr=g.createLinearGradient(0,y,0,y+hh);gr.addColorStop(0,'#6e4428');gr.addColorStop(.25,'#a06a3e');gr.addColorStop(.6,'#8a5832');gr.addColorStop(1,'#4a2c18');g.fillStyle=gr;g.fillRect(0,y,w,hh);g.fillStyle='rgba(40,20,8,.22)';for(let k=0;k<5;k++)g.fillRect(rnd()*w,y+4+rnd()*(hh-8),40+rnd()*90,1.4);g.fillStyle='rgba(235,225,200,.5)';g.fillRect(0,y+hh-2,w,2)}}),
+  nordic:wallTex((g,w)=>{g.fillStyle='#ece7dd';g.fillRect(0,0,w,w);for(let x=0;x<w;x+=32){g.fillStyle='rgba(120,110,95,.18)';g.fillRect(x,0,2,w);g.fillStyle='rgba(255,255,255,.5)';g.fillRect(x+2,0,1,w)}for(let k=0;k<40;k++){g.fillStyle='rgba(150,140,120,.06)';g.fillRect(rnd()*w,rnd()*w,1,20+rnd()*60)}}),
+  library:wallTex((g,w)=>{g.fillStyle='#1b2752';g.fillRect(0,0,w,w);for(let y=16;y<w;y+=32)for(let x=(y/32%2)*16+8;x<w;x+=32){g.fillStyle='rgba(232,196,120,.55)';g.beginPath();for(let k=0;k<10;k++){const a=k/10*6.283-Math.PI/2,r=k%2?2.2:5.5;g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}g.fill()}g.fillStyle='rgba(0,0,0,.12)';for(let x=0;x<w;x+=64)g.fillRect(x,0,1,w)}),
+  candy:wallTex((g,w)=>{g.fillStyle='#f7e9e4';g.fillRect(0,0,w,w);for(let x=-w;x<w*2;x+=32){g.fillStyle='rgba(208,64,82,.55)';g.beginPath();g.moveTo(x,0);g.lineTo(x+10,0);g.lineTo(x+10+w*.25,w);g.lineTo(x+w*.25,w);g.fill()}g.fillStyle='rgba(90,160,120,.35)';for(let x=-w;x<w*2;x+=64){g.beginPath();g.moveTo(x+18,0);g.lineTo(x+22,0);g.lineTo(x+22+w*.25,w);g.lineTo(x+18+w*.25,w);g.fill()}})};
+ RP.extra={};
+ {const g=new THREE.Group(),wd=M(0x4a2c1a,{roughness:.7});add(g,B(.34,2.3,1.5),wd,0,1.15,0,false);const bc=[0x8e1f2c,0x2f5a46,0x1e3a6b,0xd9b26a,0x5a3a6e,0xe9dcc0,0x7a4a2a];
+  for(let sh=0;sh<4;sh++){const y=.25+sh*.52;add(g,B(.36,.04,1.5),wd,-.01,y-.02,0,false);let z=-.66;while(z<.62){const bw=.05+rnd()*.05,bh=.3+rnd()*.14,b=add(g,B(.24,bh,bw),M(bc[(rnd()*bc.length)|0],{roughness:.8}),-.02,y+bh/2,z+bw/2,false);if(rnd()<.12)b.rotation.x=.2;z+=bw+.008}}
+  g.position.set(2.4,0,1.25);rs.add(g);RP.extra.library=g}
+ {const g=new THREE.Group(),pm=new THREE.MeshStandardMaterial({color:0xfff4dc,emissive:0xffd59a,emissiveIntensity:.9,roughness:.6,side:THREE.DoubleSide});
+  [[-.85,2.35,.34],[-.15,2.55,.26],[.6,2.4,.22]].forEach(([x,y,sz])=>{const st=add(g,starGeo,pm,x-.5,y,-1.85,false);st.scale.setScalar(sz);add(g,C(.004,3.3-y-.2,4),M(0xdddddd),x-.5,(y+3.3)/2+.1,-1.85,false);glow(g,sz*2.2,x-.5,y,-1.84,.5)});
+  const sk=add(g,new THREE.CircleGeometry(.5,24),M(0xf3efe6,{roughness:1}),.9,.012,.9,false);sk.rotation.x=-Math.PI/2;sk.scale.set(1.3,.9,1);rs.add(g);RP.extra.nordic=g}
+ {const g=new THREE.Group(),lm=M(0x6a4428,{roughness:.9}),em=M(0xc9a27a,{roughness:.9});for(let i=0;i<7;i++){const row=i<4?0:i<6?1:2,k=row===0?i:row===1?i-4:0,l=add(g,C(.08,.6,10),lm,(k-(row===0?1.5:row===1?.5:0))*.17,.08+row*.15,0,false);l.rotation.x=Math.PI/2;const e2=add(g,C(.075,.005,10),em,(k-(row===0?1.5:row===1?.5:0))*.17,.08+row*.15,.302,false);e2.rotation.x=Math.PI/2}
+  const rug=add(g,new THREE.PlaneGeometry(1.4,.9),new THREE.MeshStandardMaterial({map:canvasTex(128,128,(c,w)=>{c.fillStyle='#8e1f2c';c.fillRect(0,0,w,w);c.fillStyle='rgba(20,40,30,.55)';for(let x=0;x<w;x+=32){c.fillRect(x,0,12,w);c.fillRect(0,x,w,12)}c.fillStyle='rgba(240,220,170,.35)';for(let x=8;x<w;x+=32){c.fillRect(x+12,0,2,w);c.fillRect(0,x+12,w,2)}}),roughness:1}),-1.35,.009,-1.25,false);rug.rotation.x=-Math.PI/2;
+  g.position.set(.5,0,-1.75);g.children[g.children.length-1].position.set(-1.35+(-.5),.009,-1.25+1.75);rs.add(g);RP.extra.cabin=g}
+ {const g=new THREE.Group();const cm=[M(0xd0404f,{roughness:.4}),M(0xf7f2ea,{roughness:.4})];for(let i=0;i<2;i++){const cane=new THREE.Group();for(let k=0;k<14;k++){const sgm=add(cane,C(.035,.12,10),cm[k%2],0,k*.115+.06,0,false)}const hook=add(cane,new THREE.TorusGeometry(.12,.035,8,16,Math.PI),cm[0],.12,1.66,0,false);cane.position.set(-1.6+i*3.6,0,1.1-i*.4);cane.rotation.y=i*1.2;g.add(cane)}
+  const gb=new THREE.Group(),gm=M(0xa8622f,{roughness:.85}),ic=M(0xfdf6ec,{roughness:.5});add(gb,B(.34,.26,.3),gm,0,.13,0,false);const rf=add(gb,B(.4,.04,.22),ic,0,.31,.07,false);rf.rotation.x=-.6;const rf2=add(gb,B(.4,.04,.22),ic,0,.31,-.07,false);rf2.rotation.x=.6;gb.position.set(fx-.45,1.5,-1.85);g.add(gb);rs.add(g);RP.extra.candy=g}
+ Object.values(RP.extra).forEach(g=>g.visible=false);
  RP.propSpot=new THREE.Group();RP.propSpot.position.set(-.75,.695,.35);RP.propSpot.scale.setScalar(1.15);rs.add(RP.propSpot);
  RP.center=new THREE.Group();rs.add(RP.center);
 }
@@ -958,6 +1003,8 @@ const pMat=new THREE.ShaderMaterial({uniforms:{tex:{value:portalRT.texture},r:{v
  #include <encodings_fragment>
  }`});
 {const q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),pMat);q.frustumCulled=false;pScene.add(q)}
+const ROOMSTYLE={hearth:{wall:'p0',floor:'dark',wain:0x4a2a20,vel:0xe0b45a,ch:0x1d5c4c},cabin:{wall:'cabin',floor:'dark',wain:0x3b2416,vel:0x8e1f2c,ch:0x7c1f2a},nordic:{wall:'nordic',floor:'pale',wain:0xd8d0c2,vel:0x9fb3a6,ch:0x8fa59a},library:{wall:'library',floor:'dark',wain:0x3a2416,vel:0x7c1f2a,ch:0x2f5a46},candy:{wall:'candy',floor:'candy',wain:0xf2e6dc,vel:0xc93a4a,ch:0x2f7a5a}};
+const STYLES=['hearth','cabin','nordic','library','candy'];
 const ROOMPAL=[{paper:0,wain:0x4a2a20,vel:0xe0b45a,ch:0x1d5c4c},{paper:1,wain:0x2a5c4f,vel:0xa3202f,ch:0xa3202f},{paper:2,wain:0x6b4a2c,vel:0xc8363c,ch:0xb8443c}];
 const home={p:new THREE.Vector3(),t:new THREE.Vector3(0,3.6,0)},land={p:new THREE.Vector3(),t:new THREE.Vector3(-.8,2.4,-1.6)};
 let lensPx=0,par=0,parT=0;const UPV=new THREE.Vector3(0,1,0);addEventListener('pointermove',e=>{parT=RM?0:(e.clientX/innerWidth-.5)*-2});
@@ -977,10 +1024,10 @@ function openDoor(d){if(busy||inRoom||mode==='choose')return;const h=doors[d];
  busy=true;$('menu').classList.remove('on');$('mainUI').classList.add('off');$('hint').style.opacity=0;
  const fresh=!isOpen(d);if(fresh){order.push(d);save();updateCount();assignLights()}h.peek=1;
  const c=doorCenter(h),n=doorNormal(h);
- flyTo(c.clone().addScaledVector(n,2.2).add(new THREE.Vector3(0,.25,0)),c.clone(),1.2,()=>{
+ flyTo(c.clone().addScaledVector(n,2.2).add(new THREE.Vector3(0,.25,0)),c.clone(),.85,()=>{
   chime(true);burst(c.clone().addScaledVector(n,.15),n);
-  setTimeout(()=>{cur=0;prepareRoom(d);const dur=RM?.4:1.2;flyTo(c.clone().addScaledVector(n,.18),c.clone().addScaledVector(n,-1),dur);portal={k:0,dur,out:false,done:()=>enterRoom(d)}},600)})}
-function prepareRoom(d){cur=d;const hh=doors[d],rp=ROOMPAL[(hh.f+hh.s)%3];RP.wallM.map=RP.papers[rp.paper];RP.wallM.needsUpdate=true;RP.wain.color.setHex(rp.wain);RP.vel.color.setHex(rp.vel);RP.chM.color.setHex(rp.ch);
+  setTimeout(()=>{cur=0;prepareRoom(d);const dur=RM?.4:.9;flyTo(c.clone().addScaledVector(n,.18),c.clone().addScaledVector(n,-1),dur);portal={k:0,dur,out:false,done:()=>enterRoom(d)}},250)})}
+function prepareRoom(d){cur=d;const hh=doors[d],cc=content[d-1]||{},sty=ROOMSTYLE[cc.room]?cc.room:STYLES[(d*7+hh.f)%STYLES.length],rs2=ROOMSTYLE[sty],rp=ROOMPAL[(hh.f+hh.s)%3];RP.wallM.map=rs2.wall==='p0'?RP.papers[rp.paper]:RP.walls[rs2.wall];RP.wallM.needsUpdate=true;RP.flM.map=RP.floors[rs2.floor];RP.flM.needsUpdate=true;RP.wain.color.setHex(sty==='hearth'?rp.wain:rs2.wain);RP.vel.color.setHex(sty==='hearth'?rp.vel:rs2.vel);RP.chM.color.setHex(sty==='hearth'?rp.ch:rs2.ch);for(const k in RP.extra)RP.extra[k].visible=k===sty;
  RP.propSpot.clear();const tk=ROOMS[d-1](RP.propSpot);RP.propTick=typeof tk==='function'?tk:null;RP.propSpot.traverse(o=>{if(o.isMesh)o.castShadow=false});
  buildCenter(d);$('rN').innerHTML=d+'<small>December</small>';
  rcam.aspect=innerWidth/innerHeight;rcam.fov=innerWidth/innerHeight<.8?62:46;rcam.updateProjectionMatrix();
@@ -993,7 +1040,15 @@ function leaveRoom(){if(!inRoom||busy)return;busy=true;$('letter').classList.rem
  flyTo(c.clone().addScaledVector(n,5).add(new THREE.Vector3(0,1.2,0)),new THREE.Vector3(0,c.y,0).lerp(c,.5),RM?.6:1.7,()=>{busy=false;$('mainUI').classList.remove('off')})}
 function showLetter(d,url){const c=content[d-1];$('lN').textContent='December '+d;$('lK').textContent=centerOf(c)==='Gift'?'A gift':centerOf(c)==='Photo'?'A picture':'A letter';$('lT').textContent=c.t;$('lB').textContent=c.b;$('lS').textContent='Love, '+names.from;const im=$('lImg');const src=c.img||url;if(src){im.src=src;im.style.display='block'}else im.style.display='none';$('lSm').textContent=c.mine?'Written by '+names.from:'Sample message';$('letter').classList.add('on')}
 $('out').onclick=leaveRoom;$('back').onclick=leaveRoom;
-$('tonight').onclick=()=>{const d=todayDay||(preview?1:0);if(!d){toast(mode==='maker'?'December has not started yet. Use the menu to peek inside.':'The first door opens on 1 December.');return}openDoor(d)};
+function renderCal(){const y=now.getFullYear(),off=(new Date(y,11,1).getDay()+6)%7;let h='';for(let i=0;i<off;i++)h+='<span></span>';
+ for(let d=1;d<=24;d++){const c=[isOpen(d)?'op':canOpen(d)?'rd':'lk',d===todayDay?'td':''].join(' ');h+=`<button class="${c}" data-d="${d}" aria-label="December ${d}${isOpen(d)?', opened':canOpen(d)?', ready':', not yet'}">${d}</button>`}
+ h+='<i class="xm" title="Christmas">✦</i>';$('calg').innerHTML=h;$('calM').textContent='December '+y}
+const calOn=on=>{$('cal').classList.toggle('on',on);$('tonight').setAttribute('aria-expanded',on);if(on)renderCal()};
+$('tonight').onclick=e=>{e&&e.stopPropagation&&e.stopPropagation();calOn(!$('cal').classList.contains('on'))};
+$('calg').onclick=e=>{const b=e.target.closest&&e.target.closest('button');if(!b)return;const d=+b.dataset.d;calOn(false);if(canOpen(d))openDoor(d);else pointDoor(d)};
+addEventListener('pointerdown',e=>{if(!$('cal').classList.contains('on'))return;const t=e.target;if(t&&t.closest&&!t.closest('#cal')&&!t.closest('#tonight'))calOn(false)});
+function pointDoor(d){if(busy||inRoom||mode==='choose')return;const h=doors[d],c=doorCenter(h),n=doorNormal(h);busy=true;controls.autoRotate=false;
+ flyTo(c.clone().addScaledVector(n,5.5).add(new THREE.Vector3(0,.9,0)),c.clone(),RM?.3:.9,()=>{busy=false;h.wob=1;const k=d-unlockedUpTo;toast(`Here is door ${d}. It opens on December ${d}.${unlockedUpTo&&k>0?` ${k} more night${k>1?'s':''} to go.`:''}`)})}
 
 // ---------- input ----------
 const ray=new THREE.Raycaster(),mp=new THREE.Vector2();let down=null,hov=0;
@@ -1012,27 +1067,29 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if(inRoom)leaveRoom();$('dr'
 // ---------- menu and creator ----------
 $('menuBtn').onclick=()=>{const on=!$('menu').classList.contains('on');$('menu').classList.toggle('on',on);$('menuBtn').setAttribute('aria-expanded',on)};
 $('prev').onchange=e=>{preview=e.target.checked;doors.forEach(h=>h&&(h.lit=null));toast(preview?'Every door can be opened now.':'Doors open on their own night again.')};
-$('snd').onchange=e=>{soundOn=e.target.checked};
+
 $('reset').onclick=()=>{order=[];save();updateCount();assignLights();$('menu').classList.remove('on');toast('All the doors are closed again.')};
-let sel=1,kindSel='Letter',pendingImg=null;const mine={};
+let sel=1,kindSel='Letter',roomSel='',pendingImg=null;const mine={};
 try{const s=JSON.parse(localStorage.getItem('lt-mine')||'null');if(s&&s.days){Object.assign(mine,s.days);$('fTo').value=s.to||'';$('fFrom').value=s.from||''}}catch(e){}
 const keep=()=>{try{localStorage.setItem('lt-mine',JSON.stringify({to:$('fTo').value,from:$('fFrom').value,days:mine}))}catch(e){try{const lite={};for(const k in mine)lite[k]=Object.assign({},mine[k],{img:null});localStorage.setItem('lt-mine',JSON.stringify({to:$('fTo').value,from:$('fFrom').value,days:lite}))}catch(e2){}}};
 ['fTo','fFrom'].forEach(id=>$(id).addEventListener('input',keep));
-function giftData(withPhotos){const days=[];for(let d=1;d<=24;d++){const m=mine[d];days.push(m?{kind:m.kind,title:m.t,message:m.b,...(withPhotos&&m.img?{photo:m.img}:{})}:null)}return{to:$('fTo').value.trim()||'you',from:$('fFrom').value.trim()||'a friend',days}}
+function giftData(withPhotos){const days=[];for(let d=1;d<=24;d++){const m=mine[d];days.push(m?{kind:m.kind,title:m.t,message:m.b,...(m.room?{room:m.room}:{}),...(withPhotos&&m.img?{photo:m.img}:{})}:null)}return{to:$('fTo').value.trim()||'you',from:$('fFrom').value.trim()||'a friend',days}}
 const slugOf=s=>(s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'you');
 $('dl').onclick=()=>{applyMine();const D=giftData(true);let html=PRISTINE.replace("const MODE='app';","const MODE='gift';").replace('<script src="days.js"><\/script>','').replace(/<link[^>]*rel="preload"[^>]*>/g,'');
  html=html.replace('<script id="app">','<script>window.ADVENT_DATA='+JSON.stringify(D).replace(/</g,'\\u003c')+';<\/script>\n<script id="app">');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='advent-calendar-for-'+slugOf(D.to)+'.html';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
  toast('Gift file downloaded. Send it to them by email or chat.')};
 function renderDays(){$('days').innerHTML=Array.from({length:24},(_,i)=>`<button class="${mine[i+1]?'f':''} ${sel===i+1?'s':''}" data-d="${i+1}" aria-label="Door ${i+1}">${i+1}</button>`).join('')}
+function setRoom(r){roomSel=r||'';[...$('rooms').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===roomSel))}
+$('rooms').onclick=e=>{const b=e.target.closest('button');if(b)setRoom(b.dataset.r)};
 function setKind(k){kindSel=k;[...$('kinds').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
 function showImg(u){pendingImg=u;$('fPrev').src=u||'';$('fPrev').style.display=u?'block':'none';$('fClr').style.display=u?'inline-flex':'none'}
-function loadDay(){const c=mine[sel]||{kind:'Letter',t:'',b:''};setKind(c.kind);$('fT').value=c.t;$('fB').value=c.b;$('fT').placeholder='Title for door '+sel;$('fB').placeholder='Dear '+($('fTo').value||'you')+',';showImg(c.img||null)}
+function loadDay(){const c=mine[sel]||{kind:'Letter',t:'',b:''};setKind(c.kind);setRoom(c.room);$('fT').value=c.t;$('fB').value=c.b;$('fT').placeholder='Title for door '+sel;$('fB').placeholder='Dear '+($('fTo').value||'you')+',';showImg(c.img||null)}
 $('kinds').onclick=e=>{const b=e.target.closest('button');if(b)setKind(b.dataset.k)};
 $('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.d;renderDays();loadDay()};
 $('fImg').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);showImg(c.toDataURL('image/jpeg',.85));if(kindSel==='Letter')setKind('Photo')};im.onerror=()=>toast('That file could not be read as an image.');im.src=r.result};r.readAsDataURL(f);e.target.value=''};
 $('fClr').onclick=()=>showImg(null);
-$('save').onclick=()=>{const t=$('fT').value.trim(),b=$('fB').value.trim();if(!t&&!b&&!pendingImg){toast('Write something or add a photo first.');return}mine[sel]={kind:kindSel,t:t||'Door '+sel,b,img:pendingImg,mine:true};const done=sel;if(sel<24)sel++;renderDays();loadDay();keep();toast(`Door ${done} saved.`)};
+$('save').onclick=()=>{const t=$('fT').value.trim(),b=$('fB').value.trim();if(!t&&!b&&!pendingImg){toast('Write something or add a photo first.');return}mine[sel]={kind:kindSel,t:t||'Door '+sel,b,img:pendingImg,room:roomSel,mine:true};const done=sel;if(sel<24)sel++;renderDays();loadDay();keep();toast(`Door ${done} saved.`)};
 function applyMine(){names.to=$('fTo').value.trim()||'you';names.from=$('fFrom').value.trim()||'a friend';content=SAMPLE.map((a,i)=>mine[i+1]||{kind:a[0],t:a[1],b:a[2]});for(let d=1;d<=24;d++)setPhoto(d,mine[d]&&mine[d].img);$('sub').textContent=`For ${names.to}, from ${names.from}`;drawPlaque()}
 $('apply').onclick=()=>{applyMine();$('dr').classList.remove('on');toast('Your doors are ready. Tap one to step inside.')};
 $('send').onclick=async()=>{applyMine();const n=Object.keys(mine).length;const code=await pack(giftData(false));$('url').textContent=location.href.split('#')[0]+'#c='+code;$('link').classList.add('on');
@@ -1042,7 +1099,7 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('url').tex
 $('mk').onclick=()=>{$('menu').classList.remove('on');$('dr').classList.add('on')};$('mkTop').onclick=()=>$('dr').classList.add('on');
 $('drX').onclick=()=>$('dr').classList.remove('on');
 function resetContent(){content=SAMPLE.map(a=>({kind:a[0],t:a[1],b:a[2]}));names.to='you';names.from='a friend'}
-function flyHome(cb){busy=true;controls.autoRotate=false;$('hint').style.opacity=1;flyTo(home.p.clone(),home.t.clone(),RM?.6:2.8,()=>{busy=false;controls.maxDistance=18;controls.autoRotateSpeed=.35;controls.autoRotate=!RM;cb&&cb()})}
+function flyHome(cb){busy=true;controls.autoRotate=false;$('hint').style.opacity=1;flyTo(home.p.clone(),home.t.clone(),RM?.4:1.4,()=>{busy=false;controls.maxDistance=18;controls.autoRotateSpeed=.35;controls.autoRotate=!RM;cb&&cb()})}
 function flyLand(){busy=true;controls.maxDistance=160;flyTo(land.p.clone(),land.t.clone(),RM?.6:2.4,()=>{busy=false;controls.autoRotate=false})}
 function goPublic(){flyHome();resetContent();applyData(PUBLIC_DATA,false);setMode('public');refreshNames();for(let d=1;d<=24;d++)setPhoto(d,content[d-1].img);if(!unlockedUpTo&&!preview)toast('The first door opens on 1 December.')}
 function goMake(){const was=mode;setMode('maker');applyMine();if(was==='choose')flyHome(()=>$('dr').classList.add('on'));else $('dr').classList.add('on')}

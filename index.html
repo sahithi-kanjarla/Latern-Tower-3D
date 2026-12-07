@@ -45,18 +45,47 @@ h1{font:800 clamp(26px,3vw,38px)/1.05 "Shippori Mincho",Georgia,serif;margin:0;t
 .warn{color:#ffcf8a;font-size:13px;margin:10px 0 0}.warn:empty{display:none}
 .mode-public #mk,.mode-public #prevRow,.mode-public .mkTop,.mode-gift #mk,.mode-gift #prevRow,.mode-gift .mkTop,.mode-gift #mkLink,.mode-gift #homeBtn,.mode-maker #mkLink{display:none}
 .mode-choose #mainUI{opacity:0;pointer-events:none}.mode-choose #mainUI *{pointer-events:none!important}
-.choose{display:none;position:fixed;inset:0;z-index:7;pointer-events:none;flex-direction:column;align-items:center;justify-content:space-between;padding:max(30px,6vh) 20px max(22px,4vh)}.mode-choose .choose{display:flex;animation:lin 1.2s ease both}
-@keyframes lin{from{opacity:0}to{opacity:1}}
-.lhead{text-align:center;max-width:640px}.lhead .eyebrow{margin-bottom:10px}
-.choose h2{font:800 clamp(34px,5.4vw,58px)/1.02 "Shippori Mincho",Georgia,serif;margin:0 0 10px;color:#f6f1e7;text-shadow:0 4px 30px rgba(0,0,0,.5)}.choose p{color:#c3c9e2;margin:0;font-size:clamp(14px,1.5vw,16px)}
-.choose .eyebrow{color:var(--amber)}
-.lfoot{display:flex;flex-direction:column;align-items:center}
+/* ---------- landing ---------- */
+.choose{display:none;position:fixed;inset:0;z-index:7;pointer-events:none;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(74px,10vh,108px) 22px clamp(24px,4.5vh,44px)}
+.mode-choose .choose{display:flex}
+.lbar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:clamp(18px,3vh,28px) clamp(20px,3.4vw,44px);animation:up 1s .1s both cubic-bezier(.2,.7,.2,1)}
+.brand{display:flex;align-items:center;gap:10px;font:700 16px/1 "Shippori Mincho",Georgia,serif;color:#f4ead6;letter-spacing:.02em}
+.brand svg{filter:drop-shadow(0 0 10px rgba(255,190,110,.55))}
+.lchip{pointer-events:auto;display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);font:600 13px/1 "Zen Maru Gothic",sans-serif;color:#d9dcec}
+.lchip i{width:8px;height:8px;border-radius:50%;background:#ffc46b;box-shadow:0 0 0 0 rgba(255,196,107,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,196,107,.55)}70%{box-shadow:0 0 0 10px rgba(255,196,107,0)}100%{box-shadow:0 0 0 0 rgba(255,196,107,0)}}
+.lhead{text-align:center;max-width:960px}
+.lhead>*{animation:up 1.1s both cubic-bezier(.2,.7,.2,1)}.lhead>:nth-child(2){animation-delay:.12s}.lhead>:nth-child(3){animation-delay:.24s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.choose .eyebrow{display:inline-flex;align-items:center;gap:14px;color:#e9b96e;font:700 11px/1 "Zen Maru Gothic",sans-serif;letter-spacing:.32em;text-transform:uppercase;margin:0 0 14px;text-shadow:none}
+.choose .eyebrow::before,.choose .eyebrow::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,rgba(233,185,110,.8))}
+.choose .eyebrow::after{transform:scaleX(-1)}
+.choose h2{white-space:nowrap;font:800 clamp(36px,5.2vw,70px)/1 "Shippori Mincho",Georgia,serif;margin:0;color:#f8f1e4;letter-spacing:-.012em;text-shadow:0 0 50px rgba(255,196,120,.16),0 4px 30px rgba(0,0,0,.45)}
+.choose h2 em{font-style:normal;background:linear-gradient(180deg,#ffe2a8,#e9a95a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.choose p{margin:12px auto 0;max-width:560px;color:#b8bfd9;font:400 clamp(14px,1.45vw,16.5px)/1.65 "Zen Maru Gothic",sans-serif}
+.lfoot{display:flex;flex-direction:column;align-items:center;gap:16px;animation:up 1.1s .45s both cubic-bezier(.2,.7,.2,1)}
+.opts{pointer-events:auto;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center}
+.opt{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font:700 15px/1 "Zen Maru Gothic",sans-serif;letter-spacing:.01em;cursor:pointer;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background .25s,border-color .25s;color:#f6efe2;border:1px solid rgba(246,239,226,.28);background:rgba(10,14,36,.35);backdrop-filter:blur(10px)}
+.opt:hover{transform:translateY(-2px);border-color:rgba(246,239,226,.6);background:rgba(255,255,255,.07)}
+.opt svg{transition:transform .25s}.opt:hover svg{transform:translateX(3px)}
+#goAll{border:0;padding:0 24px 0 28px;color:#fff9f0;background:linear-gradient(180deg,#d9503f 0%,#b0262f 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 14px 40px -8px rgba(217,80,63,.65),0 0 0 1px rgba(255,140,110,.25)}
+#goAll:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 18px 46px -6px rgba(217,80,63,.8),0 0 0 1px rgba(255,160,120,.4)}
+#goAll::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);transition:left .7s}
+#goAll:hover::after{left:120%}
+.opt:focus-visible{outline:2px solid #e9b96e;outline-offset:4px}
+.lcount{font:700 11px/1 "Zen Maru Gothic",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8d95b6}
+.lcount b{color:#e9b96e}
+/* atmosphere */
+.flakes{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6;opacity:0;transition:opacity 1.4s}
+.mode-choose .flakes{opacity:1}
+.lglow{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:0;transition:opacity 1.6s;background:radial-gradient(42% 36% at 50% 60%,rgba(255,176,96,.16),rgba(255,140,80,.05) 55%,transparent 75%);mix-blend-mode:screen}
+.mode-choose .lglow{opacity:1}
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:9;opacity:0;transition:opacity 1.4s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay;animation:grain 1.2s steps(6) infinite}
+.mode-choose .grain{opacity:.09}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+@media(max-width:640px){.choose{padding:84px 18px 24px}.choose h2{white-space:normal}.lchip{display:none}.opts{flex-direction:column;width:100%;max-width:340px}.opt{width:100%;justify-content:center}.choose p{max-width:320px}}
+@media(prefers-reduced-motion:reduce){.lhead>*,.lfoot,.lbar,.grain,.lchip i{animation:none}}
 
-.opts{pointer-events:auto;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.opt{min-height:50px;padding:0 28px;border-radius:999px;font:700 15px "Zen Maru Gothic",sans-serif;letter-spacing:.01em;cursor:pointer;transition:transform .2s,background .2s;border:1.5px solid rgba(246,241,231,.75);background:rgba(16,20,44,.45);color:#f6f1e7;backdrop-filter:blur(8px)}
-.opt:hover{transform:translateY(-2px);background:rgba(255,255,255,.12)}
-#goAll{background:#b3262f;border-color:#b3262f;color:#fff8ef;box-shadow:0 10px 30px rgba(179,38,47,.45)}#goAll:hover{background:#b72a35}
-.opt:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 .menu hr{border:0;border-top:1px solid var(--edge);margin:6px 4px}
 .sw{appearance:none;width:38px;height:22px;border-radius:11px;background:rgba(255,255,255,.2);position:relative;margin:0;cursor:pointer;transition:background .2s;flex:none}
 .sw::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
@@ -134,7 +163,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   <div class="hint" id="hint">Drag to walk around the tower. Tap any door to step inside.</div>
   <div class="foot"><div class="pill" id="cnt"><b>0</b> of 24 rooms lit</div><button class="tonight" id="tonight">Open tonight’s door <span id="tN">7</span></button></div>
 </div>
-<div class="choose" id="choose"><div class="lhead"><div class="eyebrow">An advent calendar</div><h2>The Lantern Tower</h2><p>24 little rooms, one for each night of December.</p></div><div class="lfoot"><div class="opts"><button id="goAll" class="opt">View the calendar</button><button id="goMake" class="opt">Create your own</button></div></div></div>
+<canvas class="flakes" id="flakes" aria-hidden="true"></canvas><div class="lglow" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+<div class="choose" id="choose">
+ <header class="lbar"><div class="brand"><svg width="22" height="26" viewBox="0 0 22 26" fill="none"><path d="M11 1v3" stroke="#e9b96e" stroke-width="1.6" stroke-linecap="round"/><path d="M5 8h12l-1.5-3h-9z" fill="#e9b96e"/><rect x="5" y="8" width="12" height="13" rx="2.5" stroke="#e9b96e" stroke-width="1.6"/><path d="M11 11.5c2 2.2 2 4.3 0 6.2-2-1.9-2-4 0-6.2z" fill="#ffc46b"/><path d="M4 22.5h14" stroke="#e9b96e" stroke-width="1.6" stroke-linecap="round"/></svg><span>Lantern Tower</span></div><div class="lchip" id="lchip"><i></i><span id="lchipT">December</span></div></header>
+ <div class="lhead"><div class="eyebrow">An advent calendar</div><h2>The <em>Lantern</em> Tower</h2><p>Twenty-four little rooms. One door glows open every night until Christmas.</p></div>
+ <div class="lfoot"><div class="opts"><button id="goAll" class="opt">Open the calendar<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="goMake" class="opt">Make one for someone</button></div><div class="lcount" id="lcount"></div></div>
+</div>
 <div class="menu" id="menu" role="menu">
   <label id="prevRow">Open every door <input type="checkbox" class="sw" id="prev"></label>
   <label>Sound <input type="checkbox" class="sw" id="snd" checked></label>
@@ -311,7 +345,7 @@ scene.environment=makeEnv(0x0e1634,0x2a2b3a,[[0xffb060,6,1,4,.8],[0xffb060,-6,1,
 // sky, stars, light
 const sky=new THREE.Mesh(new THREE.SphereGeometry(150,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{n:{value:0},cr:{value:0}},
  vertexShader:'varying vec3 vp;void main(){vp=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:'uniform float n,cr;varying vec3 vp;void main(){float h=normalize(vp).y;vec3 top=mix(vec3(.24,.30,.55),vec3(.02,.035,.11),n);vec3 mid=mix(vec3(.62,.45,.62),vec3(.07,.10,.24),n);vec3 bot=mix(vec3(.98,.66,.46),vec3(.13,.17,.33),n);vec3 c=mix(bot,mid,smoothstep(-.02,.18,h));c=mix(c,top,smoothstep(.18,.7,h));vec3 k=mix(vec3(.98,.93,.85),vec3(.94,.90,.83),smoothstep(-.4,.6,h));gl_FragColor=vec4(mix(c,k,cr),1.);}'}));
+ fragmentShader:'uniform float n,cr;varying vec3 vp;void main(){float h=normalize(vp).y;vec3 top=mix(vec3(.24,.30,.55),vec3(.02,.035,.11),n);vec3 mid=mix(vec3(.62,.45,.62),vec3(.07,.10,.24),n);vec3 bot=mix(vec3(.98,.66,.46),vec3(.13,.17,.33),n);vec3 c=mix(bot,mid,smoothstep(-.02,.18,h));c=mix(c,top,smoothstep(.18,.7,h));vec3 k=mix(vec3(.03,.045,.13),vec3(.25,.17,.31),smoothstep(-.55,.03,h));k=mix(k,vec3(.10,.11,.27),smoothstep(.03,.24,h));k=mix(k,vec3(.018,.026,.085),smoothstep(.24,.9,h));gl_FragColor=vec4(mix(c,k,cr),1.);}'}));
 scene.add(sky);
 const sv=[];for(let i=0;i<900;i++){const a=rnd()*6.283,y=-.6+rnd()*1.6,r=Math.sqrt(1-y*y);sv.push(Math.cos(a)*r*140,y*140,Math.sin(a)*r*140)}
 const sg0=new THREE.BufferGeometry();sg0.setAttribute('position',new THREE.Float32BufferAttribute(sv,3));
@@ -878,7 +912,7 @@ const pMat=new THREE.ShaderMaterial({uniforms:{tex:{value:portalRT.texture},r:{v
 {const q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),pMat);q.frustumCulled=false;pScene.add(q)}
 const ROOMPAL=[{paper:0,wain:0x4a2a20,vel:0xe0b45a,ch:0x1d5c4c},{paper:1,wain:0x2a5c4f,vel:0xa3202f,ch:0xa3202f},{paper:2,wain:0x6b4a2c,vel:0xc8363c,ch:0xb8443c}];
 const home={p:new THREE.Vector3(),t:new THREE.Vector3(0,3.6,0)},land={p:new THREE.Vector3(),t:new THREE.Vector3(-.8,2.4,-1.6)};
-let lensPx=0;
+let lensPx=0,par=0,parT=0;const UPV=new THREE.Vector3(0,1,0);addEventListener('pointermove',e=>{parT=RM?0:(e.clientX/innerWidth-.5)*-2});
 function setLand(){const a=innerWidth/innerHeight,dist=a<.7?70:a<1.1?45:34;land.p.set(land.t.x+dist*.5,land.t.y,land.t.z+dist*.866);fitLand()}
 // fit the island (rock tip to tower top) into the gap between the title and the buttons, keeping the view level
 function fitLand(){if(!document.querySelector)return;const hd=document.querySelector('.lhead'),ft=document.querySelector('.lfoot');if(!hd||!ft)return;const r1=hd.getBoundingClientRect(),r2=ft.getBoundingClientRect();if(!r1.height||!r2.height)return;
@@ -985,10 +1019,10 @@ function roomStep(dt,t){{
   rlook.x+=(rlookT.x-rlook.x)*.08;rlook.y+=(rlookT.y-rlook.y)*.08;
   rcam.lookAt(.1+rlook.x*2.5+Math.sin(t*.3)*.03,.85-rlook.y*2+Math.sin(t*.4)*.015,-.4);
   roomTicks.forEach(f=>f(t,dt));tickCenter(dt,t);if(RP.propTick)RP.propTick(t);rupdate(dt);}}
-const FOGN=new THREE.Color(0x223060),FOGC=new THREE.Color(0xf3ead9);let creamK=0;
+const FOGN=new THREE.Color(0x223060),FOGC=new THREE.Color(0x121738);let creamK=0;
 function outsideStep(dt,t){
  if(fly){fly.k=Math.min(1,fly.k+dt/fly.dur);const e=ease(fly.k);camera.position.lerpVectors(fly.p0,fly.p1,e);controls.target.lerpVectors(fly.t0,fly.t1,e);if(fly.k>=1){const dn=fly.done;fly=null;dn&&dn()}}
- controls.enabled=!busy;if(busy||fly)camera.lookAt(controls.target);else controls.update();
+ controls.enabled=!busy&&mode!=='choose';if(busy||fly)camera.lookAt(controls.target);else if(mode==='choose'){par+=(parT-par)*.035;const v=land.p.clone().sub(land.t).applyAxisAngle(UPV,par*.09);camera.position.copy(land.t).add(v);controls.target.copy(land.t);camera.lookAt(land.t)}else controls.update();
  const lit=order.length/24;
  topStar.material.emissiveIntensity=.35+lit*1.1;topGlow.material.opacity=.2+lit*.45;topStar.rotation.y=Math.sin(t*.35)*.5;
  bulbM.forEach((m,i)=>m.emissiveIntensity=.9+Math.sin(t*2.2+i*2)*.5);
@@ -1005,13 +1039,13 @@ function outsideStep(dt,t){
  pool.forEach(l=>{if(l.userData.d)l.intensity=doors[l.userData.d].t*(1.2+Math.sin(t*9+l.userData.d)*.08)});
  extras.forEach(f=>f(t));
  sky.position.copy(camera.position);stars.position.copy(camera.position);
- {const L=mode==='choose',q=Math.min(1,dt*1.6);scene.fog.near+=((L?120:22)-scene.fog.near)*q;scene.fog.far+=((L?320:60)-scene.fog.far)*q;hemi.intensity=.55+.2*creamK;sun.intensity=.55+.25*creamK;renderer.toneMappingExposure=1.22+.06*creamK;creamK+=((L?1:0)-creamK)*q;sky.material.uniforms.cr.value=0;stars.material.opacity=.8;moon.material.opacity=1-creamK;scene.fog.color.copy(FOGN)}
+ {const L=mode==='choose',q=Math.min(1,dt*1.6);scene.fog.near+=((L?120:22)-scene.fog.near)*q;scene.fog.far+=((L?320:60)-scene.fog.far)*q;hemi.intensity=.55+.2*creamK;sun.intensity=.55+.25*creamK;renderer.toneMappingExposure=1.22+.06*creamK;creamK+=((L?1:0)-creamK)*q;sky.material.uniforms.cr.value=creamK;stars.material.opacity=.8+.2*creamK;moon.material.opacity=1-creamK;scene.fog.color.copy(FOGN).lerp(FOGC,creamK)}
  ISL.forEach(g=>{g.position.y=g.userData.y+Math.sin(t*.5+g.userData.ph)*.6;g.rotation.y+=dt*.03});if(ISL.clouds)ISL.clouds.rotation.y+=dt*.008;
  for(let i=0;i<N;i++){const k=i*3;sp[k+1]-=(.55+sph[i]*.06)*dt;sp[k]+=Math.sin(t*.6+sph[i])*.15*dt;sp[k+2]+=Math.cos(t*.5+sph[i])*.12*dt;if(sp[k+1]<0){sp[k+1]=16;sp[k]=(rnd()-.5)*30;sp[k+2]=(rnd()-.5)*30}}
  sng.attributes.position.needsUpdate=true;
  for(let i=0;i<BN;i++){if(bl[i]<=0)continue;const k=i*3;bl[i]-=dt*.8;bv[k+1]-=3*dt;bv[k]*=.985;bv[k+2]*=.985;bp[k]+=bv[k]*dt;bp[k+1]+=bv[k+1]*dt;bp[k+2]+=bv[k+2]*dt;const a=Math.max(0,bl[i]);bc[k]=bb[k]*a;bc[k+1]=bb[k+1]*a;bc[k+2]=bb[k+2]*a;if(bl[i]<=0)bp[k+1]=-999}
  bg.attributes.position.needsUpdate=true;bg.attributes.color.needsUpdate=true;
- {const lp=lensPx*creamK;if(Math.abs(lp)>.5)camera.setViewOffset(innerWidth,innerHeight,0,-lp,innerWidth,innerHeight);else if(camera.view&&camera.view.enabled)camera.clearViewOffset()}
+ {const lp=(lensPx+(RM?0:Math.sin(t*.7)*5))*creamK;drawFlakes(t);if(Math.abs(lp)>.5)camera.setViewOffset(innerWidth,innerHeight,0,-lp,innerWidth,innerHeight);else if(camera.view&&camera.view.enabled)camera.clearViewOffset()}
  renderer.render(scene,camera);
  if(portal){portal.k=Math.min(1,portal.k+dt/portal.dur);roomStep(dt,t);const e=ease(portal.k),r=portal.out?1.6*(1-e):.03+1.6*Math.pow(e,1.4);
   pMat.uniforms.r.value=r;pMat.uniforms.rim.value=portal.out?portal.k:1-portal.k;pMat.uniforms.asp.value=innerWidth/innerHeight;
@@ -1020,7 +1054,21 @@ function outsideStep(dt,t){
  requestAnimationFrame(frame)}
 function refreshNames(){$('sub').textContent=`For ${names.to}, from ${names.from}`;drawPlaque()}
 function loadPhotos(){for(let d=1;d<=24;d++)if(content[d-1].img)setPhoto(d,content[d-1].img)}
-function start(){refreshNames();loadPhotos();if(location.hash.startsWith('#c='))unpack(location.hash.slice(3)).then(D=>{applyData(D,true);mode='gift';setMode('gift');refreshNames();toast(`A calendar for ${names.to}, from ${names.from}.`)}).catch(()=>toast('This calendar link looks broken. Ask for a new one.'));updateCount();assignLights();size();if(mode==='choose'){camera.position.copy(land.p);controls.target.copy(land.t);controls.maxDistance=160;controls.autoRotate=false;scene.fog.near=120;scene.fog.far=320;creamK=1}else{camera.position.copy(home.p);controls.target.copy(home.t)}frame();if(!unlockedUpTo&&mode==='gift')toast('The first door opens on 1 December.');window.__lt={openDoor,leaveRoom,openCenter,state:()=>({inRoom,busy,centerState})}}
+const flk=(()=>{const cv=$('flakes'),cx=cv&&cv.getContext&&cv.getContext('2d');let W=1,H=1,F=[],dpr=1,blank=false;
+ const mk=init=>{const z=Math.random();return{x:Math.random()*W,y:init?Math.random()*H:-12,z,r:(.55+z*z*2.7)*dpr,vy:(.22+z*.85)*dpr,ph:Math.random()*6.28,a:.3+z*.6}};
+ const rs=()=>{if(!cx)return;dpr=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr;const n=RM?40:Math.round(Math.min(230,innerWidth*innerHeight/6500));F=Array.from({length:n},()=>mk(true))};
+ addEventListener('resize',rs);rs();
+ return t=>{if(!cx)return;if(mode!=='choose'&&creamK<.01){if(!blank){cx.clearRect(0,0,W,H);blank=true}return}blank=false;cx.clearRect(0,0,W,H);
+  for(const f of F){if(!RM){f.y+=f.vy;f.x+=Math.sin(t*.5+f.ph)*.3*dpr+par*.25*f.z*dpr}if(f.y>H+12||f.x<-24||f.x>W+24)Object.assign(f,mk(false));
+   cx.globalAlpha=f.a;if(f.r>2.1*dpr){const g=cx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*1.9);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=g;cx.beginPath();cx.arc(f.x,f.y,f.r*1.9,0,6.283);cx.fill()}
+   else{cx.fillStyle='#fff';cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill()}}cx.globalAlpha=1}})();
+function drawFlakes(t){flk(t)}
+{const d=now.getDate(),mo=now.getMonth();let chip,cnt;
+ if(mo===11&&d<=24){chip=`Door ${d} is open tonight`;const n=25-d;cnt=`<b>${n}</b> ${n===1?'night':'nights'} until Christmas`}
+ else if(mo===11){chip='Merry Christmas';cnt='All 24 rooms are lit'}
+ else{chip='Opens 1 December';const n=Math.ceil((new Date(now.getFullYear(),11,1)-now)/864e5);cnt=`<b>${n}</b> days until the first door`}
+ $('lchipT').textContent=chip;$('lcount').innerHTML=cnt}
+function start(){refreshNames();loadPhotos();if(location.hash.startsWith('#c='))unpack(location.hash.slice(3)).then(D=>{applyData(D,true);mode='gift';setMode('gift');refreshNames();toast(`A calendar for ${names.to}, from ${names.from}.`)}).catch(()=>toast('This calendar link looks broken. Ask for a new one.'));updateCount();assignLights();size();if(mode==='choose'){const iv=land.p.clone().sub(land.t).applyAxisAngle(UPV,-.45).multiplyScalar(1.5);camera.position.copy(land.t).add(iv).add(new THREE.Vector3(0,-4,0));controls.target.copy(land.t);controls.maxDistance=160;controls.autoRotate=false;scene.fog.near=120;scene.fog.far=320;creamK=1;flyTo(land.p.clone(),land.t.clone(),RM?.05:3.4)}else{camera.position.copy(home.p);controls.target.copy(home.t)}frame();if(!unlockedUpTo&&mode==='gift')toast('The first door opens on 1 December.');window.__lt={openDoor,leaveRoom,openCenter,state:()=>({inRoom,busy,centerState})}}
 Promise.race([document.fonts.load('800 40px "Shippori Mincho"'),new Promise(r=>setTimeout(r,1500))]).finally(start);
 }
 

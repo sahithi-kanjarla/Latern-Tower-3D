@@ -23,24 +23,36 @@ Each door holds one of four things:
 
 | Kind | In the room |
 | --- | --- |
-| Letter | A tall paper letter that opens by itself. Long letters split into pages, with Next and Back. |
-| Gift | A gift box. Tap it, a fortune cookie floats out, tap again to break it and read the fortune slip. |
+| Letter | A paper letter card. Long letters split into pages, with Next and Back. |
 | Photo | A framed picture with a caption. |
-| Video | A video that plays when you press play (YouTube link, video link or uploaded file). |
+| Video | A YouTube video, a Spotify song, or a video link. |
+| Voice | A voice note with a play button, and a little radio in the room. |
 
-Rooms come in five styles: Hearth, Log cabin, Nordic, Library and Candy.
+Each opened door shows a small peek of what was inside: a framed print, an envelope, a record, a screen or a radio.
 
 ## Filling in your own days
 
-Edit `days.js` in any text editor. The notes at the top explain each field: `kind`, `title`, `message`, `photo`, `link` and `room`. `to` and `from` set the names on the plaque.
+Edit `days.js` in any text editor. The notes at the top explain each field: `kind`, `title`, `message`, `photo`, `link` and `audio`. `to` and `from` set the names on the plaque.
 
 ## Making one for someone
 
-In "Make one for someone", pick a door, choose what waits inside and a room style, and save. Work is kept in the browser, so you can carry on later. When you're done:
+"Make one for someone" opens the maker. It has three screens:
 
-- **Download gift file** saves one `.html` file with the words, photos and video files inside. Send it by email or chat and it opens in any browser.
-- **Get share link** makes a link that carries the words and video links (photos and video files are too big for a link). Share links work for other people once the site is online.
+- **Your lanterns**: every lantern made on this device, with Edit, Copy link and Remove.
+- **The editor**: pick a door and write a letter, add a photo, a video or song link, or record a voice note. It saves online as you type.
+- **Share**: a short link like `…#l=abcd2345` to send. Whoever opens it gets the tower, no app or sign-up. You can also set a 6-digit PIN, so you can edit the lantern from another device by pasting the link and the PIN.
+
+There are no accounts. Each device keeps a long secret key for the lanterns it made. The PIN only lets another device get its own key, and five wrong PINs lock it for 15 minutes.
+
+## Online storage (Supabase, free plan)
+
+Lanterns, photos and voice notes are stored in a free Supabase project. The setup is in `supabase/`:
+
+- `supabase/schema.sql`: tables, security rules and the functions the site calls.
+- `supabase/functions/media/index.ts`: checks and stores photo and voice uploads. Photos up to 1.5 MB, voice notes up to about 3 minutes, 60 files per lantern. New uploads stop at 900 MB with "The tower is full for now".
+
+To change the public calendar, open the `public_days` table in the Supabase Table Editor and edit a day. The site reads it on load. `days.js` is only the fallback when the database can't be reached.
 
 ## Putting it online (free)
 
-Upload this folder to Netlify Drop, GitHub Pages or Vercel. Photos inside the 3D rooms only show when the site is online or served from a local server; opened straight from your computer, the browser blocks pictures in 3D.
+Deploy this folder as a static site on Vercel, Netlify or Cloudflare Pages. There is no build step. Test saving and sharing on the online site rather than a file opened from your computer.

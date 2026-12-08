@@ -401,10 +401,11 @@ const unlockedUpTo=now.getMonth()===11?Math.min(now.getDate(),24):0;
 const todayDay=unlockedUpTo&&now.getDate()<=24?now.getDate():0;
 let preview=location.hash==='#preview';const canOpen=d=>preview||d<=unlockedUpTo;
 let order=[];
-try{const s=JSON.parse(localStorage.getItem('lt-open')||'null');if(Array.isArray(s))order=s.filter(d=>d>=1&&d<=24)}catch(e){}
-if(!order.length)for(let d=1;d<Math.min(unlockedUpTo,7);d++)order.push(d);
+const GIFT=location.hash.startsWith('#c='),OKEY=GIFT?'lt-open-'+(()=>{let h=5381;const x=location.hash;for(let i=0;i<x.length;i++)h=(h*33^x.charCodeAt(i))>>>0;return h.toString(36)})():'lt-open';
+try{const s=JSON.parse(localStorage.getItem(OKEY)||'null');if(Array.isArray(s))order=s.filter(d=>d>=1&&d<=24)}catch(e){}
+if(!order.length&&!GIFT)for(let d=1;d<Math.min(unlockedUpTo,7);d++)order.push(d);
 const isOpen=d=>order.includes(d);
-const save=()=>{try{localStorage.setItem('lt-open',JSON.stringify(order))}catch(e){}};
+const save=()=>{try{localStorage.setItem(OKEY,JSON.stringify(order))}catch(e){}};
 
 // ---------- three ----------
 let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true})}catch(e){$('stage').innerHTML='<p style="max-width:420px;margin:30vh auto 0;padding:0 20px;text-align:center;font-size:18px">This 3D calendar needs WebGL, which this browser has turned off. Try Chrome, Safari or Firefox with hardware acceleration on.</p>';throw e}
@@ -762,13 +763,48 @@ for(let f=0;f<FL;f++)for(let s=0;s<6;s++){
  const ring=glow(face,1.25,0,.66,AP+.12,0);
  [door,num,niche].forEach(m=>{m.userData.day=d;pickables.push(m)});
  const h={d,f,s,ang,face,piv,dm,inM,nm,spill,ring,room,tick:null,ang0:0,vel:0,t:isOpen(d)?1:0,lit:null,wob:0,photo:null};
- h.piv.rotation.y=-h.t*1.95;h.tick=ROOMS[d-1](room);room.traverse(o=>{if(o.isMesh)o.castShadow=false});
+ h.piv.rotation.y=-h.t*1.95;h.tick=null;room.traverse(o=>{if(o.isMesh)o.castShadow=false});
  doors[d]=h;
 }
 const doorCenter=(h)=>h.face.localToWorld(new THREE.Vector3(0,.62,AP));
 const doorNormal=(h)=>new THREE.Vector3(Math.sin(h.ang),0,Math.cos(h.ang));
 // photo frames behind doors
-function setPhoto(d,url){const h=doors[d];if(h.photo){h.room.remove(h.photo);h.photo=null}if(!url)return;const tx=new THREE.TextureLoader().load(url,t=>{if(!pic)return;t.encoding=THREE.sRGBEncoding;const im=t.image,a=im.width/im.height;pic.scale.set(Math.min(1,a),Math.min(1,1/a),1)});const g=new THREE.Group();add(g,B(.5,.5,.02),goldM,0,0,0,false);var pic=add(g,new THREE.PlaneGeometry(.46,.46),new THREE.MeshBasicMaterial({map:tx}),0,0,.012,false);g.position.set(0,.6,-.25);h.room.add(g);h.photo=g}
+function setPhoto(d,url){const h=doors[d];if(!h)return;h.room.clear();h.photo=null;h.tick=null;const c=content[d-1]||{},k=centerOf(c),g=new THREE.Group();g.position.z=.02;h.room.add(g);h.photo=g;
+ const lit=tx=>{tx.encoding=THREE.sRGBEncoding;return new THREE.MeshStandardMaterial({map:tx,emissive:0xffffff,emissiveMap:tx,emissiveIntensity:.32,roughness:.85})};
+ glow(g,.85,0,.48,-.04,.3);
+ if(k==='Photo'){const src=c.img||url,tx=src?new THREE.TextureLoader().load(src,t=>{const im=t.image,a=im.width/im.height;fit(a)}):new THREE.CanvasTexture(painting(d));
+  const fr=new THREE.Group();fr.position.set(0,.5,.02);fr.rotation.x=-.06;g.add(fr);const fw=M(0x3b2416,{roughness:.55});
+  const mat=add(fr,new THREE.PlaneGeometry(.46,.46),M(0xf4efe4,{roughness:.95}),0,0,0,false);
+  const bars=[[0,.24,.5,.03],[0,-.24,.5,.03],[-.24,0,.03,.5],[.24,0,.03,.5]].map(([x,y,w,hh])=>add(fr,B(w,hh,.03),fw,x,y,.008,false));
+  const pic=add(fr,new THREE.PlaneGeometry(.4,.4),lit(tx),0,0,.004,false);
+  function fit(a){if(!a||!isFinite(a))return;const sx=Math.min(1,a),sy=Math.min(1,1/a);pic.scale.set(sx,sy,1);mat.scale.set(sx,sy,1);fr.children.forEach(o=>{if(o!==pic&&o!==mat){o.position.x*=1;}});bars[0].position.y=bars[0].userData.y=.2*sy+.04;bars[1].position.y=-(.2*sy+.04);bars[2].position.x=-(.2*sx+.04);bars[3].position.x=.2*sx+.04;bars[0].scale.x=bars[1].scale.x=(.4*sx+.11)/.5;bars[2].scale.y=bars[3].scale.y=(.4*sy+.11)/.5}
+  if(!src)fit(4/3);
+  add(g,B(.05,.06,.12),fw,0,.2,-.02,false)}
+ else if(k==='Video'){const sp=spot(c.link);
+  if(sp){const rec=new THREE.Group();rec.position.set(0,.48,.03);rec.rotation.x=-.05;g.add(rec);
+   add(rec,new THREE.CircleGeometry(.22,40),M(0x141414,{roughness:.35,metalness:.2}),0,0,0,false);
+   for(let r=.08;r<.21;r+=.025)add(rec,new THREE.RingGeometry(r,r+.003,40),new THREE.MeshBasicMaterial({color:0x2e2e2e}),0,0,.001,false);
+   const lab=add(rec,new THREE.CircleGeometry(.07,28),lit(canvasTex(128,128,(x,w,hh)=>{x.fillStyle='#b3242f';x.fillRect(0,0,w,hh);x.fillStyle='#f6d38a';x.font='700 18px Georgia,serif';x.textAlign='center';x.fillText('♪',w/2,hh/2+6);x.fillStyle='#111';x.beginPath();x.arc(w/2,hh/2,5,0,6.3);x.fill()})),0,0,.002,false);
+   add(g,B(.36,.03,.12),M(0x3b2416),0,.24,0,false);h.tick=()=>{rec.rotation.z-=.012}}
+  else{const tv=new THREE.Group();tv.position.set(0,.46,.03);g.add(tv);add(tv,RB(.5,.36,.06,.03),M(0x2a1d16,{roughness:.5}),0,0,-.03,false);
+   const pt=new THREE.CanvasTexture(videoPoster(c));add(tv,new THREE.PlaneGeometry(.44,.29),lit(pt),0,0,.002,false);
+   add(tv,new THREE.CircleGeometry(.055,24),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.85}),0,0,.006,false);
+   const tri=new THREE.Shape();tri.moveTo(-.018,-.025);tri.lineTo(.028,0);tri.lineTo(-.018,.025);add(tv,new THREE.ShapeGeometry(tri),new THREE.MeshBasicMaterial({color:0xb3242f}),.004,0,.008,false)}}
+ else if(k==='Voice'){const rg=new THREE.Group();rg.position.set(0,.3,.04);g.add(rg);const wd=M(0x6b3e22,{roughness:.45});
+  add(rg,RB(.42,.3,.2,.05),wd,0,0,0,false);
+  add(rg,new THREE.PlaneGeometry(.22,.17),lit(canvasTex(128,96,(x,w,hh)=>{x.fillStyle='#d8c39a';x.fillRect(0,0,w,hh);x.strokeStyle='rgba(80,50,20,.55)';x.lineWidth=2;for(let i=6;i<w;i+=8){x.beginPath();x.moveTo(i,4);x.lineTo(i,hh-4);x.stroke()}})),-.07,0,.101,false);
+  const dial=add(rg,new THREE.CircleGeometry(.045,24),new THREE.MeshStandardMaterial({color:0xffe2a8,emissive:0xffb050,emissiveIntensity:.8}),.12,.03,.102,false);
+  add(rg,C(.02,.025,12),M(0x2a1a12),.12,-.07,.11,false).rotation.x=Math.PI/2;
+  add(rg,C(.005,.26,6),M(0x999999,{metalness:.8,roughness:.3}),.14,.25,-.04,false).rotation.z=-.35;
+  h.tick=t=>{dial.material.emissiveIntensity=.7+Math.sin(t*2)*.15}}
+ else{const ev=new THREE.Group();ev.position.set(0,.42,.05);ev.rotation.set(-.12,0,-.06);g.add(ev);
+  const et=canvasTex(320,220,(x,w,hh)=>{const gr=x.createLinearGradient(0,0,0,hh);gr.addColorStop(0,'#fbf3e0');gr.addColorStop(1,'#efe0c0');x.fillStyle=gr;x.fillRect(0,0,w,hh);x.strokeStyle='rgba(150,110,60,.45)';x.lineWidth=3;x.beginPath();x.moveTo(4,4);x.lineTo(w/2,hh*.56);x.lineTo(w-4,4);x.stroke();x.beginPath();x.moveTo(4,hh-4);x.lineTo(w*.4,hh*.5);x.moveTo(w-4,hh-4);x.lineTo(w*.6,hh*.5);x.stroke();x.strokeStyle='rgba(150,110,60,.3)';x.strokeRect(2,2,w-4,hh-4)});
+  add(ev,new THREE.PlaneGeometry(.42,.29),lit(et),0,0,0,false);
+  const seal=add(ev,new THREE.CylinderGeometry(.045,.048,.014,24),M(0xa3202c,{roughness:.35}),0,-.005,.008,false);seal.rotation.x=Math.PI/2;
+  add(ev,new THREE.CircleGeometry(.025,20),new THREE.MeshStandardMaterial({color:0xc7303c,emissive:0x5a0a10,roughness:.3}),0,-.005,.016,false);
+  const sp2=M(0x2f5a32,{roughness:.7});[-1,1].forEach(sd=>{const l=add(ev,B(.06,.016,.004),sp2,sd*.05,.03,.012,false);l.rotation.z=sd*.5});
+  add(ev,S(.012,8),M(0xc0202a,{roughness:.3}),0,.045,.016,false)}
+ g.traverse(o=>{if(o.isMesh)o.castShadow=false})}
 
 // ---------- the square around the tower ----------
 const extras=[];
@@ -1227,11 +1263,12 @@ function glideTo(pts,tgs,dur,at,onAt,done){const N=48,P=[],L=[0];const bz=(a,b,c
 function glideStep(){const g=fly.glide,k=fly.k,f=(-2*k*k*k+3*k*k)+(k*k*k-k*k)*g.m,sd=Math.min(g.len,Math.max(0,f*g.len));let i=1;while(i<g.L.length-1&&g.L[i]<sd)i++;const a=(sd-g.L[i-1])/Math.max(1e-6,g.L[i]-g.L[i-1]);camera.position.lerpVectors(g.P[i-1],g.P[i],a);
  const e=sd/g.len,[t0,t1,t2]=g.tgs;controls.target.copy(t0).multiplyScalar((1-e)*(1-e)).addScaledVector(t1,2*(1-e)*e).addScaledVector(t2,e*e);
  if(!g.fired&&g.len-sd<=g.at){g.fired=true;g.onAt(Math.max(.25,fly.dur*(1-k)))}}
+try{controls.addEventListener('change',()=>{if(!fly&&camera.position.distanceTo(controls.target)<7)hideHint()})}catch(e){}
 function flyTo(p,t,dur=1.4,done,ez){fly={k:0,dur,ez,p0:camera.position.clone(),t0:controls.target.clone(),p1:p,t1:t,done};controls.autoRotate=false}
 const fadeTo=(on)=>$('fade').classList.toggle('on',on);
 function updateCount(){const n=order.length;$('cnt').innerHTML=`<b>${n}</b> of 24 rooms lit`;$('tN').textContent=todayDay||'1'}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>e.classList.remove('on'),2600)}
-function openDoor(d){if(busy||inRoom||mode==='choose')return;const h=doors[d];
+function openDoor(d){if(busy||inRoom||mode==='choose')return;hideHint();const h=doors[d];
  if(!canOpen(d)){h.wob=1;chime(false);const n=d-unlockedUpTo;toast(`Door ${d} opens on December ${d}.${unlockedUpTo&&n>0?` ${n} more night${n>1?'s':''} to go.`:''}`);return}
  busy=true;$('menu').classList.remove('on');$('mainUI').classList.add('off');$('hint').style.opacity=0;
  const fresh=!isOpen(d);if(fresh){order.push(d);save();updateCount();assignLights()}h.peek=1;
@@ -1345,7 +1382,8 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('url').tex
 $('mk').onclick=()=>{$('menu').classList.remove('on');$('dr').classList.add('on')};$('mkTop').onclick=()=>$('dr').classList.add('on');
 $('drX').onclick=()=>$('dr').classList.remove('on');
 function resetContent(){content=SAMPLE.map(a=>({kind:a[0],t:a[1],b:a[2]}));names.to='you';names.from='a friend'}
-function flyHome(cb){busy=true;controls.autoRotate=false;$('hint').style.opacity=1;flyTo(home.p.clone(),home.t.clone(),RM?.4:1.4,()=>{busy=false;controls.maxDistance=18;controls.autoRotateSpeed=.35;controls.autoRotate=!RM;cb&&cb()})}
+function hideHint(){clearTimeout(hideHint.k);$('hint').style.opacity=0}
+function flyHome(cb){busy=true;controls.autoRotate=false;$('hint').style.opacity=1;clearTimeout(hideHint.k);hideHint.k=setTimeout(hideHint,5500);flyTo(home.p.clone(),home.t.clone(),RM?.4:1.4,()=>{busy=false;controls.maxDistance=18;controls.autoRotateSpeed=.35;controls.autoRotate=!RM;cb&&cb()})}
 function flyLand(){busy=true;controls.maxDistance=160;flyTo(land.p.clone(),land.t.clone(),RM?.6:2.4,()=>{busy=false;controls.autoRotate=false})}
 function goPublic(){flyHome();resetContent();applyData(PUBLIC_DATA,false);setMode('public');refreshNames();for(let d=1;d<=24;d++)setPhoto(d,content[d-1].img);if(!unlockedUpTo&&!preview)toast('The first door opens on 1 December.')}
 function goMake(){const was=mode;setMode('maker');applyMine();if(was==='choose')flyHome(()=>$('dr').classList.add('on'));else $('dr').classList.add('on')}
@@ -1405,7 +1443,7 @@ function outsideStep(dt,t){
   if(portal.k>=1){const dn=portal.done;portal=null;dn&&dn()}}
  requestAnimationFrame(frame)}
 function refreshNames(){$('sub').textContent=`For ${names.to}, from ${names.from}`;drawPlaque()}
-function loadPhotos(){for(let d=1;d<=24;d++)if(content[d-1].img)setPhoto(d,content[d-1].img)}
+function loadPhotos(){for(let d=1;d<=24;d++)setPhoto(d,content[d-1].img)}
 // realistic pine silhouettes at the bottom corners, painted in depth layers with mist between
 const forest=(()=>{const cv=$('forest'),cx=cv&&cv.getContext&&cv.getContext('2d');if(!cx)return()=>{};
  let sd=7;const R=()=>(sd=sd*16807%2147483647)/2147483647;
@@ -1470,7 +1508,7 @@ function drawFlakes(t){flk(t)}
  else if(mo===11){chip='Merry Christmas';cnt='All 24 rooms are lit'}
  else{chip='Opens 1 December';const n=Math.ceil((new Date(now.getFullYear(),11,1)-now)/864e5);cnt=`<b>${n}</b> days until the first door`}
  $('lchipT').textContent=chip;$('lcount').innerHTML=cnt}
-function start(){refreshNames();loadPhotos();if(location.hash.startsWith('#c='))unpack(location.hash.slice(3)).then(D=>{applyData(D,true);mode='gift';setMode('gift');refreshNames();toast(`A calendar for ${names.to}, from ${names.from}.`)}).catch(()=>toast('This calendar link looks broken. Ask for a new one.'));updateCount();assignLights();size();if(mode==='choose'){camera.position.copy(land.p);controls.target.copy(land.t);controls.maxDistance=160;controls.autoRotate=false;scene.fog.near=120;scene.fog.far=320;creamK=1;}else{camera.position.copy(home.p);controls.target.copy(home.t)}try{prepareRoom(1);renderer.compile&&renderer.compile(roomScene,rcam)}catch(e){}frame();if(!unlockedUpTo&&mode==='gift')toast('The first door opens on 1 December.');window.__lt={openDoor,leaveRoom,openCenter,state:()=>({inRoom,busy,centerState})}}
+function start(){refreshNames();loadPhotos();if(location.hash.startsWith('#c='))unpack(location.hash.slice(3)).then(D=>{applyData(D,true);loadPhotos();mode='gift';setMode('gift');refreshNames();toast(`A calendar for ${names.to}, from ${names.from}.`)}).catch(()=>toast('This calendar link looks broken. Ask for a new one.'));updateCount();assignLights();size();if(mode==='choose'){camera.position.copy(land.p);controls.target.copy(land.t);controls.maxDistance=160;controls.autoRotate=false;scene.fog.near=120;scene.fog.far=320;creamK=1;}else{camera.position.copy(home.p);controls.target.copy(home.t)}try{prepareRoom(1);renderer.compile&&renderer.compile(roomScene,rcam)}catch(e){}frame();if(!unlockedUpTo&&mode==='gift')toast('The first door opens on 1 December.');window.__lt={openDoor,leaveRoom,openCenter,state:()=>({inRoom,busy,centerState})}}
 Promise.race([document.fonts.load('800 40px "Shippori Mincho"'),new Promise(r=>setTimeout(r,1500))]).finally(start);
 }
 

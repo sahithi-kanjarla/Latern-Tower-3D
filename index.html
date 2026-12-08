@@ -276,6 +276,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .letter.hasM h2{font-size:clamp(22px,2.4vw,28px)!important;margin:0 0 6px!important}
 .letter .pager{margin-top:auto;flex:none}
 @media(max-width:600px){.letter{left:12px!important;right:12px!important;bottom:12px!important;top:auto!important;width:auto!important;height:min(72vh,560px)!important;padding:38px 24px 18px!important;border-radius:22px!important;transform:translateY(24px)!important}.letter.on{transform:none!important}.letter .media img{max-height:26vh}}
+.myl{margin:4px 0 6px}.mylist{display:flex;flex-direction:column;gap:6px}.mylist .it{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.mylist .it.cur{border-color:rgba(255,200,120,.6);background:rgba(255,200,120,.08)}.mylist .it b{flex:1;min-width:120px;font-weight:700;font-size:14px}.mylist .it button{font-size:12px;padding:4px 10px;min-height:30px}
+.myacts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.myacts .pill{font-size:12.5px}.claim{display:none;gap:6px;flex-wrap:wrap;margin-top:8px}.claim.on{display:flex}.claim input{flex:1;min-width:140px}
+.pinBox{display:none;margin-top:10px}.pinBox.on{display:block}.pinRow{display:flex;gap:6px;margin-top:6px}.pinRow input{flex:1;letter-spacing:.3em}
+#syncS{display:block;min-height:16px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -324,7 +329,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 <aside class="drawer" id="dr" aria-label="Write your own">
   <button class="pill x" id="drX">Close</button>
   <h2>Write your own</h2>
-  <div class="sub">Choose what waits behind each door, then send it as a link or a file.</div>
+  <div class="sub">Choose what waits behind each door. It saves online as you go.</div>
+  <div class="myl" id="myL"><span class="lbl">My lanterns</span><div class="mylist" id="myList"></div>
+   <div class="myacts"><button class="pill" id="newL" type="button">+ New lantern</button><button class="pill" id="claimT" type="button">Edit one from another device</button></div>
+   <div class="claim" id="claimBox"><input type="url" id="clL" placeholder="Paste your lantern link"><input type="text" id="clP" inputmode="numeric" maxlength="6" placeholder="6-digit PIN"><button class="pill main" id="clGo" type="button">Open for editing</button></div>
+  </div>
   <div class="two">
     <div><label class="lbl" for="fTo">For</label><input type="text" id="fTo" placeholder="Their name"></div>
     <div><label class="lbl" for="fFrom">From</label><input type="text" id="fFrom" placeholder="Your name"></div>
@@ -341,12 +350,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   <div id="xCode"><label class="lbl" for="fCode">Gift code (optional)</label><input type="text" id="fCode" placeholder="A gift card or voucher code"></div>
   <div class="gideas" id="xIdeas">A gift box opens and a fortune cookie floats out. When they break it, they read your fortune on a little paper slip. Keep it short: a wish, a promise, or a clue to where a real present is hidden.</div>
   <div id="xVoice"><span class="lbl">Your voice</span><div class="photo"><button class="pill" id="recBtn" type="button">● Record</button><span id="recT" class="hint2" style="margin:0"></span><label class="pill" for="fAud">Upload audio<input type="file" id="fAud" accept="audio/*"></label><button class="pill" id="fAClr" style="display:none" type="button">Remove</button></div><audio id="fAPrev" controls style="display:none;width:100%;margin-top:8px"></audio><small class="hint2">Up to 3 minutes. Voice notes travel in the gift file, not the share link.</small></div>
-  <div id="xVid"><span class="lbl">Or a video file (gift file only)</span><div class="photo"><label class="pill" for="fVid">Choose video<input type="file" id="fVid" accept="video/*"></label><small id="fVidN"></small><button class="pill" id="fVClr" style="display:none">Remove</button></div></div>
+  <div id="xVid" hidden style="display:none"><span class="lbl">Or a video file</span><div class="photo"><label class="pill" for="fVid">Choose video<input type="file" id="fVid" accept="video/*"></label><small id="fVidN"></small><button class="pill" id="fVClr" style="display:none">Remove</button></div></div>
   <div id="xPhoto"><span class="lbl">Photo</span>
   <div class="photo"><label class="pill" for="fImg">Choose photo<input type="file" id="fImg" accept="image/*"></label><img id="fPrev" alt="Chosen photo"><button class="pill" id="fClr" style="display:none">Remove</button></div></div>
-  <div class="acts"><button class="pill" id="save">Save this door</button><button class="pill" id="apply">See it in the tower</button><button class="pill main" id="send">Get share link</button><button class="pill main" id="dl">Download gift file</button></div>
-  <div class="link" id="link"><small>Your link</small><code id="url"></code><button class="pill" id="copy">Copy link</button><p class="warn" id="warn"></p></div>
-  <div class="note">Nothing is uploaded anywhere. The link carries your words. The gift file carries your words and photos, and opens in any browser.</div>
+  <div class="acts"><button class="pill" id="save">Save this door</button><button class="pill" id="apply">See it in the tower</button><button class="pill main" id="send">Get share link</button><button class="pill main" id="dl" hidden style="display:none">Download gift file</button></div><small class="hint2" id="syncS" aria-live="polite"></small>
+  <div class="link" id="link"><small>Your link</small><code id="url"></code><button class="pill" id="copy">Copy link</button><p class="warn" id="warn"></p>
+   <div class="pinBox" id="pinBox"><small>Set a 6-digit PIN so you can edit this lantern from another phone or laptop. Keep it to yourself.</small><div class="pinRow"><input type="text" id="pinIn" inputmode="numeric" maxlength="6" placeholder="6 digits"><button class="pill" id="pinGo" type="button">Save PIN</button></div></div></div>
+  <div class="note">Your lantern is saved online and on this device. Only you can edit it. The person you send it to just opens the link.</div>
 </aside>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
@@ -389,8 +399,8 @@ let content=SAMPLE.map(a=>({kind:a[0],t:a[1],b:a[2]}));
 const names={to:'you',from:'a friend'};
 let mode=MODE;
 function applyData(D,personal){if(!D)return;if(D.to)names.to=String(D.to);if(D.from)names.from=String(D.from);(D.days||[]).forEach((x,i)=>{if(!x)return;const d=x.day||i+1;if(d<1||d>24)return;content[d-1]={kind:x.kind||'Letter',t:x.title||('December '+d),b:x.message||'',img:x.photo||null,room:x.room||'',link:x.link||'',code:x.code||'',video:x.video||null,audio:x.audio||null,mine:!!personal}})}
-const PUBLIC_DATA=window.ADVENT_DAYS||null;
-if(window.ADVENT_DATA){applyData(window.ADVENT_DATA,true);mode='gift'}else mode=location.hash.startsWith('#c=')?'gift':'choose';
+let PUBLIC_DATA=window.ADVENT_DAYS||null;
+if(window.ADVENT_DATA){applyData(window.ADVENT_DATA,true);mode='gift'}else mode=/^#[cl]=/.test(location.hash)?'gift':'choose';
 function setMode(m){mode=m;document.documentElement.className='mode-'+m}
 setMode(mode);
 const b64u={enc:u8=>{let s='';for(let i=0;i<u8.length;i++)s+=String.fromCharCode(u8[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},dec:s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');const b=atob(s);return Uint8Array.from(b,c=>c.charCodeAt(0))}};
@@ -401,7 +411,7 @@ const unlockedUpTo=now.getMonth()===11?Math.min(now.getDate(),24):0;
 const todayDay=unlockedUpTo&&now.getDate()<=24?now.getDate():0;
 let preview=location.hash==='#preview';const canOpen=d=>preview||d<=unlockedUpTo;
 let order=[];
-const GIFT=location.hash.startsWith('#c='),OKEY=GIFT?'lt-open-'+(()=>{let h=5381;const x=location.hash;for(let i=0;i<x.length;i++)h=(h*33^x.charCodeAt(i))>>>0;return h.toString(36)})():'lt-open';
+const GIFT=/^#[cl]=/.test(location.hash),OKEY=GIFT?'lt-open-'+(()=>{let h=5381;const x=location.hash;for(let i=0;i<x.length;i++)h=(h*33^x.charCodeAt(i))>>>0;return h.toString(36)})():'lt-open';
 try{const s=JSON.parse(localStorage.getItem(OKEY)||'null');if(Array.isArray(s))order=s.filter(d=>d>=1&&d<=24)}catch(e){}
 if(!order.length&&!GIFT)for(let d=1;d<Math.min(unlockedUpTo,7);d++)order.push(d);
 const isOpen=d=>order.includes(d);
@@ -1344,13 +1354,46 @@ $('reset').onclick=()=>{order=[];save();updateCount();assignLights();$('menu').c
 let sel=1,kindSel='Letter',roomSel='',pendingImg=null;const mine={};
 try{const s=JSON.parse(localStorage.getItem('lt-mine')||'null');if(s&&s.days){Object.assign(mine,s.days);$('fTo').value=s.to||'';$('fFrom').value=s.from||''}}catch(e){}
 const keep=()=>{try{localStorage.setItem('lt-mine',JSON.stringify({to:$('fTo').value,from:$('fFrom').value,days:mine}))}catch(e){try{const lite={};for(const k in mine)lite[k]=Object.assign({},mine[k],{img:null});localStorage.setItem('lt-mine',JSON.stringify({to:$('fTo').value,from:$('fFrom').value,days:lite}))}catch(e2){}}};
-['fTo','fFrom'].forEach(id=>$(id).addEventListener('input',keep));
+['fTo','fFrom'].forEach(id=>$(id).addEventListener('input',()=>{keep();if(curL)queueSync()}));
 function giftData(withPhotos){const days=[];for(let d=1;d<=24;d++){const m=mine[d];days.push(m?{kind:m.kind,title:m.t,message:m.b,...(m.room?{room:m.room}:{}),...(m.link?{link:m.link}:{}),...(m.code?{code:m.code}:{}),...(withPhotos&&m.video?{video:m.video}:{}),...(withPhotos&&m.audio?{audio:m.audio}:{}),...(withPhotos&&m.img?{photo:m.img}:{})}:null)}return{to:$('fTo').value.trim()||'you',from:$('fFrom').value.trim()||'a friend',days}}
 const slugOf=s=>(s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'you');
 $('dl').onclick=()=>{applyMine();const D=giftData(true);let html=PRISTINE.replace("const MODE='app';","const MODE='gift';").replace('<script src="days.js"><\/script>','').replace(/<link[^>]*rel="preload"[^>]*>/g,'');
  html=html.replace('<script id="app">','<script>window.ADVENT_DATA='+JSON.stringify(D).replace(/</g,'\\u003c')+';<\/script>\n<script id="app">');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='advent-calendar-for-'+slugOf(D.to)+'.html';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
  toast('Gift file downloaded. Send it to them by email or chat.')};
+
+// ---------- online storage (Supabase) ----------
+const SUPA={url:'https://ijpmefztbwbqudhoyydo.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlqcG1lZnp0YndicXVkaG95eWRvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MzU2NjgsImV4cCI6MjExMjMxMTY2OH0.gfTzU30xZx4itXgIp1_ATXG7R_6t55wVSUtsTC0yKnQ'};
+const sbH=()=>({apikey:SUPA.key,Authorization:'Bearer '+SUPA.key});
+async function rpc(fn,args){let r;try{r=await fetch(SUPA.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:Object.assign({'Content-Type':'application/json'},sbH()),body:JSON.stringify(args)})}catch(e){throw new Error('Could not reach the tower. Check your internet and try again.')}
+ const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&j.message)||'Something went wrong. Please try again.');return j}
+async function upMedia(id,key,dataUrl){const blob=await (await fetch(dataUrl)).blob(),fd=new FormData();fd.append('id',id);fd.append('key',key);fd.append('file',blob,'f');
+ let r;try{r=await fetch(SUPA.url+'/functions/v1/media',{method:'POST',headers:sbH(),body:fd})}catch(e){throw new Error('Could not upload. Check your internet and try again.')}
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.message||j.error||'Upload failed.');return j.url}
+const newKey=()=>Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('');
+const LS={get:(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let myLs=LS.get('lt-lanterns',[]),curL=LS.get('lt-cur',null);if(curL&&!myLs.find(x=>x.id===curL.id))curL=null;
+const shareUrl=id=>location.href.split('#')[0]+'#l='+id;
+const idFrom=t=>{const m=String(t||'').match(/#l=([a-z0-9]{8})/)||String(t||'').trim().match(/^([a-z0-9]{8})$/);return m?m[1]:null};
+const syncS=t=>{const e=$('syncS');if(e)e.textContent=t||''};
+function saveMyLs(){LS.set('lt-lanterns',myLs);LS.set('lt-cur',curL);renderMyL()}
+function renderMyL(){const el=$('myList');if(!el)return;el.innerHTML=myLs.length?myLs.map(x=>`<div class="it${curL&&curL.id===x.id?' cur':''}" data-id="${x.id}"><b>For ${escH(x.to||'you')}</b>${curL&&curL.id===x.id?'<small>editing</small>':`<button class="pill" data-a="edit">Edit</button>`}<button class="pill" data-a="copy">Copy link</button><button class="pill" data-a="del">Remove</button></div>`).join(''):'<small class="hint2">Lanterns you make on this device show up here.</small>'}
+function fillFrom(L){for(const k in mine)delete mine[k];(L.days||[]).forEach((x,i)=>{if(!x)return;mine[i+1]={kind:x.kind||'Letter',t:x.title||'',b:x.message||'',img:x.photo||null,room:x.room||'',link:x.link||'',code:x.code||'',video:null,audio:x.audio||null,mine:true}});
+ $('fTo').value=L.to&&L.to!=='you'?L.to:'';$('fFrom').value=L.from&&L.from!=='a friend'?L.from:'';sel=1;keep();renderDays();loadDay();applyMine()}
+async function openForEdit(id){const x=myLs.find(v=>v.id===id);if(!x)return;syncS('Opening…');try{const L=await rpc('get_lantern',{p_id:id});if(!L){toast('That lantern was removed.');myLs=myLs.filter(v=>v.id!==id);saveMyLs();syncS('');return}curL={id:x.id,key:x.key};saveMyLs();fillFrom(L);$('link').classList.remove('on');syncS('Editing the lantern for '+(L.to||'you')+'.')}catch(e){syncS('');toast(e.message)}}
+let syncing=null,syncAgain=false,syncT=0;
+function queueSync(){clearTimeout(syncT);syncT=setTimeout(()=>syncNow().catch(()=>{}),900)}
+async function syncNow(){if(syncing){syncAgain=true;return syncing}
+ syncing=(async()=>{syncS('Saving…');try{
+  if(!curL){const key=newKey(),D0=onlineData();const id=await rpc('create_lantern',{p_key:key,p_to:D0.to,p_from:D0.from,p_days:D0.days});curL={id,key};myLs.unshift({id,key,to:D0.to,at:Date.now()});saveMyLs()}
+  for(let d=1;d<=24;d++){const m=mine[d];if(!m)continue;
+   if(m.img&&m.img.startsWith('data:')){syncS('Uploading photo for door '+d+'…');m.img=await upMedia(curL.id,curL.key,m.img);keep()}
+   if(m.audio&&m.audio.startsWith('data:')){syncS('Uploading voice note for door '+d+'…');m.audio=await upMedia(curL.id,curL.key,m.audio);keep()}}
+  const D=onlineData();await rpc('update_lantern',{p_id:curL.id,p_key:curL.key,p_to:D.to,p_from:D.from,p_days:D.days});
+  const it=myLs.find(v=>v.id===curL.id);if(it){it.to=D.to;it.at=Date.now()}saveMyLs();syncS('Saved online ✓')}
+ catch(e){syncS('Not saved online yet: '+e.message);throw e}finally{syncing=null}})();
+ const r=await syncing;if(syncAgain){syncAgain=false;return syncNow()}return r}
+function onlineData(){const D=giftData(true);D.days=D.days.map(x=>{if(!x)return null;const y=Object.assign({},x);delete y.video;['photo','audio'].forEach(k=>{if(y[k]&&String(y[k]).startsWith('data:'))delete y[k]});return y});return D}
 function renderDays(){$('days').innerHTML=Array.from({length:24},(_,i)=>`<button class="${mine[i+1]?'f':''} ${sel===i+1?'s':''}" data-d="${i+1}" aria-label="Door ${i+1}">${i+1}</button>`).join('')}
 function setRoom(r){roomSel=r||'';[...$('rooms').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===roomSel))}
 $('rooms').onclick=e=>{const b=e.target.closest('button');if(b)setRoom(b.dataset.r)};
@@ -1359,7 +1402,7 @@ let pendingVid=null;function showVid(u,name){pendingVid=u;$('fVidN').textContent
 $('fVid').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>40e6){toast('That video is over 40 MB. Use a YouTube link instead.');return}const r=new FileReader();r.onload=()=>showVid(r.result,f.name);r.readAsDataURL(f)};$('fVClr').onclick=()=>showVid(null);
 let pendingAud=null,rec=null,recT0=0,recIv=0;function showAud(u){pendingAud=u;const a=$('fAPrev');a.src=u||'';a.style.display=u?'block':'none';$('fAClr').style.display=u?'inline-flex':'none'}
 $('fAClr').onclick=()=>showAud(null);
-$('fAud').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>12e6){toast('That audio file is over 12 MB. Try a shorter clip.');return}const r=new FileReader();r.onload=()=>showAud(r.result);r.readAsDataURL(f)};
+$('fAud').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>4e6){toast('That audio file is over 4 MB. Try a shorter clip, about 3 minutes or less.');return}const r=new FileReader();r.onload=()=>showAud(r.result);r.readAsDataURL(f)};
 $('recBtn').onclick=async()=>{if(rec&&rec.state==='recording'){rec.stop();return}
  if(!navigator.mediaDevices||!window.MediaRecorder){toast('This browser cannot record here. Upload an audio file instead.');return}
  try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),ch=[];rec=new MediaRecorder(st);rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
@@ -1372,15 +1415,29 @@ $('kinds').onclick=e=>{const b=e.target.closest('button');if(b)setKind(b.dataset
 $('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.d;renderDays();loadDay()};
 $('fImg').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);showImg(c.toDataURL('image/jpeg',.85));if(kindSel==='Letter')setKind('Photo')};im.onerror=()=>toast('That file could not be read as an image.');im.src=r.result};r.readAsDataURL(f);e.target.value=''};
 $('fClr').onclick=()=>showImg(null);
-$('save').onclick=()=>{const t=$('fT').value.trim(),b=$('fB').value.trim();if(kindSel==='Photo'&&!pendingImg){toast('Choose a photo for this door first.');return}if(kindSel==='Video'&&!pendingVid&&!$('fLink').value.trim()){toast('Add a video link or a video file first.');return}if(kindSel==='Gift'&&!t){toast('Write the fortune first.');return}if(kindSel==='Voice'&&!pendingAud){toast('Record or upload your voice first.');return}if(kindSel==='Coupon'&&!t){toast('Write what the coupon is good for.');return}if(!t&&!b&&!pendingImg&&!pendingVid&&!$('fLink').value.trim()){toast('Write something or add a photo first.');return}mine[sel]={kind:kindSel,t:t||'Door '+sel,b:kindSel==='Gift'?'':b,img:kindSel==='Photo'?pendingImg:null,room:roomSel,link:$('fLink').value.trim(),code:$('fCode').value.trim(),video:kindSel==='Video'?pendingVid:null,audio:kindSel==='Voice'?pendingAud:null,mine:true};const done=sel;if(sel<24)sel++;renderDays();loadDay();keep();toast(`Door ${done} saved.`)};
+$('save').onclick=()=>{const t=$('fT').value.trim(),b=$('fB').value.trim();if(kindSel==='Photo'&&!pendingImg){toast('Choose a photo for this door first.');return}if(kindSel==='Video'&&!pendingVid&&!$('fLink').value.trim()){toast('Add a video link or a video file first.');return}if(kindSel==='Gift'&&!t){toast('Write the fortune first.');return}if(kindSel==='Voice'&&!pendingAud){toast('Record or upload your voice first.');return}if(kindSel==='Coupon'&&!t){toast('Write what the coupon is good for.');return}if(!t&&!b&&!pendingImg&&!pendingVid&&!$('fLink').value.trim()){toast('Write something or add a photo first.');return}mine[sel]={kind:kindSel,t:t||'Door '+sel,b:kindSel==='Gift'?'':b,img:kindSel==='Photo'?pendingImg:null,room:roomSel,link:$('fLink').value.trim(),code:$('fCode').value.trim(),video:kindSel==='Video'?pendingVid:null,audio:kindSel==='Voice'?pendingAud:null,mine:true};const done=sel;if(sel<24)sel++;renderDays();loadDay();keep();toast(`Door ${done} saved.`);queueSync()};
 function applyMine(){names.to=$('fTo').value.trim()||'you';names.from=$('fFrom').value.trim()||'a friend';content=SAMPLE.map((a,i)=>mine[i+1]||{kind:a[0],t:a[1],b:a[2]});for(let d=1;d<=24;d++)setPhoto(d,mine[d]&&mine[d].img);$('sub').textContent=`For ${names.to}, from ${names.from}`;drawPlaque()}
 $('apply').onclick=()=>{applyMine();$('dr').classList.remove('on');toast('Your doors are ready. Tap one to step inside.')};
-$('send').onclick=async()=>{applyMine();const n=Object.keys(mine).length;const code=await pack(giftData(false));$('url').textContent=location.href.split('#')[0]+'#c='+code;$('link').classList.add('on');
- const hasPhoto=Object.values(mine).some(m=>m&&(m.img||m.video||m.audio));$('warn').textContent=(location.protocol==='file:'?'This page is opened from your computer, so this link only works on this computer. Put the maker online first (see the README), or send the gift file instead. ':'')+(hasPhoto?'Photos, voice notes and video files are too big for a link, so only the gift file includes them. Video and song links work in both.':'');
- if(n<24)toast(`${n} of 24 doors written. The rest show the sample messages.`)};
+$('send').onclick=async()=>{applyMine();const n=Object.keys(mine).length;if(!n){toast('Write at least one door first.');return}
+ $('send').disabled=true;try{await syncNow()}catch(e){toast(e.message);$('send').disabled=false;return}$('send').disabled=false;
+ $('url').textContent=shareUrl(curL.id);$('link').classList.add('on');$('warn').textContent=n<24?`${n} of 24 doors written. The rest show the sample messages.`:'';
+ rpc('get_lantern',{p_id:curL.id}).then(L=>{$('pinBox').classList.toggle('on',!!L&&!L.hasPin)}).catch(()=>{})};
+$('pinGo').onclick=async()=>{const p=$('pinIn').value.trim();if(!/^\d{6}$/.test(p)){toast('The PIN must be 6 digits.');return}if(!curL)return;try{await rpc('set_pin',{p_id:curL.id,p_key:curL.key,p_pin:p});$('pinIn').value='';$('pinBox').classList.remove('on');toast('PIN saved. Use it with your link to edit from another device.')}catch(e){toast(e.message)}};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('url').textContent);toast('Link copied.')}catch(e){toast('Copy is blocked here. Select the link to copy it.')}};
 $('mk').onclick=()=>{$('menu').classList.remove('on');$('dr').classList.add('on')};$('mkTop').onclick=()=>$('dr').classList.add('on');
 $('drX').onclick=()=>$('dr').classList.remove('on');
+$('myList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('.it').dataset.id,x=myLs.find(v=>v.id===id);if(!x)return;
+ if(b.dataset.a==='edit')openForEdit(id);
+ else if(b.dataset.a==='copy'){try{await navigator.clipboard.writeText(shareUrl(id));toast('Link copied.')}catch(err){toast(shareUrl(id))}}
+ else if(b.dataset.a==='del'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to remove';setTimeout(()=>{b.dataset.sure='';b.textContent='Remove'},3000);return}
+  try{await rpc('hide_lantern',{p_id:id,p_key:x.key})}catch(err){toast(err.message);return}myLs=myLs.filter(v=>v.id!==id);if(curL&&curL.id===id){curL=null;for(const k in mine)delete mine[k];$('fTo').value=$('fFrom').value='';keep();renderDays();loadDay()}saveMyLs();toast('Lantern removed. Its link no longer opens.')}};
+$('newL').onclick=()=>{curL=null;saveMyLs();for(const k in mine)delete mine[k];$('fTo').value=$('fFrom').value='';sel=1;keep();renderDays();loadDay();applyMine();$('link').classList.remove('on');syncS('A new lantern. It saves online when you save your first door.')};
+$('claimT').onclick=()=>$('claimBox').classList.toggle('on');
+$('clGo').onclick=async()=>{const id=idFrom($('clL').value),p=$('clP').value.trim();if(!id){toast('Paste the link you shared, the one with #l= in it.');return}if(!/^\d{6}$/.test(p)){toast('Enter the 6-digit PIN.');return}
+ const key=newKey();try{const L=await rpc('claim_lantern',{p_id:id,p_pin:p,p_new_key:key});if(!L||L.error){toast((L&&L.error)||'That lantern could not be found.');return}
+  myLs=myLs.filter(v=>v.id!==id);myLs.unshift({id,key,to:L.to,at:Date.now()});curL={id,key};saveMyLs();fillFrom(L);$('claimBox').classList.remove('on');$('clP').value='';toast('This device can now edit the lantern for '+(L.to||'you')+'.')}catch(e){toast(e.message)}};
+renderMyL();
+
 function resetContent(){content=SAMPLE.map(a=>({kind:a[0],t:a[1],b:a[2]}));names.to='you';names.from='a friend'}
 function hideHint(){clearTimeout(hideHint.k);$('hint').style.opacity=0}
 function flyHome(cb){busy=true;controls.autoRotate=false;$('hint').style.opacity=1;clearTimeout(hideHint.k);hideHint.k=setTimeout(hideHint,5500);flyTo(home.p.clone(),home.t.clone(),RM?.4:1.4,()=>{busy=false;controls.maxDistance=18;controls.autoRotateSpeed=.35;controls.autoRotate=!RM;cb&&cb()})}
@@ -1508,7 +1565,11 @@ function drawFlakes(t){flk(t)}
  else if(mo===11){chip='Merry Christmas';cnt='All 24 rooms are lit'}
  else{chip='Opens 1 December';const n=Math.ceil((new Date(now.getFullYear(),11,1)-now)/864e5);cnt=`<b>${n}</b> days until the first door`}
  $('lchipT').textContent=chip;$('lcount').innerHTML=cnt}
-function start(){refreshNames();loadPhotos();if(location.hash.startsWith('#c='))unpack(location.hash.slice(3)).then(D=>{applyData(D,true);loadPhotos();mode='gift';setMode('gift');refreshNames();toast(`A calendar for ${names.to}, from ${names.from}.`)}).catch(()=>toast('This calendar link looks broken. Ask for a new one.'));updateCount();assignLights();size();if(mode==='choose'){camera.position.copy(land.p);controls.target.copy(land.t);controls.maxDistance=160;controls.autoRotate=false;scene.fog.near=120;scene.fog.far=320;creamK=1;}else{camera.position.copy(home.p);controls.target.copy(home.t)}try{prepareRoom(1);renderer.compile&&renderer.compile(roomScene,rcam)}catch(e){}frame();if(!unlockedUpTo&&mode==='gift')toast('The first door opens on 1 December.');window.__lt={openDoor,leaveRoom,openCenter,state:()=>({inRoom,busy,centerState})}}
+function loadShort(){const id=idFrom(location.hash);if(!id)return;rpc('get_lantern',{p_id:id}).then(L=>{if(!L){toast('This lantern could not be found. Ask for a new link.');return}applyData({to:L.to,from:L.from,days:L.days},true);loadPhotos();mode='gift';setMode('gift');refreshNames();toast(`A calendar for ${names.to}, from ${names.from}.`)}).catch(e=>toast(e.message))}
+function loadPublicDays(){if(typeof fetch!=='function')return;fetch(SUPA.url+'/rest/v1/public_days?select=day,kind,title,message,photo,link&order=day',{headers:sbH()}).then(r=>r.ok?r.json():null).then(rows=>{if(!rows||!rows.length)return;
+ PUBLIC_DATA=Object.assign({},PUBLIC_DATA||{},{days:rows.map(r=>({day:r.day,kind:r.kind,title:r.title,message:r.message,photo:r.photo||'',link:r.link||''}))});
+ if(mode==='public'){applyData(PUBLIC_DATA,false);loadPhotos()}}).catch(()=>{})}
+function start(){refreshNames();loadPhotos();if(location.hash.startsWith('#l='))loadShort();else loadPublicDays();if(location.hash.startsWith('#c='))unpack(location.hash.slice(3)).then(D=>{applyData(D,true);loadPhotos();mode='gift';setMode('gift');refreshNames();toast(`A calendar for ${names.to}, from ${names.from}.`)}).catch(()=>toast('This calendar link looks broken. Ask for a new one.'));updateCount();assignLights();size();if(mode==='choose'){camera.position.copy(land.p);controls.target.copy(land.t);controls.maxDistance=160;controls.autoRotate=false;scene.fog.near=120;scene.fog.far=320;creamK=1;}else{camera.position.copy(home.p);controls.target.copy(home.t)}try{prepareRoom(1);renderer.compile&&renderer.compile(roomScene,rcam)}catch(e){}frame();if(!unlockedUpTo&&mode==='gift')toast('The first door opens on 1 December.');window.__lt={openDoor,leaveRoom,openCenter,state:()=>({inRoom,busy,centerState})}}
 Promise.race([document.fonts.load('800 40px "Shippori Mincho"'),new Promise(r=>setTimeout(r,1500))]).finally(start);
 }
 

@@ -239,6 +239,24 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .slip .fk{font:700 10px "Zen Maru Gothic",sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#b3242f;opacity:.7}
 .slip p{font:700 clamp(18px,2.2vw,26px)/1.3 "Shippori Mincho",Georgia,serif;color:#b3242f;margin:8px 0 6px}
 .slip .fn{font:600 11px "Zen Maru Gothic",sans-serif;color:#9a8c72;letter-spacing:.1em}
+
+/* letter card, v2 */
+.letter{width:min(560px,calc(100vw - 36px))!important;height:auto!important;max-height:min(88vh,720px)!important;padding:54px 58px 40px!important;border-radius:26px 34px 30px 22px/40px 24px 32px 22px!important;background:radial-gradient(130% 110% at 25% 15%,#fdf4e2,#f4e2c4 60%,#ead2ac)!important;background-image:radial-gradient(130% 110% at 25% 15%,#fdf4e2,#f4e2c4 60%,#ead2ac)!important;box-shadow:0 34px 90px rgba(30,8,12,.6),inset 0 0 70px rgba(170,110,50,.2),inset 0 -2px 0 rgba(120,70,20,.15)!important;color:#3a2430;overflow:visible!important}
+.letter:before{content:"";position:absolute;inset:16px;border:1.5px solid rgba(201,150,62,.75);border-radius:16px 22px 20px 14px/26px 16px 22px 14px;outline:1px solid rgba(201,150,62,.4);outline-offset:-7px;pointer-events:none}
+.letter:after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='110'%3E%3Cg fill='%23c99a5e' opacity='.55'%3E%3Cpath d='M30 10l16 28h-8l14 24h-9l15 26H8l15-26h-9l14-24h-8z'/%3E%3Cpath d='M74 30l12 22h-6l11 19h-7l12 21H54l12-21h-7l11-19h-6z'/%3E%3Crect x='27' y='88' width='6' height='14'/%3E%3Crect x='71' y='92' width='6' height='12'/%3E%3C/g%3E%3C/svg%3E") no-repeat 30px calc(100% - 24px)/96px auto,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M12 0l2 10 10 2-10 2-2 10-2-10L0 12l10-2z' fill='%23d9a441'/%3E%3C/svg%3E") no-repeat calc(100% - 60px) 70px/16px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M12 0l2 10 10 2-10 2-2 10-2-10L0 12l10-2z' fill='%23d9a441'/%3E%3C/svg%3E") no-repeat calc(100% - 40px) 130px/10px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M12 0l2 10 10 2-10 2-2 10-2-10L0 12l10-2z' fill='%23d9a441'/%3E%3C/svg%3E") no-repeat 62px calc(100% - 150px)/11px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M12 0l2 10 10 2-10 2-2 10-2-10L0 12l10-2z' fill='%23d9a441'/%3E%3C/svg%3E") no-repeat calc(100% - 34px) calc(100% - 30px)/12px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M12 0l2 10 10 2-10 2-2 10-2-10L0 12l10-2z' fill='%23d9a441'/%3E%3C/svg%3E") no-repeat 150px calc(100% - 46px)/9px}
+.letter .orn{position:absolute;top:0;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;width:62%;z-index:2}
+.letter .orn i{flex:1;height:1.5px;background:linear-gradient(90deg,transparent,rgba(201,150,62,.85))}.letter .orn i:last-child{background:linear-gradient(90deg,rgba(201,150,62,.85),transparent)}
+.letter .orn svg{filter:drop-shadow(0 1px 2px rgba(120,70,10,.35));background:#f8ebd2;border-radius:50%;padding:2px}
+.letter .hd,.letter .lbody,.letter .pager{padding-left:0!important;position:relative;z-index:1}
+.letter .hd{margin-bottom:4px}.letter .night{font:700 17px "Shippori Mincho",Georgia,serif!important;color:#7a2430!important}.letter .kind{display:none}
+.letter h2{font:800 clamp(30px,3.4vw,44px)/1.1 "Shippori Mincho",Georgia,serif!important;color:#2e1a2a;margin:4px 0 14px!important}
+.letter p{font:500 clamp(22px,2.1vw,28px)/1.45 "Caveat",cursive!important;color:#3a2430}
+.letter .sig{font:700 26px "Caveat",cursive!important;color:#7a2430;text-align:right;margin:6px 0 0!important}.letter .sig:after{content:" \2661";color:#a0543a;font-size:24px}
+.letter .lsm{display:block;text-align:right;font-size:11px;color:#9a8466;margin-top:6px;position:relative;z-index:1}
+.letter .pager{border-top:1px dashed rgba(160,110,50,.35)!important}.pg.nx{background:#3a2440!important}
+.back{width:50px;height:50px;padding:0!important;justify-content:center;border-radius:50%!important;background:rgba(40,22,40,.55)!important;border:1px solid rgba(255,220,170,.35)!important;color:#ffe9c8!important;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.back:hover{background:rgba(60,32,56,.75)!important}
+@media(max-width:640px){.letter{padding:40px 26px 26px!important;border-radius:18px 18px 0 0!important}.letter:after{background-size:70px auto,12px,8px,8px,10px,7px}}
 </style>
 </head>
 <body>
@@ -267,22 +285,23 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   <button id="mk">Make your own calendar</button><button id="mkLink">Make one for someone</button><button id="homeBtn">Back to the start</button>
 </div>
 <div class="roomUI ui off" id="roomUI">
-  <button class="back" id="back"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg>Back to the tower</button>
+  <button class="back" id="back" aria-label="Back to the tower" title="Back to the tower"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg></button>
   <div class="roomNum" id="rN">7<small>December</small></div>
   <div class="tap" id="tap">Tap the gift to open it</div>
 </div>
 <div id="fade"></div>
 <div class="toast" id="toast"></div>
 <article class="letter" id="letter" aria-live="polite">
+  <div class="orn" aria-hidden="true"><i></i><svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 1.5l2.6 7.1 7.4.3-5.8 4.6 2 7.2L12 16.6l-6.2 4.1 2-7.2L2 8.9l7.4-.3z" fill="#d9a441"/></svg><i></i></div>
   <div class="hd"><span class="night" id="lN">December 7</span><span class="kind" id="lK">Note</span></div>
   <div class="lbody" id="lBody"><div class="media" id="lMedia"></div>
   <h2 id="lT"></h2>
   <p id="lB"></p>
   <div class="sig" id="lS">Love, Sam</div></div>
   <div class="pager" id="lPg"><button class="pg" id="lPrev" aria-label="Previous page">‹ Back</button><span id="lPn">1 / 1</span><button class="pg nx" id="lNext" aria-label="Next page">Next page ›</button></div>
-  <div class="row"><small id="lSm">Sample letter</small><button class="dark" id="out">Back to the tower</button></div>
+  <small id="lSm" class="lsm">Sample letter</small><button id="out" hidden></button>
 </article>
-<div class="slipBox" id="slipBox" aria-live="polite"><div class="slip"><div class="fk" id="slipK">December 7 · your fortune</div><p id="slipT"></p><div class="fn" id="slipN"></div></div><button class="dark" id="slipOut">Back to the tower</button></div>
+<div class="slipBox" id="slipBox" aria-live="polite"><div class="slip"><div class="fk" id="slipK">December 7 · your fortune</div><p id="slipT"></p><div class="fn" id="slipN"></div></div><button id="slipOut" hidden></button></div>
 <aside class="drawer" id="dr" aria-label="Write your own">
   <button class="pill x" id="drX">Close</button>
   <h2>Write your own</h2>
@@ -410,7 +429,28 @@ function makeStarGeo(ro=.28,ri=.12,d=.09){const v=[],P=[];for(let i=0;i<10;i++){
 const lightCols=[0xffd9a0,0xffd9a0,0xffc070,0xff6a5a,0xffe8c0];
 const ornMats=[new THREE.MeshStandardMaterial({color:0xb3121f,metalness:.85,roughness:.18}),new THREE.MeshStandardMaterial({color:0xd8aa48,metalness:.95,roughness:.2}),new THREE.MeshStandardMaterial({color:0xd9dde6,metalness:.95,roughness:.12}),new THREE.MeshStandardMaterial({color:0x1d4f8a,metalness:.8,roughness:.2})];
 const starGold=new THREE.MeshStandardMaterial({color:0xffd57a,emissive:0xffb340,emissiveIntensity:.55,metalness:.85,roughness:.22,flatShading:true});
-function makeTree(o){const h=o.h,r=o.r||h*.36,g=new THREE.Group(),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),sc=new THREE.Vector3(),pv=new THREE.Vector3();
+const xmasM=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.88,side:THREE.DoubleSide});
+function makeXmasTree(o){const h=o.h,r=o.r||h*.38,g=new THREE.Group(),c=new THREE.Color(),dk=new THREE.Color(0x0d3320),lt=new THREE.Color(0x4c8a44),mid=new THREE.Color(0x1f5a32);
+ add(g,new THREE.CylinderGeometry(h*.03,h*.045,h*.2,8),barkM,0,h*.1,0,false);
+ add(g,new THREE.ConeGeometry(r*.62,h*.86,16),new THREE.MeshStandardMaterial({color:0x0b2a1a,roughness:1}),0,h*.55,0,false);
+ const T=8,tiers=[];
+ for(let t=0;t<T;t++){const u=t/(T-1),R=r*(.2+.85*u),yb=h*(.86-.7*u),th=R*1.25+h*.04;
+  for(const layer of [0,1]){const RR=R*(layer?.82:1),geo=new THREE.ConeGeometry(RR,th,56,6,true),p=geo.attributes.position,col=new Float32Array(p.count*3);
+   for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),a=Math.atan2(z,x)+layer*.2,k=(th/2-y)/th,rr=Math.hypot(x,z);
+    const f=1+.07*Math.sin(a*13+t*1.7)+.05*Math.sin(a*29+t*3.1)+.04*Math.sin(a*7-t)*k,dy=k>.97?-R*.14*(.55+.45*Math.sin(a*16+t*2.3)):-k*k*R*.06*Math.sin(a*9);
+    p.setXYZ(i,Math.cos(a-layer*.2)*rr*f,y+dy,Math.sin(a-layer*.2)*rr*f);c.copy(dk).lerp(mid,Math.min(1,k*1.2)).lerp(lt,Math.max(0,k-.65)*1.6*(.7+.3*Math.sin(a*13+t)));c.multiplyScalar(.85+.2*Math.sin(a*23+i)*.5+.1);if(layer)c.multiplyScalar(.75);col.set([c.r,c.g,c.b],i*3)}
+   geo.setAttribute('color',new THREE.BufferAttribute(col,3));geo.computeVertexNormals();const m=add(g,geo,xmasM,0,yb+th/2,0,false);m.castShadow=!!o.shadow;m.rotation.y=t*.7+layer*.3}
+  tiers.push({R,yb,th})}
+ g.userData.lights=[];
+ const LC=[0xffd48a,0xffd48a,0xffe6b0,0xffc070,0xffd48a,0xff7060];const n=Math.round(h*75);
+ for(let i=0;i<n;i++){const ti=tiers[Math.min(T-1,Math.floor(Math.pow(rnd(),.7)*T))],k=.25+rnd()*.75,a=rnd()*6.283,rr=ti.R*k*1.02+h*.004,y=ti.yb+ti.th*(1-k)-(k>.9?ti.R*.06:0),col=LC[i%LC.length];
+  const b=add(g,new THREE.SphereGeometry(Math.max(.01,h*.0075),6,4),new THREE.MeshBasicMaterial({color:col}),Math.cos(a)*rr,y,Math.sin(a)*rr,false);g.userData.lights.push(b);if(i%3===0){const s2=glow(g,h*.06,b.position.x,y,b.position.z,.6);s2.material.color.setHex(col);g.userData.lights.push(s2)}}
+ const OM=[ornMats[0],ornMats[1],ornMats[2],ornMats[0],ornMats[1]];const no=Math.round(h*16);
+ for(let i=0;i<no;i++){const ti=tiers[1+Math.floor(rnd()*(T-1))],k=.7+rnd()*.28,a=rnd()*6.283,rr=ti.R*k+h*.012,y=ti.yb+ti.th*(1-k)-h*.03,sz=h*(.022+rnd()*.014);
+  add(g,new THREE.SphereGeometry(sz,16,12),OM[i%OM.length],Math.cos(a)*rr,y,Math.sin(a)*rr,false);add(g,new THREE.CylinderGeometry(sz*.28,sz*.28,sz*.35,8),ornMats[1],Math.cos(a)*rr,y+sz*.95,Math.sin(a)*rr,false)}
+ if(o.star){const s3=add(g,makeStarGeo(),starGold,0,h*1.04,0,false);s3.scale.setScalar(h*.09/.28*1.2);g.userData.star=s3;g.userData.starGlow=glow(g,h*.35,0,h*1.04,0,.6)}
+ return g}
+function makeTree(o){if(o.orn&&o.lights)return makeXmasTree(o);const h=o.h,r=o.r||h*.36,g=new THREE.Group(),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),sc=new THREE.Vector3(),pv=new THREE.Vector3();
  const tr=add(g,new THREE.CylinderGeometry(h*.022,h*.035,h*.3,8),barkM,0,h*.15);tr.castShadow=!!o.shadow;
  const core=add(g,new THREE.ConeGeometry(r*.5,h*.82,9),new THREE.MeshStandardMaterial({color:0x0e2a1c,roughness:1}),0,h*.52,0,!!o.shadow);
  const deco=!!o.lights,nw=Math.round((o.whorls||Math.max(7,Math.round(h*5)))*(deco?1.5:1.25)),nb=Math.round((o.branches||8)*(deco?1.5:1.2)),tips=[];const total=nw*nb*2;
@@ -963,6 +1003,20 @@ const RP={},roomTicks=[];
  const frameM=M(0xf1e7d2,{roughness:.5});
  [[0,2.48,1.36,.1],[0,1.02,1.4,.12],[-.65,1.75,.1,1.55],[.65,1.75,.1,1.55],[0,1.75,.05,1.4],[0,1.82,1.2,.05]].forEach(([x,y,w,h])=>add(rs,B(w,h,.1),frameM,x-.5,y,-2.12,false));
  add(rs,B(1.6,.06,.3),frameM,-.5,.98,-2.05,false);
+ {const skyT=canvasTex(256,128,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#080c28');gr.addColorStop(1,'#141c4c');g.fillStyle=gr;g.fillRect(0,0,w,h);for(let i=0;i<40;i++){g.fillStyle=`rgba(255,255,255,${.3+rnd()*.7})`;g.fillRect(rnd()*w,rnd()*h,1.5,1.5)}});
+  add(rs,new THREE.CircleGeometry(.6,40,0,Math.PI),new THREE.MeshBasicMaterial({map:skyT}),-.5,2.45,-2.165,false);
+  const arc=add(rs,new THREE.TorusGeometry(.65,.05,8,40,Math.PI),frameM,-.5,2.45,-2.12,false);arc.scale.z=2;
+  add(rs,B(.05,.6,.06),frameM,-.5,2.75,-2.12,false);
+  // warm string lights draped over the window
+  const bm=new THREE.MeshBasicMaterial({color:0xffd48a});for(let k=0;k<3;k++){const x0=-1.55+k*.7;for(let i=0;i<=8;i++){const u=i/8,x=x0+u*.7,y=3.0-Math.sin(u*Math.PI)*.16;add(rs,S(.016,6),bm,x,y,-2.0,false);if(i%2===0)glow(rs,.14,x,y,-1.99,.55)}}
+  // a candle lantern on the side table
+  const ln=new THREE.Group(),lm=M(0x2a1c18,{roughness:.5,metalness:.4}),gl=new THREE.MeshStandardMaterial({color:0xfff2d8,transparent:true,opacity:.25,roughness:.1});
+  add(ln,B(.16,.02,.16),lm,0,.01,0,false);add(ln,B(.15,.18,.15),gl,0,.11,0,false);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>add(ln,B(.012,.2,.012),lm,a*.075,.11,b*.075,false));
+  add(ln,new THREE.ConeGeometry(.12,.08,4),lm,0,.24,0,false).rotation.y=Math.PI/4;add(ln,new THREE.TorusGeometry(.025,.006,6,12),lm,0,.3,0,false);
+  add(ln,C(.025,.06,10),cream,0,.05,0,false);const fl=add(ln,S(.014,8),flameM,0,.1,0,false);fl.scale.y=1.8;glow(ln,.35,0,.1,0,.8);
+  ln.position.set(-.48,.695,.55);rs.add(ln);const lnl=new THREE.PointLight(0xffb060,.8,2.6,2);lnl.position.set(-.48,.85,.55);rs.add(lnl);
+  roomTicks.push(t=>{lnl.intensity=.75+Math.sin(t*9)*.08+Math.sin(t*23)*.05;fl.scale.y=1.7+Math.sin(t*12)*.15});
+  const warm=new THREE.PointLight(0xffa860,.7,6,1.6);warm.position.set(-1.6,1.9,-.6);rs.add(warm);}
  add(rs,B(.3,.06,.3),snowM,-.5,1.06,-2.14,false);
  const vel=new THREE.MeshStandardMaterial({color:0x8e1f2c,roughness:.9});RP.vel=vel;[-1,1].forEach(s=>{const c=add(rs,B(.36,1.9,.08),vel,-.5+s*.92,1.82,-2.08,false);c.rotation.z=s*.03});add(rs,B(2.3,.22,.1),vel,-.5,2.75,-2.06,false);
  // fireplace with a live fire

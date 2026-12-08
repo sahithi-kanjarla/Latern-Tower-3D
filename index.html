@@ -214,7 +214,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .pg{border:0;background:none;font:700 15px "Zen Maru Gothic",sans-serif;color:#8a2333;cursor:pointer;padding:8px 4px}.pg:disabled{opacity:.3;cursor:default}.pg.nx{background:#8a2333;color:#fff8ea;border-radius:999px;padding:8px 16px}
 .letter .row{padding-left:26px}
 @media(max-width:640px){.letter{height:auto;max-height:78%!important;padding:22px 18px 14px!important}.letter .lbody,.letter .hd,.letter .pager,.letter .row{padding-left:0}.letter{background-image:repeating-linear-gradient(transparent 0 31px,rgba(80,110,170,.12) 31px 32px),radial-gradient(120% 90% at 50% 0%,#fffaf0,#f3e8cf)!important}}
-#kinds{grid-template-columns:repeat(4,minmax(0,1fr))}#kinds button{font-size:13px}
+#kinds{grid-template-columns:repeat(2,minmax(0,1fr))}#kinds button{font-size:13px}
 .drawer input[type=url]{width:100%;font:16px "Zen Maru Gothic",sans-serif;color:var(--ink);background:#0c1331;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:10px 12px}
 .gideas{font-size:13px;line-height:1.5;color:#c9c2e6;background:rgba(242,196,109,.08);border:1px solid rgba(242,196,109,.25);border-radius:10px;padding:10px 12px;margin-top:8px}
 .hint2{display:block;font-size:12px;color:#9a93bf;margin-top:4px}
@@ -258,6 +258,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .back:hover{background:rgba(60,32,56,.75)!important}
 @media(max-width:640px){.letter{padding:40px 26px 26px!important;border-radius:18px 18px 0 0!important}.letter:after{background-size:70px auto,12px,8px,8px,10px,7px}}
 #roomUI:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 50% 45%,transparent 55%,rgba(20,8,16,.55))}
+
+.letter .media.spot iframe{display:block;width:100%;height:152px;border:0;border-radius:12px;margin:4px 0 16px}
+.vplay{display:flex;align-items:center;gap:14px;padding:14px 16px;margin:6px 0 16px;border-radius:16px;background:rgba(122,36,48,.08);border:1px solid rgba(160,110,50,.3)}
+.vbtn{flex:none;width:54px;height:54px;border-radius:50%;border:0;background:#7a2430;color:#fff3e0;font-size:20px;cursor:pointer;box-shadow:0 6px 16px rgba(122,36,48,.35)}
+.vbars{flex:1;display:flex;align-items:center;gap:3px;height:40px}.vbars i{flex:1;height:var(--h);background:#c9965e;border-radius:3px;opacity:.55;transform-origin:center}
+.media.voice.on .vbars i{animation:vb 1s ease-in-out infinite alternate;opacity:.9}.vbars i:nth-child(3n){animation-delay:-.3s}.vbars i:nth-child(3n+1){animation-delay:-.6s}
+@keyframes vb{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+#vTime{font:700 14px "Zen Maru Gothic",sans-serif;color:#7a5a40;min-width:40px;text-align:right}
+.ticket.cpn{background:linear-gradient(135deg,#fff1cf,#f6c66a 55%,#eaa43c)}.ticket.cpn .tk2{font-size:30px}.ticket .tk3{font:700 13px "Zen Maru Gothic",sans-serif;margin-top:4px}.ticket .tk4{font:600 11px "Zen Maru Gothic",sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.65;margin-top:12px;border-top:1.5px dashed rgba(90,50,10,.35);padding-top:10px}
 </style>
 </head>
 <body>
@@ -314,7 +323,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   <span class="lbl">Door</span>
   <div class="days" id="days"></div>
   <span class="lbl">What waits inside</span>
-  <div class="seg" id="kinds"><button data-k="Letter" aria-pressed="true">Letter</button><button data-k="Gift" aria-pressed="false">Fortune cookie</button><button data-k="Photo" aria-pressed="false">Picture</button><button data-k="Video" aria-pressed="false">Video</button></div>
+  <div class="seg" id="kinds"><button data-k="Letter" aria-pressed="true">Letter</button><button data-k="Photo" aria-pressed="false">Picture</button><button data-k="Video" aria-pressed="false">Video or song</button><button data-k="Voice" aria-pressed="false">Voice note</button></div>
   <span class="lbl">Room style</span>
   <div class="seg rooms" id="rooms"><button data-r="" aria-pressed="true"><i class="rsw r-any"></i>Surprise</button><button data-r="hearth" aria-pressed="false"><i class="rsw r-hearth"></i>Hearth</button><button data-r="cabin" aria-pressed="false"><i class="rsw r-cabin"></i>Log cabin</button><button data-r="nordic" aria-pressed="false"><i class="rsw r-nordic"></i>Nordic</button><button data-r="library" aria-pressed="false"><i class="rsw r-library"></i>Library</button><button data-r="candy" aria-pressed="false"><i class="rsw r-candy"></i>Candy</button></div>
   <label class="lbl" for="fT" id="fTL">Title</label><input type="text" id="fT">
@@ -322,6 +331,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   <div id="xLink"><label class="lbl" for="fLink" id="fLinkL">Link</label><input type="url" id="fLink" placeholder="https://"></div>
   <div id="xCode"><label class="lbl" for="fCode">Gift code (optional)</label><input type="text" id="fCode" placeholder="A gift card or voucher code"></div>
   <div class="gideas" id="xIdeas">A gift box opens and a fortune cookie floats out. When they break it, they read your fortune on a little paper slip. Keep it short: a wish, a promise, or a clue to where a real present is hidden.</div>
+  <div id="xVoice"><span class="lbl">Your voice</span><div class="photo"><button class="pill" id="recBtn" type="button">● Record</button><span id="recT" class="hint2" style="margin:0"></span><label class="pill" for="fAud">Upload audio<input type="file" id="fAud" accept="audio/*"></label><button class="pill" id="fAClr" style="display:none" type="button">Remove</button></div><audio id="fAPrev" controls style="display:none;width:100%;margin-top:8px"></audio><small class="hint2">Up to 3 minutes. Voice notes travel in the gift file, not the share link.</small></div>
   <div id="xVid"><span class="lbl">Or a video file (gift file only)</span><div class="photo"><label class="pill" for="fVid">Choose video<input type="file" id="fVid" accept="video/*"></label><small id="fVidN"></small><button class="pill" id="fVClr" style="display:none">Remove</button></div></div>
   <div id="xPhoto"><span class="lbl">Photo</span>
   <div class="photo"><label class="pill" for="fImg">Choose photo<input type="file" id="fImg" accept="image/*"></label><img id="fPrev" alt="Chosen photo"><button class="pill" id="fClr" style="display:none">Remove</button></div></div>
@@ -342,7 +352,7 @@ const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SAMPLE=[
 ['Note','The first light','One small room lights up every night this month. This one is for you, for getting through November.'],
-['Gift','Look in your coat pocket','The left one. Something small is waiting there.'],
+['Note','Look in your coat pocket','The left one. Something small is waiting there.'],
 ['Activity','Build a tiny snowman','Any size counts. Even a thumb-sized one on the windowsill. Send me a photo.'],
 ['Note','Three candles','One for the year behind you, one for the people around you, one for what comes next.'],
 ['Recipe','Gingerbread in a mug','4 tbsp flour, 2 tbsp brown sugar, 1 tbsp molasses, 3 tbsp milk, 1 tbsp oil, ½ tsp ginger.\nMicrowave for 70 seconds.'],
@@ -351,25 +361,25 @@ const SAMPLE=[
 ['Activity','Hang something up','A sock, a paper chain, a single bauble. It does not have to be fancy to count.'],
 ['Note','A week and a bit','Nine rooms. Walk around the tower and you can see the windows starting to glow.'],
 ['Song','Ring it in','"Carol of the Bells", the loudest version you can find. Volume up for one minute.'],
-['Gift','Movie night is on me','Pick any film this weekend. I bring the popcorn and the big blanket.'],
+['Note','Movie night is on me','Pick any film this weekend. I bring the popcorn and the big blanket.'],
 ['Memory','The fairground horse','You chose the white horse with the gold mane, every single time.'],
 ['Activity','A winter walk','Go out after dark and count lit windows. Bet you pass twenty-four before you get cold.'],
 ['Note','Halfway-ish','Fourteen lights. The tower is starting to look like a lantern.'],
 ['Recipe','Peppermint bark','Melt 200 g dark chocolate, spread it thin, top with 150 g melted white chocolate and crushed candy canes. Chill for an hour.'],
 ['Memory','A world in a jar','The little globe from the market, with the crooked tree. It is still on my shelf.'],
-['Gift','A hug, redeemable','Valid any time, no expiry date, can be used more than once.'],
+['Note','A hug, redeemable','Valid any time, no expiry date, can be used more than once.'],
 ['Activity','Read by lamplight','Turn off the big lights tonight and read one chapter with tea and a lamp.'],
 ['Song','For the slow evenings','"In the Bleak Midwinter", any version with a choir. Candle on.'],
 ['Note','Almost there','Only five doors left. The whole square can see the tower now.'],
 ['Recipe','Brown butter cookies','Brown 115 g butter, cool it, beat with 150 g sugar and 1 egg, fold in 190 g flour, ½ tsp soda and chocolate chunks. 11 minutes at 180°C.'],
 ['Activity','Find some ice','Look for a frozen puddle tomorrow morning. Slide on it, carefully.'],
 ['Memory','A year of small things','Coffee on the balcony, the long call in March, the dog that followed us home. Thank you for all of it.'],
-['Gift','Every room is lit','Look under the real tree. Merry Christmas, Maya.']
+['Note','Every room is lit','Look under the real tree. Merry Christmas, Maya.']
 ];
 let content=SAMPLE.map(a=>({kind:a[0],t:a[1],b:a[2]}));
 const names={to:'you',from:'a friend'};
 let mode=MODE;
-function applyData(D,personal){if(!D)return;if(D.to)names.to=String(D.to);if(D.from)names.from=String(D.from);(D.days||[]).forEach((x,i)=>{if(!x)return;const d=x.day||i+1;if(d<1||d>24)return;content[d-1]={kind:x.kind||'Letter',t:x.title||('December '+d),b:x.message||'',img:x.photo||null,room:x.room||'',link:x.link||'',code:x.code||'',video:x.video||null,mine:!!personal}})}
+function applyData(D,personal){if(!D)return;if(D.to)names.to=String(D.to);if(D.from)names.from=String(D.from);(D.days||[]).forEach((x,i)=>{if(!x)return;const d=x.day||i+1;if(d<1||d>24)return;content[d-1]={kind:x.kind||'Letter',t:x.title||('December '+d),b:x.message||'',img:x.photo||null,room:x.room||'',link:x.link||'',code:x.code||'',video:x.video||null,audio:x.audio||null,mine:!!personal}})}
 const PUBLIC_DATA=window.ADVENT_DAYS||null;
 if(window.ADVENT_DATA){applyData(window.ADVENT_DATA,true);mode='gift'}else mode=location.hash.startsWith('#c=')?'gift':'choose';
 function setMode(m){mode=m;document.documentElement.className='mode-'+m}
@@ -1109,7 +1119,7 @@ function rburst(p){const cols=[[1,.82,.4],[1,1,1],[1,.45,.35],[1,.7,.2]];for(let
 function rupdate(dt){for(let i=0;i<RBN;i++){if(rbl[i]<=0)continue;const k=i*3;rbl[i]-=dt*.7;rbv[k+1]-=1.6*dt;rbp[k]+=rbv[k]*dt;rbp[k+1]+=rbv[k+1]*dt;rbp[k+2]+=rbv[k+2]*dt;const a=Math.max(0,rbl[i]);rbc[k]=rbb[k]*a;rbc[k+1]=rbb[k+1]*a;rbc[k+2]=rbb[k+2]*a;if(rbl[i]<=0)rbp[k+1]=-99}rbg.attributes.position.needsUpdate=true;rbg.attributes.color.needsUpdate=true}
 
 // what waits in each room
-const centerOf=c=>c.kind==='Video'?'Video':(c.kind==='Gift'||c.kind==='Activity')?'Gift':(c.kind==='Photo'||c.kind==='Memory')?'Photo':'Letter';
+const centerOf=c=>c.kind==='Video'?'Video':c.kind==='Voice'?'Voice':(c.kind==='Photo'||c.kind==='Memory')?'Photo':'Letter';
 // fortune cookie half: a disc folded like a taco, then the crease bent so the corners meet
 const cookieGeoCache={};
 const ckBump=canvasTex(128,128,(g,w,h)=>{g.fillStyle='#808080';g.fillRect(0,0,w,h);for(let i=0;i<1400;i++){const v=100+rnd()*80|0;g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(rnd()*w,rnd()*h,1+rnd()*2,1+rnd()*2)}});
@@ -1138,6 +1148,17 @@ function buildCenter(d){const c=content[d-1],kind=centerOf(c),G=RP.center;G.clea
   glow(box,.5,0,.62,0,.35);
   star.position.y=.78;star.scale.setScalar(1.9);star.userData={halves,slip};
   box.position.set(.6,0,.75);box.rotation.y=-.35;G.add(box);Object.assign(centerState,{box,lid,inner,star,target:box,cracked:false,ct:0});}
+ else if(kind==='Voice'){const rg=new THREE.Group(),wd=M(0x6b3e22,{roughness:.45}),dk=M(0x2a1a12,{roughness:.6});
+  add(rg,B(.62,.42,.46),M(0x4a2c1a,{roughness:.8}),0,.21,0,false);
+  const body=new THREE.Group();add(body,RB(.5,.34,.24,.05),wd,0,0,0);
+  add(body,new THREE.PlaneGeometry(.26,.2),new THREE.MeshStandardMaterial({map:canvasTex(128,96,(g,w,h)=>{g.fillStyle='#d8c39a';g.fillRect(0,0,w,h);g.strokeStyle='rgba(80,50,20,.55)';g.lineWidth=2;for(let x=6;x<w;x+=8){g.beginPath();g.moveTo(x,4);g.lineTo(x,h-4);g.stroke()}}),roughness:.9}),-.08,.01,.121,false);
+  const dial=add(body,new THREE.CircleGeometry(.055,24),new THREE.MeshStandardMaterial({color:0xffe2a8,emissive:0xffb050,emissiveIntensity:.3}),.15,.04,.122,false);
+  [-.05,.07].forEach(y=>add(body,C(.025,.03,14),dk,.15,y-.06,.13,false).rotation.x=Math.PI/2);
+  add(body,C(.006,.3,6),M(0x999999,{metalness:.8,roughness:.3}),.18,.3,-.05,false).rotation.z=-.35;
+  body.position.y=.42+.17;rg.add(body);const dg=glow(rg,.5,.15,.63,.14,0);
+  rg.position.set(.6,0,.6);rg.rotation.y=-.4;G.add(rg);Object.assign(centerState,{target:rg,dial,dg,body});}
+ else if(kind==='Coupon'){const tg=new THREE.Group(),tk=add(tg,new THREE.PlaneGeometry(.5,.26),new THREE.MeshBasicMaterial({map:canvasTex(400,208,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#fff1cf');gr.addColorStop(.6,'#f6c66a');gr.addColorStop(1,'#eaa43c');g.fillStyle=gr;g.fillRect(0,0,w,h);g.fillStyle='rgba(0,0,0,0)';g.globalCompositeOperation='destination-out';[0,w].forEach(x=>{g.beginPath();g.arc(x,h/2,16,0,6.283);g.fill()});g.globalCompositeOperation='source-over';g.strokeStyle='rgba(90,50,10,.5)';g.setLineDash([8,6]);g.lineWidth=3;g.strokeRect(14,14,w-28,h-28);g.fillStyle='#3a2208';g.textAlign='center';g.font='700 15px sans-serif';g.fillText('A  PROMISE  FOR  YOU',w/2,62);g.font='italic 700 32px Georgia,serif';g.fillText(String(c.t||'').slice(0,20),w/2,120);g.font='600 13px sans-serif';g.fillText('No. '+String(d).padStart(2,'0'),w/2,170)}),side:THREE.DoubleSide,transparent:true}),0,0,0,false);
+  glow(tg,.6,0,0,-.02,.35);tg.position.set(.55,.95,.6);tg.rotation.y=-.35;G.add(tg);Object.assign(centerState,{target:tg,tk});}
  else if(kind==='Photo'||kind==='Video'){const e=new THREE.Group(),wd=M(0x6b4528);[[-.32,.12],[.32,-.12]].forEach(([x,r])=>{const l=add(e,B(.05,1.55,.05),wd,x,.75,.1,false);l.rotation.z=r});const bl=add(e,B(.05,1.5,.05),wd,0,.72,-.25,false);bl.rotation.x=-.3;add(e,B(.8,.05,.1),wd,0,.72,.14,false);
   const tex=kind==='Video'?new THREE.CanvasTexture(videoPoster(c)):c.img?new THREE.TextureLoader().load(c.img,t=>{t.encoding=THREE.sRGBEncoding}):new THREE.CanvasTexture(painting(d));tex.encoding=THREE.sRGBEncoding;
   const fr=add(e,B(.86,.68,.05),goldM,0,1.1,.16,false);const pic=add(e,new THREE.PlaneGeometry(.76,.58),new THREE.MeshBasicMaterial({map:tex}),0,1.1,.19,false);
@@ -1151,11 +1172,13 @@ function buildCenter(d){const c=content[d-1],kind=centerOf(c),G=RP.center;G.clea
  $('tap').textContent='Tap the fortune cookie to break it';$('tap').style.display=kind==='Gift'?'block':'none';
 }
 function openCenter(){const s=centerState;if(!s)return;if(s.kind==='Gift'&&!s.cracked){s.opened=s.cracked=true;s.ct=0;const wp=new THREE.Vector3();s.star.getWorldPosition(wp);rburst(wp);$('tap').style.display='none';setTimeout(()=>showLetter(s.d,s.url),650);return}if(s.opened){if(s.kind!=='Gift'||s.cracked)showLetter(s.d,s.url);return}s.opened=true;s.t=0;$('tap').style.display='none';chime(true);
- const wp=new THREE.Vector3();s.target.getWorldPosition(wp);wp.y+=(s.kind==='Photo'||s.kind==='Video')?1.1:s.kind==='Gift'?.6:.35;if(s.kind==='Gift'){setTimeout(()=>rburst(wp),250);setTimeout(()=>{if(centerState===s&&!s.cracked){$('tap').textContent='Tap the fortune cookie to break it';$('tap').style.display='block'}},1300);return}
+ const wp=new THREE.Vector3();s.target.getWorldPosition(wp);wp.y+=(s.kind==='Photo'||s.kind==='Video'||s.kind==='Coupon')?(s.kind==='Coupon'?0:1.1):s.kind==='Voice'?.6:s.kind==='Gift'?.6:.35;if(s.kind==='Gift'){setTimeout(()=>rburst(wp),250);setTimeout(()=>{if(centerState===s&&!s.cracked){$('tap').textContent='Tap the fortune cookie to break it';$('tap').style.display='block'}},1300);return}
  const d=s.d;setTimeout(()=>showLetter(d,s.url),350)}
 function tickCenter(dt,t){const s=centerState;if(!s)return;
  if(s.kind==='Gift'){if(!s.cracked){s.star.position.y=.82+Math.sin(t*1.6)*.025;s.star.rotation.y=-.3+Math.sin(t*.8)*.25;s.star.rotation.z=Math.sin(t*1.3)*.05}else{s.ct+=dt;const q=Math.min(1,s.ct/.45),e3=1-Math.pow(1-q,3),[hA,hB]=s.star.userData.halves;hA.position.set(-e3*.6,-e3*.1,0);hA.rotation.set(0,e3*.4,e3*.55);hB.position.set(e3*.6,-e3*.1,0);hB.rotation.set(0,-e3*.4,-e3*.55);const sl=s.star.userData.slip;sl.position.set(.1-e3*.1,.03+e3*.08,e3*.05);sl.rotation.set(-.2+e3*.2,.3-e3*.3,0);sl.scale.set(1+e3*.4,1+e3*.4,1)}}
  else if(s.kind==='Photo'||s.kind==='Video'){if(s.opened){s.t+=dt;const k=Math.min(1,s.t/.7);s.cloth.position.y=1.1-k*1.0;s.cloth.scale.y=Math.max(.05,1-k*.9);s.cloth.rotation.x=k*.5}}
+ else if(s.kind==='Voice'){s.t+=dt;const on=LP.audio&&!LP.audio.paused;s.dial.material.emissiveIntensity=on?1.4+Math.sin(t*8)*.2:.3;s.dg.material.opacity=on?.5:0;s.body.rotation.z=on?Math.sin(t*20)*.004:0}
+ else if(s.kind==='Coupon'){s.t+=dt;s.target.position.y=.95+Math.sin(t*1.5)*.02;s.target.rotation.y=-.35+Math.sin(t*.7)*.2}
  else{s.t+=dt;s.sheet.rotation.z=Math.sin(t*1.3)*.01}}
 
 // ---------- moving between the tower and a room ----------
@@ -1204,12 +1227,13 @@ function prepareRoom(d){cur=d;const hh=doors[d],cc=content[d-1]||{},sty=ROOMSTYL
  const p1=innerWidth/innerHeight<.8?new THREE.Vector3(.1,1.7,3.6):new THREE.Vector3(.15,1.55,2.85);
  rdolly={k:0,p0:p1.clone().add(new THREE.Vector3(0,.35,2.6)),p1};rlook.x=rlook.y=rlookT.x=rlookT.y=0;rcam.position.copy(rdolly.p0)}
 function enterRoom(d){if(cur!==d)prepareRoom(d);inRoom=true;busy=false;portal=null;$('roomUI').classList.remove('off');$('roomUI').style.transition='opacity .2s';const s=centerState;if(s&&s.kind!=='Gift')setTimeout(()=>{if(inRoom&&cur===d&&centerState===s)openCenter()},RM?100:650)}
-function leaveRoom(){if(!inRoom||busy)return;busy=true;$('letter').classList.remove('on');$('slipBox').classList.remove('on');$('roomUI').classList.add('off');inRoom=false;
+function leaveRoom(){if(!inRoom||busy)return;busy=true;$('letter').classList.remove('on');$('slipBox').classList.remove('on');if(LP.audio){try{LP.audio.pause()}catch(e){}}$('roomUI').classList.add('off');inRoom=false;
  const h=doors[cur],c=doorCenter(h),n=doorNormal(h);camera.position.copy(c.clone().addScaledVector(n,.18));controls.target.copy(c.clone().addScaledVector(n,-1));h.peek=0;
  rdolly={k:0,p0:rcam.position.clone(),p1:rcam.position.clone().add(new THREE.Vector3(0,.35,2.6))};portal={k:0,dur:RM?.4:1.1,out:true,done:null};
  flyTo(c.clone().addScaledVector(n,5).add(new THREE.Vector3(0,1.2,0)),new THREE.Vector3(0,c.y,0).lerp(c,.5),RM?.6:1.7,()=>{busy=false;$('mainUI').classList.remove('off')})}
 const escH=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const safeUrl=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'';
+const spot=u=>{const m=String(u||'').match(/open\.spotify\.com\/(?:intl-\w+\/)?(track|album|playlist|episode|show)\/([\w]+)/);return m?m[1]+'/'+m[2]:''};
 const ytId=u=>{const m=String(u||'').match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/);return m?m[1]:''};
 function splitPages(b){b=String(b||'');if(/\n\s*-{3,}\s*(\n|$)/.test(b))return b.split(/\n\s*-{3,}\s*(?:\n|$)/).map(x=>x.trim()).filter(Boolean).concat(b.trim()?[]:['']);
  if(b.length<=560)return[b];const parts=b.split(/(?<=[.!?])\s+|\n{2,}/),out=[];let cur='';for(const p of parts){if((cur+' '+p).length>480&&cur){out.push(cur.trim());cur=p}else cur+=(cur?' ':'')+p}if(cur.trim())out.push(cur.trim());return out.length?out:[b]}
@@ -1218,9 +1242,13 @@ function renderPage(anim){const go=()=>{const {pages,i}=LP,n=pages.length;$('lB'
   $('lPg').hidden=n<2;$('lPn').textContent=`${i+1} / ${n}`;$('lPrev').disabled=i===0;$('lNext').disabled=i===n-1;$('lNext').textContent=i===n-1?'The end':'Next page ›';const bd=$('lBody');if(bd.scrollTop!==undefined)bd.scrollTop=0;bd.classList.remove('turn')};
  if(anim){$('lBody').classList.add('turn');setTimeout(go,220)}else go()}
 $('lPrev').onclick=()=>{if(LP.i>0){LP.i--;renderPage(true)}};$('lNext').onclick=()=>{if(LP.i<LP.pages.length-1){LP.i++;renderPage(true)}};
-function showLetter(d,url){const c=content[d-1],k=centerOf(c);if(k==='Gift'){let sd=d*131;const rr=()=>(sd=sd*16807%2147483647)%49+1,nums=[...new Set(Array.from({length:9},rr))].slice(0,6).sort((x,y)=>x-y);$('slipK').textContent=`December ${d} · your fortune`;$('slipT').textContent=c.t||c.b;$('slipN').textContent='Lucky numbers  '+nums.join(' · ');$('slipBox').classList.add('on');return}$('lN').textContent='December '+d;$('lK').textContent={Gift:'A fortune cookie',Photo:'A picture',Video:'A video',Letter:'A letter'}[k]||'A letter';
- const md=$('lMedia');md.innerHTML='';md.className='media';LP={pages:splitPages(c.b),i:0,showT:k!=='Gift'};$('lT').textContent=c.t;
- if(k==='Video'){md.className='media vid';const yt=ytId(c.link);if(yt)md.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="${escH(c.t)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;else if(c.video||safeUrl(c.link)){const v=document.createElement('video');v.src=c.video||safeUrl(c.link);v.controls=true;v.playsInline=true;v.preload='metadata';md.appendChild(v)}else md.innerHTML='<div class="novid">No video was added to this door yet.</div>'}
+function showLetter(d,url){const c=content[d-1],k=centerOf(c);if(k==='Gift'){let sd=d*131;const rr=()=>(sd=sd*16807%2147483647)%49+1,nums=[...new Set(Array.from({length:9},rr))].slice(0,6).sort((x,y)=>x-y);$('slipK').textContent=`December ${d} · your fortune`;$('slipT').textContent=c.t||c.b;$('slipN').textContent='Lucky numbers  '+nums.join(' · ');$('slipBox').classList.add('on');return}$('lN').textContent='December '+d;$('lK').textContent={Gift:'A fortune cookie',Voice:'A voice note',Coupon:'A coupon',Photo:'A picture',Video:'A video',Letter:'A letter'}[k]||'A letter';
+ const md=$('lMedia');md.innerHTML='';md.className='media';if(LP.audio){try{LP.audio.pause()}catch(e){}}LP={pages:splitPages(c.b),i:0,showT:k!=='Gift'};$('lT').textContent=c.t;
+ if(k==='Video'){md.className='media vid';const yt=ytId(c.link),sp=spot(c.link);if(sp){md.className='media spot';md.innerHTML=`<iframe src="https://open.spotify.com/embed/${sp}" title="${escH(c.t)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`}else if(yt)md.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="${escH(c.t)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;else if(c.video||safeUrl(c.link)){const v=document.createElement('video');v.src=c.video||safeUrl(c.link);v.controls=true;v.playsInline=true;v.preload='metadata';md.appendChild(v)}else md.innerHTML='<div class="novid">No video was added to this door yet.</div>'}
+ else if(k==='Voice'){md.className='media voice';md.innerHTML=`<div class="vplay"><button class="vbtn" id="vBtn" aria-label="Play">▶</button><div class="vbars">${Array.from({length:22},(_,i)=>`<i style="--h:${30+Math.abs(Math.sin(i*1.7+d))*70}%"></i>`).join('')}</div><span id="vTime">0:00</span></div>`;
+  if(c.audio){const au=document.createElement('audio');au.src=c.audio;au.preload='metadata';LP.audio=au;const fmt=x=>`${x/60|0}:${String(x%60|0).padStart(2,'0')}`;au.onloadedmetadata=()=>{if(isFinite(au.duration))$('vTime').textContent=fmt(au.duration)};au.ontimeupdate=()=>{$('vTime').textContent=fmt(au.currentTime)};au.onended=()=>{md.classList.remove('on');$('vBtn').textContent='▶'};
+   $('vBtn').onclick=()=>{if(au.paused){au.play();md.classList.add('on');$('vBtn').textContent='❚❚'}else{au.pause();md.classList.remove('on');$('vBtn').textContent='▶'}}}else $('vTime').textContent='No recording yet'}
+ else if(k==='Coupon'){md.className='media coupon';md.innerHTML=`<div class="ticket cpn"><div class="tk1">A promise for ${escH(names.to)}</div><div class="tk2">${escH(c.t)}</div>${c.code?`<div class="tk3">Valid until ${escH(c.code)}</div>`:''}<div class="tk4">From ${escH(names.from)} · No. ${String(d).padStart(2,'0')}</div></div>`;LP.showT=false}
  else if(k==='Gift'){md.className='media gift';let sd=d*131;const rr=()=>(sd=sd*16807%2147483647)%49+1,nums=[...new Set(Array.from({length:9},rr))].slice(0,6).sort((x,y)=>x-y);md.innerHTML=`<div class="fortune"><div class="fk">Your fortune</div><div class="fs">${escH(c.t)}</div><div class="fn">Lucky numbers ${nums.join(' · ')}</div></div>`}
  if(k!=='Video'&&k!=='Gift'){const src=c.img||(k==='Photo'?url:null);if(src){const im=document.createElement('img');im.src=src;im.alt='Picture behind this door';md.appendChild(im)}}
  else if(k==='Gift'&&c.img){const im=document.createElement('img');im.src=c.img;im.alt='Picture behind this door';md.appendChild(im)}
@@ -1260,7 +1288,7 @@ let sel=1,kindSel='Letter',roomSel='',pendingImg=null;const mine={};
 try{const s=JSON.parse(localStorage.getItem('lt-mine')||'null');if(s&&s.days){Object.assign(mine,s.days);$('fTo').value=s.to||'';$('fFrom').value=s.from||''}}catch(e){}
 const keep=()=>{try{localStorage.setItem('lt-mine',JSON.stringify({to:$('fTo').value,from:$('fFrom').value,days:mine}))}catch(e){try{const lite={};for(const k in mine)lite[k]=Object.assign({},mine[k],{img:null});localStorage.setItem('lt-mine',JSON.stringify({to:$('fTo').value,from:$('fFrom').value,days:lite}))}catch(e2){}}};
 ['fTo','fFrom'].forEach(id=>$(id).addEventListener('input',keep));
-function giftData(withPhotos){const days=[];for(let d=1;d<=24;d++){const m=mine[d];days.push(m?{kind:m.kind,title:m.t,message:m.b,...(m.room?{room:m.room}:{}),...(m.link?{link:m.link}:{}),...(m.code?{code:m.code}:{}),...(withPhotos&&m.video?{video:m.video}:{}),...(withPhotos&&m.img?{photo:m.img}:{})}:null)}return{to:$('fTo').value.trim()||'you',from:$('fFrom').value.trim()||'a friend',days}}
+function giftData(withPhotos){const days=[];for(let d=1;d<=24;d++){const m=mine[d];days.push(m?{kind:m.kind,title:m.t,message:m.b,...(m.room?{room:m.room}:{}),...(m.link?{link:m.link}:{}),...(m.code?{code:m.code}:{}),...(withPhotos&&m.video?{video:m.video}:{}),...(withPhotos&&m.audio?{audio:m.audio}:{}),...(withPhotos&&m.img?{photo:m.img}:{})}:null)}return{to:$('fTo').value.trim()||'you',from:$('fFrom').value.trim()||'a friend',days}}
 const slugOf=s=>(s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'you');
 $('dl').onclick=()=>{applyMine();const D=giftData(true);let html=PRISTINE.replace("const MODE='app';","const MODE='gift';").replace('<script src="days.js"><\/script>','').replace(/<link[^>]*rel="preload"[^>]*>/g,'');
  html=html.replace('<script id="app">','<script>window.ADVENT_DATA='+JSON.stringify(D).replace(/</g,'\\u003c')+';<\/script>\n<script id="app">');
@@ -1269,20 +1297,29 @@ $('dl').onclick=()=>{applyMine();const D=giftData(true);let html=PRISTINE.replac
 function renderDays(){$('days').innerHTML=Array.from({length:24},(_,i)=>`<button class="${mine[i+1]?'f':''} ${sel===i+1?'s':''}" data-d="${i+1}" aria-label="Door ${i+1}">${i+1}</button>`).join('')}
 function setRoom(r){roomSel=r||'';[...$('rooms').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===roomSel))}
 $('rooms').onclick=e=>{const b=e.target.closest('button');if(b)setRoom(b.dataset.r)};
-function setKind(k){kindSel=k;[...$('kinds').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('fT').placeholder=k==='Gift'?'The fortune, e.g. A happy surprise is near':'Title for door '+sel;const sh=(id,on)=>{const e=$(id);if(e&&e.style)e.style.display=on?'':'none'};sh('xLink',k==='Video');sh('xCode',false);sh('xIdeas',k==='Gift');sh('xVid',k==='Video');sh('xPhoto',k==='Photo');sh('xMsg',k!=='Gift');$('fTL').textContent=k==='Gift'?'Your fortune (up to 90 letters)':'Title';$('fT').maxLength=k==='Gift'?90:120;$('fBL').textContent=k==='Letter'?'Message':'Caption (optional)';$('fBH').style.display=k==='Letter'?'':'none';$('fLinkL').textContent=k==='Video'?'Video link (YouTube or a video file link)':'Gift link (optional): a song, voucher or e-gift card';$('fLink').placeholder=k==='Video'?'https://youtu.be/…':'https://'}
+function setKind(k){if(k==='Gift'||k==='Coupon')k='Letter';kindSel=k;[...$('kinds').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('fT').placeholder=k==='Gift'?'The fortune, e.g. A happy surprise is near':'Title for door '+sel;const sh=(id,on)=>{const e=$(id);if(e&&e.style)e.style.display=on?'':'none'};sh('xLink',k==='Video');sh('xCode',k==='Coupon');sh('xIdeas',k==='Gift');sh('xVid',k==='Video');sh('xPhoto',k==='Photo');sh('xVoice',k==='Voice');sh('xMsg',k!=='Gift');$('fTL').textContent=k==='Gift'?'Your fortune (up to 90 letters)':k==='Coupon'?'This coupon is good for…':'Title';if(k==='Coupon'){$('fT').placeholder='One movie night, my treat';const cl=document.querySelector&&document.querySelector('label[for=fCode]');if(cl)cl.textContent='Valid until (optional)';$('fCode').placeholder='e.g. 31 January'}$('fT').maxLength=k==='Gift'?90:120;$('fBL').textContent=k==='Letter'?'Message':k==='Coupon'?'Small print (optional)':k==='Voice'?'A short note (optional)':'Caption (optional)';$('fBH').style.display=k==='Letter'?'':'none';$('fLinkL').textContent=k==='Video'?'Video or song link (YouTube, Spotify, or a video file link)':'Gift link (optional): a song, voucher or e-gift card';$('fLink').placeholder=k==='Video'?'https://youtu.be/…':'https://'}
 let pendingVid=null;function showVid(u,name){pendingVid=u;$('fVidN').textContent=u?(name||'Video added'):'';$('fVClr').style.display=u?'inline-flex':'none'}
-$('fVid').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>40e6){toast('That video is over 40 MB. Use a YouTube link instead.');return}const r=new FileReader();r.onload=()=>showVid(r.result,f.name);r.readAsDataURL(f)};$('fVClr').onclick=()=>showVid(null)
+$('fVid').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>40e6){toast('That video is over 40 MB. Use a YouTube link instead.');return}const r=new FileReader();r.onload=()=>showVid(r.result,f.name);r.readAsDataURL(f)};$('fVClr').onclick=()=>showVid(null);
+let pendingAud=null,rec=null,recT0=0,recIv=0;function showAud(u){pendingAud=u;const a=$('fAPrev');a.src=u||'';a.style.display=u?'block':'none';$('fAClr').style.display=u?'inline-flex':'none'}
+$('fAClr').onclick=()=>showAud(null);
+$('fAud').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>12e6){toast('That audio file is over 12 MB. Try a shorter clip.');return}const r=new FileReader();r.onload=()=>showAud(r.result);r.readAsDataURL(f)};
+$('recBtn').onclick=async()=>{if(rec&&rec.state==='recording'){rec.stop();return}
+ if(!navigator.mediaDevices||!window.MediaRecorder){toast('This browser cannot record here. Upload an audio file instead.');return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),ch=[];rec=new MediaRecorder(st);rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+  rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());clearInterval(recIv);$('recBtn').textContent='● Record again';$('recT').textContent='';const b=new Blob(ch,{type:rec.mimeType||'audio/webm'}),r=new FileReader();r.onload=()=>showAud(r.result);r.readAsDataURL(b)};
+  rec.start();recT0=Date.now();$('recBtn').textContent='■ Stop';recIv=setInterval(()=>{const s2=(Date.now()-recT0)/1000|0;$('recT').textContent=`${s2/60|0}:${String(s2%60).padStart(2,'0')}`;if(s2>=180)rec.stop()},250)}
+ catch(err){toast('The microphone is blocked. Allow it in the browser, or upload an audio file.')}}
 function showImg(u){pendingImg=u;$('fPrev').src=u||'';$('fPrev').style.display=u?'block':'none';$('fClr').style.display=u?'inline-flex':'none'}
-function loadDay(){const c=mine[sel]||{kind:'Letter',t:'',b:''};setKind(c.kind);setRoom(c.room);$('fLink').value=c.link||'';$('fCode').value=c.code||'';showVid(c.video||null);$('fT').value=c.t;$('fB').value=c.b;$('fT').placeholder='Title for door '+sel;$('fB').placeholder='Dear '+($('fTo').value||'you')+',';showImg(c.img||null)}
+function loadDay(){const c=mine[sel]||{kind:'Letter',t:'',b:''};setKind(c.kind);setRoom(c.room);showAud(c.audio||null);$('fLink').value=c.link||'';$('fCode').value=c.code||'';showVid(c.video||null);$('fT').value=c.t;$('fB').value=c.b;$('fT').placeholder='Title for door '+sel;$('fB').placeholder='Dear '+($('fTo').value||'you')+',';showImg(c.img||null)}
 $('kinds').onclick=e=>{const b=e.target.closest('button');if(b)setKind(b.dataset.k)};
 $('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.d;renderDays();loadDay()};
 $('fImg').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);showImg(c.toDataURL('image/jpeg',.85));if(kindSel==='Letter')setKind('Photo')};im.onerror=()=>toast('That file could not be read as an image.');im.src=r.result};r.readAsDataURL(f);e.target.value=''};
 $('fClr').onclick=()=>showImg(null);
-$('save').onclick=()=>{const t=$('fT').value.trim(),b=$('fB').value.trim();if(kindSel==='Photo'&&!pendingImg){toast('Choose a photo for this door first.');return}if(kindSel==='Video'&&!pendingVid&&!$('fLink').value.trim()){toast('Add a video link or a video file first.');return}if(kindSel==='Gift'&&!t){toast('Write the fortune first.');return}if(!t&&!b&&!pendingImg&&!pendingVid&&!$('fLink').value.trim()){toast('Write something or add a photo first.');return}mine[sel]={kind:kindSel,t:t||'Door '+sel,b:kindSel==='Gift'?'':b,img:kindSel==='Photo'?pendingImg:null,room:roomSel,link:$('fLink').value.trim(),code:$('fCode').value.trim(),video:kindSel==='Video'?pendingVid:null,mine:true};const done=sel;if(sel<24)sel++;renderDays();loadDay();keep();toast(`Door ${done} saved.`)};
+$('save').onclick=()=>{const t=$('fT').value.trim(),b=$('fB').value.trim();if(kindSel==='Photo'&&!pendingImg){toast('Choose a photo for this door first.');return}if(kindSel==='Video'&&!pendingVid&&!$('fLink').value.trim()){toast('Add a video link or a video file first.');return}if(kindSel==='Gift'&&!t){toast('Write the fortune first.');return}if(kindSel==='Voice'&&!pendingAud){toast('Record or upload your voice first.');return}if(kindSel==='Coupon'&&!t){toast('Write what the coupon is good for.');return}if(!t&&!b&&!pendingImg&&!pendingVid&&!$('fLink').value.trim()){toast('Write something or add a photo first.');return}mine[sel]={kind:kindSel,t:t||'Door '+sel,b:kindSel==='Gift'?'':b,img:kindSel==='Photo'?pendingImg:null,room:roomSel,link:$('fLink').value.trim(),code:$('fCode').value.trim(),video:kindSel==='Video'?pendingVid:null,audio:kindSel==='Voice'?pendingAud:null,mine:true};const done=sel;if(sel<24)sel++;renderDays();loadDay();keep();toast(`Door ${done} saved.`)};
 function applyMine(){names.to=$('fTo').value.trim()||'you';names.from=$('fFrom').value.trim()||'a friend';content=SAMPLE.map((a,i)=>mine[i+1]||{kind:a[0],t:a[1],b:a[2]});for(let d=1;d<=24;d++)setPhoto(d,mine[d]&&mine[d].img);$('sub').textContent=`For ${names.to}, from ${names.from}`;drawPlaque()}
 $('apply').onclick=()=>{applyMine();$('dr').classList.remove('on');toast('Your doors are ready. Tap one to step inside.')};
 $('send').onclick=async()=>{applyMine();const n=Object.keys(mine).length;const code=await pack(giftData(false));$('url').textContent=location.href.split('#')[0]+'#c='+code;$('link').classList.add('on');
- const hasPhoto=Object.values(mine).some(m=>m&&(m.img||m.video));$('warn').textContent=(location.protocol==='file:'?'This page is opened from your computer, so this link only works on this computer. Put the maker online first (see the README), or send the gift file instead. ':'')+(hasPhoto?'Photos and video files are too big for a link, so only the gift file includes them. Video links work in both.':'');
+ const hasPhoto=Object.values(mine).some(m=>m&&(m.img||m.video||m.audio));$('warn').textContent=(location.protocol==='file:'?'This page is opened from your computer, so this link only works on this computer. Put the maker online first (see the README), or send the gift file instead. ':'')+(hasPhoto?'Photos, voice notes and video files are too big for a link, so only the gift file includes them. Video and song links work in both.':'');
  if(n<24)toast(`${n} of 24 doors written. The rest show the sample messages.`)};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('url').textContent);toast('Link copied.')}catch(e){toast('Copy is blocked here. Select the link to copy it.')}};
 $('mk').onclick=()=>{$('menu').classList.remove('on');$('dr').classList.add('on')};$('mkTop').onclick=()=>$('dr').classList.add('on');

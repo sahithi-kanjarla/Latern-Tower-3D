@@ -109,6 +109,8 @@ h1{font:800 clamp(26px,3vw,38px)/1.05 "Shippori Mincho",Georgia,serif;margin:0;t
 .lcount{display:flex;align-items:center;gap:16px;font:600 clamp(12px,1vw,16px)/1 "Zen Maru Gothic",sans-serif;letter-spacing:.32em;color:#e7e3f6}
 .lcount::before,.lcount::after{content:"";width:clamp(40px,6vw,90px);height:1px;background:linear-gradient(90deg,transparent,rgba(231,227,246,.6))}
 .lcount::after{transform:scaleX(-1)}
+.lcount span{white-space:nowrap}
+@media(max-width:600px){.lcount{gap:10px;font-size:11px;letter-spacing:.2em}.lcount::before,.lcount::after{width:22px}}
 .lcount b{color:#e7e3f6;font-weight:600}
 .lglow{background:radial-gradient(40% 34% at 50% 62%,rgba(255,190,110,.2),rgba(255,150,90,.06) 55%,transparent 75%)}
 @media(max-width:640px){.lchip{display:none}.forestWrap{height:26vh}}

@@ -305,7 +305,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .claim{flex-direction:column;align-items:stretch}.claim.on{display:flex}
 #vShare .link{margin-top:16px}#vShare code{display:block;word-break:break-all;font-size:14px;margin-bottom:10px}.shBtns{display:flex;gap:8px}.shBtns .pill{flex:1;justify-content:center;min-height:44px}
 #vShare .pinBox{margin-top:18px;padding:14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}#vShare .pinBox small{display:block;color:var(--mute);margin:4px 0 6px}
-@media(max-width:600px){.mkTop{white-space:nowrap;padding:0 14px;font-size:13px}}
+@media(max-width:600px){.mkTop{white-space:nowrap;padding:0 14px;font-size:13px}
+.mkTop{flex-shrink:0}.mkTop .mkShort{display:none;align-items:center;gap:6px}
+@media(max-width:420px){.mkTop .mkLong{display:none}.mkTop .mkShort{display:inline-flex}.mkTop{padding:0 14px}}}
 .letter .sig:empty{display:none!important}
 @media(max-width:600px){.letter{height:auto!important;max-height:74vh!important;min-height:0!important}.letter .lbody>:first-child:not(:empty),.letter .lbody>.media:empty+h2{margin-top:0!important}.letter .lbody>.sig{margin-bottom:0!important}.letter .lbody{flex:0 1 auto}}
 .letter .lbody{scroll-behavior:smooth}
@@ -324,7 +326,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 <div class="ui" id="mainUI">
   <div class="top">
     <div class="title" id="titleHome" role="link" tabindex="0" title="Back to the start"><div class="eyebrow">An advent calendar</div><h1>The Lantern Tower</h1><div class="sub" id="sub"></div></div>
-    <div class="tr"><button class="pill main mkTop" id="mkTop">Make your own</button><button class="round" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button></div>
+    <div class="tr"><button class="pill main mkTop" id="mkTop" aria-label="Make your own"><span class="mkLong">Make your own</span><span class="mkShort"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2.5l2.5 2.5L6 12.5 3 13l.5-3z"/></svg>Edit</span></button><button class="round" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button></div>
   </div>
   <div class="hint" id="hint">Drag to walk around the tower. Tap any door to step inside.</div>
   <div class="foot"><div class="pill" id="cnt"><b>0</b> of 24 rooms lit</div><button class="tonight" id="tonight" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#f2c46d" stroke-width="1.6" stroke-linecap="round"><rect x="2.5" y="4" width="15" height="13.5" rx="2.5"/><path d="M2.5 8.5h15M6.5 2.5v3M13.5 2.5v3"/></svg>Calendar <span id="tN">7</span></button></div>

@@ -1333,7 +1333,8 @@ function openDoor(d){if(busy||inRoom||mode==='choose')return;hideHint();const h=
  // DOOR_BEAT: glide to face the door, a tiny beat, then in. Set to 0 for one continuous glide.
  const DOOR_BEAT=RM?0:120;
  if(!DOOR_BEAT){glideTo([camera.position.clone(),ap,end],[controls.target.clone(),c.clone(),c.clone().addScaledVector(n,-1)],dur,3.2,rem=>{burst(c.clone().addScaledVector(n,.15),n);portal={k:0,dur:rem,out:false,done:()=>enterRoom(d)}},null);return}
- flyTo(ap,c.clone(),Math.min(1.2,Math.max(.8,.5+dist*.05)),()=>{setTimeout(()=>{burst(c.clone().addScaledVector(n,.15),n);const d2=.55;flyTo(end,c.clone().addScaledVector(n,-1),d2,null,k=>k*k*(1.6-.6*k));portal={k:0,dur:d2,out:false,done:()=>enterRoom(d)}},DOOR_BEAT)},k=>k*k*(3-2*k))}
+ const WIDE=innerWidth/innerHeight>=1.1;
+ flyTo(ap,c.clone(),WIDE?Math.min(1.35,Math.max(1.2,.5+dist*.05)):Math.min(1.2,Math.max(.8,.5+dist*.05)),()=>{setTimeout(()=>{burst(c.clone().addScaledVector(n,.15),n);const d2=WIDE?.7:.55;flyTo(end,c.clone().addScaledVector(n,-1),d2,null,k=>k*k*(1.6-.6*k));portal={k:0,dur:d2,out:false,done:()=>enterRoom(d)}},DOOR_BEAT)},k=>k*k*(3-2*k))}
 function prepareRoom(d){cur=d;const hh=doors[d],cc=content[d-1]||{},sty=ROOMSTYLE[cc.room]?cc.room:STYLES[(d*7+hh.f)%STYLES.length],rs2=ROOMSTYLE[sty],rp=ROOMPAL[(hh.f+hh.s)%3];RP.wallM.map=rs2.wall==='p0'?RP.papers[rp.paper]:RP.walls[rs2.wall];RP.wallM.needsUpdate=true;RP.flM.map=RP.floors[rs2.floor];RP.flM.needsUpdate=true;RP.wain.color.setHex(sty==='hearth'?rp.wain:rs2.wain);RP.vel.color.setHex(sty==='hearth'?rp.vel:rs2.vel);RP.chM.color.setHex(sty==='hearth'?rp.ch:rs2.ch);for(const k in RP.extra)RP.extra[k].visible=k===sty;
  RP.propSpot.clear();const tk=ROOMS[d-1](RP.propSpot);RP.propTick=typeof tk==='function'?tk:null;RP.propSpot.traverse(o=>{if(o.isMesh)o.castShadow=false});
  buildCenter(d);$('rN').innerHTML=d+'<small>December</small>';

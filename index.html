@@ -299,6 +299,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 @media(max-width:600px){.mkTop{white-space:nowrap;padding:0 14px;font-size:13px}}
 .letter .sig:empty{display:none!important}
 @media(max-width:600px){.letter{height:auto!important;max-height:74vh!important;min-height:0!important}.letter .lbody>:first-child:not(:empty),.letter .lbody>.media:empty+h2{margin-top:0!important}.letter .lbody>.sig{margin-bottom:0!important}.letter .lbody{flex:0 1 auto}}
+.letter .lbody{scroll-behavior:smooth}
+.letter.hasmore .lbody{-webkit-mask-image:linear-gradient(#000 calc(100% - 64px),rgba(0,0,0,.08));mask-image:linear-gradient(#000 calc(100% - 64px),rgba(0,0,0,.08))}
+.letter .lmore{position:relative;z-index:3;align-self:center;height:0;margin:0;padding:0;border:0;background:none;overflow:visible;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .35s}
+.letter .lmore span{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:7px 14px 7px 16px;border-radius:999px;background:#fbf1dc;border:1px solid rgba(201,150,62,.55);color:#7a2430;font:600 13px/1 system-ui,sans-serif;letter-spacing:.02em;box-shadow:0 6px 16px rgba(90,50,20,.18)}
+.letter .lmore svg{animation:lmb 1.8s ease-in-out infinite}
+@keyframes lmb{0%,100%{transform:translateY(-1px)}50%{transform:translateY(2px)}}
+.letter.hasmore .lmore{opacity:1;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.letter .lmore svg{animation:none}.letter .lbody{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -340,6 +348,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   <h2 id="lT"></h2>
   <p id="lB"></p>
   <div class="sig" id="lS">Love, Sam</div></div>
+  <button class="lmore" id="lMore" type="button" aria-label="Keep reading"><span>Keep reading<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
   <div class="pager" id="lPg"><button class="pg" id="lPrev" aria-label="Previous page">‹ Back</button><span id="lPn">1 / 1</span><button class="pg nx" id="lNext" aria-label="Next page">Next page ›</button></div>
   <button class="nextd" id="lGo" hidden>Next door →</button><span class="tmrw" id="lTm"></span>
   <small id="lSm" class="lsm">Sample letter</small><button id="out" hidden></button>
@@ -1342,6 +1351,7 @@ function renderPage(anim){const go=()=>{const {pages,i}=LP,n=pages.length;$('lB'
   $('lPg').hidden=n<2;$('lPn').textContent=`${i+1} / ${n}`;$('lPrev').disabled=i===0;$('lNext').disabled=i===n-1;$('lNext').textContent=i===n-1?'The end':'Next page ›';const bd=$('lBody');if(bd.scrollTop!==undefined)bd.scrollTop=0;bd.classList.remove('turn')};
  if(anim){$('lBody').classList.add('turn');setTimeout(go,220)}else go()}
 $('lPrev').onclick=()=>{if(LP.i>0){LP.i--;renderPage(true)}};$('lNext').onclick=()=>{if(LP.i<LP.pages.length-1){LP.i++;renderPage(true)}};
+{const b=$('lBody'),L=$('letter');const chk=()=>{L.classList.toggle('hasmore',L.classList.contains('on')&&b.scrollHeight-b.clientHeight-b.scrollTop>14)};b.addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);if(window.ResizeObserver){const ro=new ResizeObserver(chk);ro.observe(b);[...b.children].forEach(x=>ro.observe(x))}new MutationObserver(()=>{chk();setTimeout(chk,650)}).observe(L,{attributes:true,attributeFilter:['class']});new MutationObserver(chk).observe(b,{childList:true,subtree:true,characterData:true});b.addEventListener('load',chk,true);$('lMore').onclick=()=>b.scrollBy({top:b.clientHeight*.7,behavior:'smooth'})}
 $('lGo').onclick=()=>{const d=cur+1;if(!inRoom||busy||d>24||!canOpen(d))return;busy=true;$('letter').classList.remove('on');if(LP.audio){try{LP.audio.pause()}catch(e){}}fadeTo(true);setTimeout(()=>{if(doors[cur])doors[cur].peek=0;if(!isOpen(d)){order.push(d);save();updateCount();assignLights()}doors[d].peek=1;prepareRoom(d);try{renderer.compile(roomScene,rcam)}catch(e){}inRoom=false;enterRoom(d);setTimeout(()=>fadeTo(false),60)},480)};
 function showLetter(d,url){const c=content[d-1],k=centerOf(c);if(k==='Gift'){let sd=d*131;const rr=()=>(sd=sd*16807%2147483647)%49+1,nums=[...new Set(Array.from({length:9},rr))].slice(0,6).sort((x,y)=>x-y);$('slipK').textContent=`December ${d} · your fortune`;$('slipT').textContent=c.t||c.b;$('slipN').textContent='Lucky numbers  '+nums.join(' · ');$('slipBox').classList.add('on');return}$('lN').textContent='December '+d;$('lK').textContent={Gift:'A fortune cookie',Voice:'A voice note',Coupon:'A coupon',Photo:'A picture',Video:'A video',Letter:'A letter'}[k]||'A letter';
  const md=$('lMedia');md.innerHTML='';md.className='media';if(LP.audio){try{LP.audio.pause()}catch(e){}}LP={pages:splitPages(c.b),i:0,showT:k!=='Gift'};$('lT').textContent=c.t;

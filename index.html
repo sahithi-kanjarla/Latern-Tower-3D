@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>var BOOT_MODE='auto';(function(h){h.className='mode-'+(BOOT_MODE==='gift'||/^#[cl]=/.test(location.hash)?'gift':'choose');h.setAttribute('data-boot','');document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#goAll,#goMake');if(b&&h.hasAttribute('data-boot')){window.__pend=b.id;b.classList.add('waiting')}},true)})(document.documentElement)</script>
 <title>The Lantern Tower</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +20,11 @@
 html,body{height:100%;margin:0}
 body{background:var(--night);color:var(--ink);font:16px/1.5 "Zen Maru Gothic",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
 #stage{position:fixed;inset:0}
+#stage{transition:opacity .9s ease}[data-boot] #stage{opacity:0}
+[data-boot] #mainUI{opacity:0;pointer-events:none}
+[data-boot].mode-gift body:after{content:"Lighting the lantern…";position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);color:#e9b96e;font:600 15px/1 "Zen Maru Gothic",system-ui,sans-serif;letter-spacing:.04em;animation:bootp 1.6s ease-in-out infinite}
+@keyframes bootp{0%,100%{opacity:.45}50%{opacity:1}}
+.opt.waiting{animation:bootp 1.2s ease-in-out infinite}
 #stage canvas{display:block;width:100%;height:100%;touch-action:none}
 .veil{position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(6,8,22,.5) 100%)}
 #fade{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .55s ease;background:radial-gradient(circle at 50% 50%,#5a3214 0%,#1c0f08 70%);z-index:4}
@@ -259,7 +265,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 @media(max-width:640px){.letter{padding:40px 26px 26px!important;border-radius:18px 18px 0 0!important}.letter:after{background-size:70px auto,12px,8px,8px,10px,7px}}
 #roomUI:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 50% 45%,transparent 55%,rgba(20,8,16,.55))}
 
-.letter .media.song{margin:4px 0 16px}.letter .media.song .songc{display:block;text-decoration:none;color:inherit}.letter .media.song img{margin-bottom:10px!important}.letter .songb{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto;width:max-content;max-width:100%;padding:10px 18px;border-radius:999px;background:#2a2018;color:#fbf5e6;font:600 15px/1.2 system-ui,sans-serif}.letter .songb i{font-style:normal;font-size:13px}.letter .songc:hover .songb,.letter .songc:focus-visible .songb{background:#7a2e22}
+.letter .media.song{margin:2px 0 14px;order:1}.letter .lbody>.media.song~p{order:2}.letter .lbody>.media.song~.sig{order:3}.letter .media.song .songc{display:block;text-decoration:none;color:inherit}.letter .media.song img{margin-bottom:10px!important}.letter .songb{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto;width:max-content;max-width:100%;padding:10px 18px;border-radius:999px;background:linear-gradient(180deg,#c8313b,#9e1f2a);color:#fff7ec;box-shadow:0 6px 16px rgba(140,20,30,.3),inset 0 1px 0 rgba(255,255,255,.25);font:600 15px/1.2 system-ui,sans-serif}.letter .songb i{font-style:normal;font-size:13px}.letter .songc:hover .songb,.letter .songc:focus-visible .songb{background:#7a2e22}
 .letter .nextd{display:block;margin:10px auto 0;padding:10px 20px;border:0;border-radius:999px;background:#2a2018;color:#fbf5e6;font:600 15px/1.2 system-ui,sans-serif;cursor:pointer}.letter .nextd:hover,.letter .nextd:focus-visible{background:#7a2e22}.letter .nextd[hidden]{display:none}.letter .tmrw{display:block;text-align:center;margin-top:10px;font:italic 14px/1.3 system-ui,sans-serif;opacity:.7}.letter .tmrw:empty{display:none}
 .letter .media.spot iframe{display:block;width:100%;height:152px;border:0;border-radius:12px;margin:4px 0 16px}
 .vplay{display:flex;align-items:center;gap:14px;padding:14px 16px;margin:6px 0 16px;border-radius:16px;background:rgba(122,36,48,.08);border:1px solid rgba(160,110,50,.3)}
@@ -299,6 +305,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 @media(max-width:600px){.mkTop{white-space:nowrap;padding:0 14px;font-size:13px}}
 .letter .sig:empty{display:none!important}
 @media(max-width:600px){.letter{height:auto!important;max-height:74vh!important;min-height:0!important}.letter .lbody>:first-child:not(:empty),.letter .lbody>.media:empty+h2{margin-top:0!important}.letter .lbody>.sig{margin-bottom:0!important}.letter .lbody{flex:0 1 auto}}
+.letter .lbody{scroll-behavior:smooth}
+.letter.hasmore .lbody{-webkit-mask-image:linear-gradient(#000 calc(100% - 64px),rgba(0,0,0,.08));mask-image:linear-gradient(#000 calc(100% - 64px),rgba(0,0,0,.08))}
+.letter .lmore{position:relative;z-index:3;align-self:center;height:0;margin:0;padding:0;border:0;background:none;overflow:visible;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .35s}
+.letter .lmore span{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:7px 14px 7px 16px;border-radius:999px;background:#fbf1dc;border:1px solid rgba(201,150,62,.55);color:#7a2430;font:600 13px/1 system-ui,sans-serif;letter-spacing:.02em;box-shadow:0 6px 16px rgba(90,50,20,.18)}
+.letter .lmore svg{animation:lmb 1.8s ease-in-out infinite}
+@keyframes lmb{0%,100%{transform:translateY(-1px)}50%{transform:translateY(2px)}}
+.letter.hasmore .lmore{opacity:1;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.letter .lmore svg{animation:none}.letter .lbody{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -340,6 +354,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   <h2 id="lT"></h2>
   <p id="lB"></p>
   <div class="sig" id="lS">Love, Sam</div></div>
+  <button class="lmore" id="lMore" type="button" aria-label="Keep reading"><span>Keep reading<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
   <div class="pager" id="lPg"><button class="pg" id="lPrev" aria-label="Previous page">‹ Back</button><span id="lPn">1 / 1</span><button class="pg nx" id="lNext" aria-label="Next page">Next page ›</button></div>
   <button class="nextd" id="lGo" hidden>Next door →</button><span class="tmrw" id="lTm"></span>
   <small id="lSm" class="lsm">Sample letter</small><button id="out" hidden></button>
@@ -1342,10 +1357,11 @@ function renderPage(anim){const go=()=>{const {pages,i}=LP,n=pages.length;$('lB'
   $('lPg').hidden=n<2;$('lPn').textContent=`${i+1} / ${n}`;$('lPrev').disabled=i===0;$('lNext').disabled=i===n-1;$('lNext').textContent=i===n-1?'The end':'Next page ›';const bd=$('lBody');if(bd.scrollTop!==undefined)bd.scrollTop=0;bd.classList.remove('turn')};
  if(anim){$('lBody').classList.add('turn');setTimeout(go,220)}else go()}
 $('lPrev').onclick=()=>{if(LP.i>0){LP.i--;renderPage(true)}};$('lNext').onclick=()=>{if(LP.i<LP.pages.length-1){LP.i++;renderPage(true)}};
+{const b=$('lBody'),L=$('letter');const chk=()=>{L.classList.toggle('hasmore',L.classList.contains('on')&&b.scrollHeight-b.clientHeight-b.scrollTop>14)};b.addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);if(window.ResizeObserver){const ro=new ResizeObserver(chk);ro.observe(b);[...b.children].forEach(x=>ro.observe(x))}if(window.MutationObserver){new MutationObserver(()=>{chk();setTimeout(chk,650)}).observe(L,{attributes:true,attributeFilter:['class']});new MutationObserver(chk).observe(b,{childList:true,subtree:true,characterData:true});}b.addEventListener('load',chk,true);$('lMore').onclick=()=>b.scrollBy({top:b.clientHeight*.7,behavior:'smooth'})}
 $('lGo').onclick=()=>{const d=cur+1;if(!inRoom||busy||d>24||!canOpen(d))return;busy=true;$('letter').classList.remove('on');if(LP.audio){try{LP.audio.pause()}catch(e){}}fadeTo(true);setTimeout(()=>{if(doors[cur])doors[cur].peek=0;if(!isOpen(d)){order.push(d);save();updateCount();assignLights()}doors[d].peek=1;prepareRoom(d);try{renderer.compile(roomScene,rcam)}catch(e){}inRoom=false;enterRoom(d);setTimeout(()=>fadeTo(false),60)},480)};
 function showLetter(d,url){const c=content[d-1],k=centerOf(c);if(k==='Gift'){let sd=d*131;const rr=()=>(sd=sd*16807%2147483647)%49+1,nums=[...new Set(Array.from({length:9},rr))].slice(0,6).sort((x,y)=>x-y);$('slipK').textContent=`December ${d} · your fortune`;$('slipT').textContent=c.t||c.b;$('slipN').textContent='Lucky numbers  '+nums.join(' · ');$('slipBox').classList.add('on');return}$('lN').textContent='December '+d;$('lK').textContent={Gift:'A fortune cookie',Voice:'A voice note',Coupon:'A coupon',Photo:'A picture',Video:'A video',Letter:'A letter'}[k]||'A letter';
  const md=$('lMedia');md.innerHTML='';md.className='media';if(LP.audio){try{LP.audio.pause()}catch(e){}}LP={pages:splitPages(c.b),i:0,showT:k!=='Gift'};$('lT').textContent=c.t;
- if(k==='Video'){md.className='media vid';const yt=ytId(c.link),sp=spot(c.link);if(sp){md.className='media spot';md.innerHTML=`<iframe src="https://open.spotify.com/embed/${sp}" title="${escH(c.t)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`}else if(yt){md.className='media song';const pic=safeUrl(c.img)||`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`;md.innerHTML=`<a class="songc" href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener"><img src="${escH(pic)}" alt="" onerror="this.remove()"><span class="songb"><i>▶</i>Play the song on YouTube</span></a>`}else if(c.video||safeUrl(c.link)){const v=document.createElement('video');v.src=c.video||safeUrl(c.link);v.controls=true;v.playsInline=true;v.preload='metadata';md.appendChild(v)}else md.innerHTML='<div class="novid">No video was added to this door yet.</div>'}
+ if(k==='Video'){md.className='media vid';const yt=ytId(c.link),sp=spot(c.link);if(sp){md.className='media spot';md.innerHTML=`<iframe src="https://open.spotify.com/embed/${sp}" title="${escH(c.t)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`}else if(yt){md.className='media song';const pic=safeUrl(c.img);md.innerHTML=`<a class="songc" href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener">${pic?`<img src="${escH(pic)}" alt="" onerror="this.remove()">`:''}<span class="songb"><i>▶</i>Play music</span></a>`}else if(c.video||safeUrl(c.link)){const v=document.createElement('video');v.src=c.video||safeUrl(c.link);v.controls=true;v.playsInline=true;v.preload='metadata';md.appendChild(v)}else md.innerHTML='<div class="novid">No video was added to this door yet.</div>'}
  else if(k==='Voice'){md.className='media voice';md.innerHTML=`<div class="vplay"><button class="vbtn" id="vBtn" aria-label="Play">▶</button><div class="vbars">${Array.from({length:22},(_,i)=>`<i style="--h:${30+Math.abs(Math.sin(i*1.7+d))*70}%"></i>`).join('')}</div><span id="vTime">0:00</span></div>`;
   if(c.audio){const au=document.createElement('audio');au.src=c.audio;au.preload='metadata';LP.audio=au;const fmt=x=>`${x/60|0}:${String(x%60|0).padStart(2,'0')}`;au.onloadedmetadata=()=>{if(isFinite(au.duration))$('vTime').textContent=fmt(au.duration)};au.ontimeupdate=()=>{$('vTime').textContent=fmt(au.currentTime)};au.onended=()=>{md.classList.remove('on');$('vBtn').textContent='▶'};
    $('vBtn').onclick=()=>{if(au.paused){au.play();md.classList.add('on');$('vBtn').textContent='❚❚'}else{au.pause();md.classList.remove('on');$('vBtn').textContent='▶'}}}else $('vTime').textContent='No recording yet'}
@@ -1391,7 +1407,7 @@ const keep=()=>{try{localStorage.setItem('lt-mine',JSON.stringify({to:$('fTo').v
 ['fTo','fFrom'].forEach(id=>$(id).addEventListener('input',()=>{keep();if(curL)queueSync()}));
 function giftData(withPhotos){const days=[];for(let d=1;d<=24;d++){const m=mine[d];days.push(m?{kind:m.kind,title:m.t,message:m.b,...(m.room?{room:m.room}:{}),...(m.link?{link:m.link}:{}),...(m.code?{code:m.code}:{}),...(withPhotos&&m.video?{video:m.video}:{}),...(withPhotos&&m.audio?{audio:m.audio}:{}),...(withPhotos&&m.img?{photo:m.img}:{})}:null)}return{to:$('fTo').value.trim()||'you',from:$('fFrom').value.trim()||'a friend',days}}
 const slugOf=s=>(s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'you');
-$('dl').onclick=()=>{applyMine();const D=giftData(true);let html=PRISTINE.replace("const MODE='app';","const MODE='gift';").replace('<script src="days.js"><\/script>','').replace(/<link[^>]*rel="preload"[^>]*>/g,'');
+$('dl').onclick=()=>{applyMine();const D=giftData(true);let html=PRISTINE.replace("const MODE='app';","const MODE='gift';").replace("var BOOT_MODE='auto'","var BOOT_MODE='gift'").replace('<script src="days.js"><\/script>','').replace(/<link[^>]*rel="preload"[^>]*>/g,'');
  html=html.replace('<script id="app">','<script>window.ADVENT_DATA='+JSON.stringify(D).replace(/</g,'\\u003c')+';<\/script>\n<script id="app">');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='advent-calendar-for-'+slugOf(D.to)+'.html';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
  toast('Gift file downloaded. Send it to them by email or chat.')};
@@ -1620,7 +1636,8 @@ function loadPublicDays(){if(typeof fetch!=='function')return;fetch(SUPA.url+'/r
  PUBLIC_DATA=Object.assign({},PUBLIC_DATA||{},{days:rows.map(r=>({day:r.day,kind:r.kind,title:r.title,message:r.message,photo:r.photo||'',link:r.link||''}))});
  if(mode==='public'){applyData(PUBLIC_DATA,false);loadPhotos()}}).catch(()=>{})}
 function start(){refreshNames();loadPhotos();if(location.hash.startsWith('#l='))loadShort();else loadPublicDays();if(location.hash.startsWith('#c='))unpack(location.hash.slice(3)).then(D=>{applyData(D,true);loadPhotos();mode='gift';setMode('gift');refreshNames();toast(`A calendar for ${names.to}, from ${names.from}.`)}).catch(()=>toast('This calendar link looks broken. Ask for a new one.'));updateCount();assignLights();size();if(mode==='choose'){camera.position.copy(land.p);controls.target.copy(land.t);controls.maxDistance=160;controls.autoRotate=false;scene.fog.near=120;scene.fog.far=320;creamK=1;}else{camera.position.copy(home.p);controls.target.copy(home.t)}try{prepareRoom(1);renderer.compile&&renderer.compile(roomScene,rcam)}catch(e){}frame();if(!unlockedUpTo&&mode==='gift')toast('The first door opens on 1 December.');window.__lt={openDoor,leaveRoom,openCenter,state:()=>({inRoom,busy,centerState})}}
-Promise.race([document.fonts.load('800 40px "Shippori Mincho"'),new Promise(r=>setTimeout(r,1500))]).finally(start);
+Promise.race([document.fonts.load('800 40px "Shippori Mincho"'),new Promise(r=>setTimeout(r,1500))]).finally(()=>{start();if(window.__pend){const b=$(window.__pend);window.__pend=null;if(b){b.classList.remove('waiting');setTimeout(()=>b.click(),300)}}});
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.removeAttribute('data-boot')));
 }
 
 </script>

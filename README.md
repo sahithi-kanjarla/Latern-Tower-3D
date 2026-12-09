@@ -56,3 +56,32 @@ To change the public calendar, open the `public_days` table in the Supabase Tabl
 ## Putting it online (free)
 
 Deploy this folder as a static site on Vercel, Netlify or Cloudflare Pages. There is no build step. Test saving and sharing on the online site rather than a file opened from your computer.
+
+## Photo credits
+
+The public lantern's pictures come from Wikimedia Commons and are stored in the Supabase `media` bucket under `public-days/`. Each file page lists its author and license:
+
+- Door 1: [Field-of-fireflies-wilkes-ecology-preserve-photo-by-tyler-savitski.jpg](https://commons.wikimedia.org/wiki/File:Field-of-fireflies-wilkes-ecology-preserve-photo-by-tyler-savitski.jpg)
+- Door 2: [Glowing Christmas Tree Lights in the Winter Night.jpg](https://commons.wikimedia.org/wiki/File:Glowing_Christmas_Tree_Lights_in_the_Winter_Night.jpg)
+- Door 3: [Quokka sonriendo.jpg](https://commons.wikimedia.org/wiki/File:Quokka_sonriendo.jpg)
+- Door 4: [Sun shining through trees.jpg](https://commons.wikimedia.org/wiki/File:Sun_shining_through_trees.jpg)
+- Door 5: [Cape Byron Lighthouse at night.jpg](https://commons.wikimedia.org/wiki/File:Cape_Byron_Lighthouse_at_night.jpg)
+- Door 6: [Pug in the snow.jpg](https://commons.wikimedia.org/wiki/File:Pug_in_the_snow.jpg)
+- Door 7: [Sunrise breaking into the forest (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Sunrise_breaking_into_the_forest_%28Unsplash%29.jpg)
+- Door 8: [Dandelion seed dispersal.jpg](https://commons.wikimedia.org/wiki/File:Dandelion_seed_dispersal.jpg)
+- Door 9: [Bamboo Forest, Arashiyama, Kyoto, Japan.jpg](https://commons.wikimedia.org/wiki/File:Bamboo_Forest%2C_Arashiyama%2C_Kyoto%2C_Japan.jpg)
+- Door 10: [Bokeh the lights of Christmas (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Bokeh_the_lights_of_Christmas_%28Unsplash%29.jpg)
+- Door 11: [Christmas Tree Lights Bokeh.jpg](https://commons.wikimedia.org/wiki/File:Christmas_Tree_Lights_Bokeh.jpg)
+- Door 12: [Capybara.jpg](https://commons.wikimedia.org/wiki/File:Capybara.jpg)
+- Door 13: [Kintsugi.jpg](https://commons.wikimedia.org/wiki/File:Kintsugi.jpg)
+- Door 14: [Sun rays through the forest trees.jpg](https://commons.wikimedia.org/wiki/File:Sun_rays_through_the_forest_trees.jpg)
+- Door 15: [Aurora borealis over Lapland (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Aurora_borealis_over_Lapland_%28Unsplash%29.jpg)
+- Door 16: [Christmas Lights Bokeh Effect (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Christmas_Lights_Bokeh_Effect_%28Unsplash%29.jpg)
+- Door 17: [Winter Cabin - Wild River State Park, Minnesota (39126789754).jpg](https://commons.wikimedia.org/wiki/File:Winter_Cabin_-_Wild_River_State_Park%2C_Minnesota_%2839126789754%29.jpg)
+- Door 18: [Aurora Borealis over Senja, Norway.jpg](https://commons.wikimedia.org/wiki/File:Aurora_Borealis_over_Senja%2C_Norway.jpg)
+- Door 19: [Hot Chocolate (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Hot_Chocolate_%28Unsplash%29.jpg)
+- Door 20: [Sea otters holding hands.jpg](https://commons.wikimedia.org/wiki/File:Sea_otters_holding_hands.jpg)
+- Door 21: [Winter Morning Sunrise Tunnel View Yosemite Valley - Yosemite National Park (5763418254).jpg](https://commons.wikimedia.org/wiki/File:Winter_Morning_Sunrise_Tunnel_View_Yosemite_Valley_-_Yosemite_National_Park_%285763418254%29.jpg)
+- Door 22: [Warm lights.jpg](https://commons.wikimedia.org/wiki/File:Warm_lights.jpg)
+- Door 23: [Kitten in Slipper.jpg](https://commons.wikimedia.org/wiki/File:Kitten_in_Slipper.jpg)
+- Door 24: [Snowclad houses in the night.jpg](https://commons.wikimedia.org/wiki/File:Snowclad_houses_in_the_night.jpg)

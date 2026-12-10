@@ -305,7 +305,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .mylist{margin-top:14px}.mylist .it{padding:12px}.mylist .it b{font-size:15px}.mylist small{color:var(--mute)}
 .claim{flex-direction:column;align-items:stretch}.claim.on{display:flex}
 #vShare .link{margin-top:16px}#vShare code{display:block;word-break:break-all;font-size:14px;margin-bottom:10px}.shBtns{display:flex;gap:8px}.shBtns .pill{flex:1;justify-content:center;min-height:44px}
-#vShare .pinBox{margin-top:18px;padding:14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}#vShare .pinBox small{display:block;color:var(--mute);margin:4px 0 6px}
+#vShare .pinBox{margin-top:18px;padding:14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}#vShare .pinBox small{display:block;color:var(--mute);margin:4px 0 6px}#vShare .ebox{border-color:rgba(255,196,107,.35);background:rgba(255,196,107,.06)}#vShare .ebox code{font-size:12px;opacity:.85;margin:8px 0 10px}.elHint{display:block;margin-top:12px}
 @media(max-width:600px){.mkTop{white-space:nowrap;padding:0 14px;font-size:13px}
 .mkTop{flex-shrink:0}.mkTop .mkShort{display:none;align-items:center;gap:6px}
 @media(max-width:420px){.mkTop .mkLong{display:none}.mkTop .mkShort{display:inline-flex}.mkTop{padding:0 14px}}}
@@ -373,13 +373,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
    <div class="sub">Each lantern is one advent calendar for one person.</div>
    <div class="mylist" id="myList"></div>
    <button class="pill main big" id="newL" type="button">+ Make a new lantern</button>
-   <button class="tlink" id="claimT" type="button">Made one on another device?</button>
-   <div class="claim" id="claimBox"><small class="hint2">Paste the link you shared and the PIN you set. This device can then edit it too.</small><input type="url" id="clL" placeholder="Your lantern's link"><input type="text" id="clP" inputmode="numeric" maxlength="6" placeholder="6-digit PIN"><button class="pill main" id="clGo" type="button">Open for editing</button></div>
+   <small class="hint2 elHint">Made one on another device? Open its private edit link here and it will show up in this list.</small>
+   
   </section>
   <section class="dv" id="vEdit">
    <div class="ehd"><button class="tlink back2" id="toList" type="button">‹ Your lanterns</button><small id="syncS" aria-live="polite"></small></div>
    <h2>Your lantern</h2>
-    <button class="tlink claimE" id="claimE" type="button" hidden>Made one on another device? Open it here with your PIN</button>
+    <small class="hint2 claimE" id="claimE" hidden>Made one on another device? Open its private edit link on this one to keep editing.</small>
    <div class="two">
     <div><label class="lbl" for="fTo">For</label><input type="text" id="fTo" placeholder="Their name"></div>
     <div><label class="lbl" for="fFrom">From</label><input type="text" id="fFrom" placeholder="Your name"></div>
@@ -406,7 +406,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
    <h2 id="shT">Send it</h2>
    <div class="sub" id="shS">They open the link and the tower is theirs. No app, no sign-up.</div>
    <div class="link on" id="link"><code id="url"></code><div class="shBtns"><button class="pill main" id="copy" type="button">Copy link</button><button class="pill" id="natShare" type="button">Share…</button></div><p class="warn" id="warn"></p></div>
-   <div class="pinBox" id="pinBox"><b>Edit from another phone later?</b><small>Set a 6-digit PIN. With your link and this PIN you can keep editing anywhere. Keep it to yourself.</small><div class="pinRow"><input type="text" id="pinIn" inputmode="numeric" maxlength="6" placeholder="6 digits"><button class="pill" id="pinGo" type="button">Save PIN</button></div><button class="tlink" id="pinSkip" type="button">Skip for now</button></div>
+   <div class="pinBox on ebox" id="ebox"><b>Your private edit link</b><small>Open it on any phone or computer to keep editing. Keep it to yourself: anyone with this link can change your lantern.</small><code id="eurl"></code><button class="pill" id="ecopy" type="button">Copy edit link</button></div>
    <button class="pill big" id="shDone" type="button">Done</button>
   </section>
 </aside>
@@ -1429,11 +1429,13 @@ async function upMedia(id,key,dataUrl){const blob=await (await fetch(dataUrl)).b
 const newKey=()=>Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('');
 const LS={get:(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let myLs=LS.get('lt-lanterns',[]),curL=LS.get('lt-cur',null);if(curL&&!myLs.find(x=>x.id===curL.id))curL=null;
-const shareUrl=id=>location.href.split('#')[0]+'#l='+id;
-const idFrom=t=>{const m=String(t||'').match(/#l=([a-z0-9]{8})/)||String(t||'').trim().match(/^([a-z0-9]{8})$/);return m?m[1]:null};
+const baseUrl=()=>location.href.split('#')[0].split('?')[0];
+const shareUrl=id=>baseUrl()+'#l='+id;
+const editUrl=(id,key)=>baseUrl()+'#e='+id+'.'+key;
+const idFrom=t=>{const m=String(t||'').match(/#l=([a-z0-9]{8})/i)||String(t||'').trim().match(/^([a-z0-9]{8})$/i);return m?m[1].toLowerCase():null};
 const syncS=t=>{const e=$('syncS');if(e)e.textContent=t||''};
 function saveMyLs(){LS.set('lt-lanterns',myLs);LS.set('lt-cur',curL);renderMyL()}
-function renderMyL(){const el=$('myList');if(!el)return;el.innerHTML=myLs.length?myLs.map(x=>`<div class="it${curL&&curL.id===x.id?' cur':''}" data-id="${x.id}"><b>For ${escH(x.to||'you')}</b><button class="pill" data-a="edit">Edit</button><button class="pill" data-a="copy">Copy link</button><button class="pill" data-a="del">Remove</button></div>`).join(''):'<small class="hint2">You have not made one yet.</small>'}
+function renderMyL(){const el=$('myList');if(!el)return;el.innerHTML=myLs.length?myLs.map(x=>`<div class="it${curL&&curL.id===x.id?' cur':''}" data-id="${x.id}"><b>For ${escH(x.to||'you')}</b><button class="pill" data-a="edit">Edit</button><button class="pill" data-a="copy">Gift link</button><button class="pill" data-a="ecopy">Edit link</button><button class="pill" data-a="del">Remove</button></div>`).join(''):'<small class="hint2">You have not made one yet.</small>'}
 function fillFrom(L){for(const k in mine)delete mine[k];(L.days||[]).forEach((x,i)=>{if(!x)return;mine[i+1]={kind:x.kind||'Letter',t:x.title||'',b:x.message||'',img:x.photo||null,room:x.room||'',link:x.link||'',code:x.code||'',video:null,audio:x.audio||null,mine:true}});
  $('fTo').value=L.to&&L.to!=='you'?L.to:'';$('fFrom').value=L.from&&L.from!=='a friend'?L.from:'';sel=1;keep();renderDays();loadDay();applyMine()}
 async function openForEdit(id){const x=myLs.find(v=>v.id===id);if(!x)return;syncS('Opening…');try{const L=await rpc('get_lantern',{p_id:id});if(!L){toast('That lantern was removed.');myLs=myLs.filter(v=>v.id!==id);saveMyLs();syncS('');return}curL={id:x.id,key:x.key};saveMyLs();fillFrom(L);syncS('');setView('edit')}catch(e){syncS('');toast(e.message)}}
@@ -1477,24 +1479,19 @@ function applyMine(){names.to=$('fTo').value.trim()||'you';names.from=$('fFrom')
 $('apply').onclick=()=>{applyMine();$('dr').classList.remove('on');preview=true;doors.forEach(h=>h&&(h.lit=null));toast('Preview: every door opens for you. Tap Make your own to keep editing.')};
 $('send').onclick=async()=>{applyMine();const n=Object.keys(mine).length;if(!n){toast('Write at least one door first.');return}
  $('send').disabled=true;try{await syncNow()}catch(e){toast(e.message);$('send').disabled=false;return}$('send').disabled=false;
- $('url').textContent=shareUrl(curL.id);$('shT').textContent='Send it to '+(names.to||'them');setView('share');$('warn').textContent=n<24?`${n} of 24 doors written. The rest show the sample messages.`:'';
- rpc('get_lantern',{p_id:curL.id}).then(L=>{$('pinBox').classList.toggle('on',!!L&&!L.hasPin)}).catch(()=>{})};
-$('pinGo').onclick=async()=>{const p=$('pinIn').value.trim();if(!/^\d{6}$/.test(p)){toast('The PIN must be 6 digits.');return}if(!curL)return;try{await rpc('set_pin',{p_id:curL.id,p_key:curL.key,p_pin:p});$('pinIn').value='';$('pinBox').classList.remove('on');toast('PIN saved. Use it with your link to edit from another device.')}catch(e){toast(e.message)}};
+ $('url').textContent=shareUrl(curL.id);$('shT').textContent='Send it to '+(names.to||'them');setView('share');$('warn').textContent=n<24?`${n} of 24 doors written. The rest show the sample messages.`:'';$('eurl').textContent=editUrl(curL.id,curL.key)};
+$('ecopy').onclick=async()=>{try{await navigator.clipboard.writeText($('eurl').textContent);toast('Private edit link copied. Keep it to yourself.')}catch(e){toast('Copy is blocked here. Select the link to copy it.')}};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('url').textContent);toast('Link copied.')}catch(e){toast('Copy is blocked here. Select the link to copy it.')}};
 $('mk').onclick=()=>{$('menu').classList.remove('on');openDrawer()};$('mkTop').onclick=openDrawer;
 $('drX').onclick=()=>{$('dr').classList.remove('on');if(mode==='maker')applyMine()};
 $('myList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('.it').dataset.id,x=myLs.find(v=>v.id===id);if(!x)return;
  if(b.dataset.a==='edit'){if(curL&&curL.id===id)setView('edit');else openForEdit(id)}
  else if(b.dataset.a==='copy'){try{await navigator.clipboard.writeText(shareUrl(id));toast('Link copied.')}catch(err){toast(shareUrl(id))}}
+ else if(b.dataset.a==='ecopy'){try{await navigator.clipboard.writeText(editUrl(id,x.key));toast('Private edit link copied. Keep it to yourself.')}catch(err){toast(editUrl(id,x.key))}}
  else if(b.dataset.a==='del'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to remove';setTimeout(()=>{b.dataset.sure='';b.textContent='Remove'},3000);return}
   try{await rpc('hide_lantern',{p_id:id,p_key:x.key})}catch(err){toast(err.message);return}myLs=myLs.filter(v=>v.id!==id);if(curL&&curL.id===id){curL=null;for(const k in mine)delete mine[k];$('fTo').value=$('fFrom').value='';keep();renderDays();loadDay()}saveMyLs();toast('Lantern removed. Its link no longer opens.')}};
 $('newL').onclick=()=>{curL=null;saveMyLs();for(const k in mine)delete mine[k];$('fTo').value=$('fFrom').value='';sel=1;keep();renderDays();loadDay();applyMine();syncS('');setView('edit')};
-$('claimT').onclick=()=>$('claimBox').classList.toggle('on');
-$('claimE').onclick=()=>{setView('list');$('claimBox').classList.add('on');setTimeout(()=>$('clL').focus(),50)};
 $('mkBack').onclick=()=>{$('menu').classList.remove('on');location.href=location.pathname+'?make=1'};
-$('clGo').onclick=async()=>{const id=idFrom($('clL').value),p=$('clP').value.trim();if(!id){toast('Paste the link you shared, the one with #l= in it.');return}if(!/^\d{6}$/.test(p)){toast('Enter the 6-digit PIN.');return}
- const key=newKey();try{const L=await rpc('claim_lantern',{p_id:id,p_pin:p,p_new_key:key});if(!L||L.error){toast((L&&L.error)||'That lantern could not be found.');return}
-  myLs=myLs.filter(v=>v.id!==id);myLs.unshift({id,key,to:L.to,at:Date.now()});curL={id,key};saveMyLs();fillFrom(L);$('claimBox').classList.remove('on');$('clP').value='';setView('edit');toast('This device can now edit the lantern for '+(L.to||'you')+'.')}catch(e){toast(e.message)}};
 
 function setView(v){const d=$('dr');d.classList.remove('v-list','v-edit','v-share');d.classList.add('v-'+v);d.scrollTop=0;$('toList').style.visibility=myLs.length?'visible':'hidden';$('claimE').hidden=!!(myLs.length||curL)}
 function openDrawer(){setView(curL||Object.keys(mine).length||!myLs.length?'edit':'list');$('dr').classList.add('on');updProg()}
@@ -1507,7 +1504,7 @@ function autoSave(){if(loadingDay)return;const t=$('fT').value.trim(),b=$('fB').
  keep();renderDays();updProg();clearTimeout(autoSave.k);autoSave.k=setTimeout(()=>syncNow().catch(()=>{}),1200)}
 ['fT','fB','fLink','fCode'].forEach(id=>$(id).addEventListener('input',autoSave));
 $('toList').onclick=()=>{renderMyL();setView('list')};$('toEdit').onclick=()=>setView('edit');
-$('pinSkip').onclick=()=>$('pinBox').classList.remove('on');$('shDone').onclick=()=>$('dr').classList.remove('on');
+$('shDone').onclick=()=>$('dr').classList.remove('on');
 $('natShare').style.display=navigator.share?'':'none';
 $('natShare').onclick=()=>{try{navigator.share({title:'The Lantern Tower',text:`An advent calendar for ${names.to}, from ${names.from}`,url:$('url').textContent})}catch(e){}};
 renderMyL();
@@ -1643,7 +1640,13 @@ function loadShort(){const id=idFrom(location.hash);if(!id)return;rpc('get_lante
 function loadPublicDays(){if(typeof fetch!=='function')return;fetch(SUPA.url+'/rest/v1/public_days?select=day,kind,title,message,photo,link&order=day',{headers:sbH()}).then(r=>r.ok?r.json():null).then(rows=>{if(!rows||!rows.length)return;
  PUBLIC_DATA=Object.assign({},PUBLIC_DATA||{},{days:rows.map(r=>({day:r.day,kind:r.kind,title:r.title,message:r.message,photo:r.photo||'',link:r.link||''}))});
  if(mode==='public'){applyData(PUBLIC_DATA,false);loadPhotos()}}).catch(()=>{})}
-function start(){if(/[?&]make=1/.test(location.search)&&!GIFT&&!window.ADVENT_DATA){history.replaceState(null,'',location.pathname);setTimeout(goMake,400)}refreshNames();loadPhotos();if(location.hash.startsWith('#l='))loadShort();else loadPublicDays();if(location.hash.startsWith('#c='))unpack(location.hash.slice(3)).then(D=>{applyData(D,true);loadPhotos();mode='gift';setMode('gift');refreshNames();toast(`A calendar for ${names.to}, from ${names.from}.`)}).catch(()=>toast('This calendar link looks broken. Ask for a new one.'));updateCount();assignLights();size();if(mode==='choose'){camera.position.copy(land.p);controls.target.copy(land.t);controls.maxDistance=160;controls.autoRotate=false;scene.fog.near=120;scene.fog.far=320;creamK=1;}else{camera.position.copy(home.p);controls.target.copy(home.t)}try{prepareRoom(1);renderer.compile&&renderer.compile(roomScene,rcam)}catch(e){}frame();if(!unlockedUpTo&&mode==='gift')toast('The first door opens on 1 December.');window.__lt={openDoor,leaveRoom,openCenter,state:()=>({inRoom,busy,centerState})}}
+async function openEditLink(){const m=location.hash.match(/^#e=([a-z0-9]{8})\.([0-9a-f]{32,})$/i);if(!m)return;const id=m[1].toLowerCase(),key=m[2].toLowerCase();
+ history.replaceState(null,'',baseUrl());
+ let ok=false;try{ok=await rpc('check_owner',{p_id:id,p_key:key})}catch(e){toast(e.message);return}
+ if(!ok){toast('That edit link does not work any more.');return}
+ myLs=myLs.filter(v=>v.id!==id);let L=null;try{L=await rpc('get_lantern',{p_id:id})}catch(e){}
+ myLs.unshift({id,key,to:(L&&L.to)||'you',at:Date.now()});saveMyLs();goMake();setTimeout(()=>openForEdit(id).then(()=>toast('This device can now edit the lantern for '+((L&&L.to)||'you')+'.')),900)}
+function start(){if(/^#e=/.test(location.hash))setTimeout(openEditLink,300);if(/[?&]make=1/.test(location.search)&&!GIFT&&!window.ADVENT_DATA){history.replaceState(null,'',location.pathname);setTimeout(goMake,400)}refreshNames();loadPhotos();if(location.hash.startsWith('#l='))loadShort();else loadPublicDays();if(location.hash.startsWith('#c='))unpack(location.hash.slice(3)).then(D=>{applyData(D,true);loadPhotos();mode='gift';setMode('gift');refreshNames();toast(`A calendar for ${names.to}, from ${names.from}.`)}).catch(()=>toast('This calendar link looks broken. Ask for a new one.'));updateCount();assignLights();size();if(mode==='choose'){camera.position.copy(land.p);controls.target.copy(land.t);controls.maxDistance=160;controls.autoRotate=false;scene.fog.near=120;scene.fog.far=320;creamK=1;}else{camera.position.copy(home.p);controls.target.copy(home.t)}try{prepareRoom(1);renderer.compile&&renderer.compile(roomScene,rcam)}catch(e){}frame();if(!unlockedUpTo&&mode==='gift')toast('The first door opens on 1 December.');window.__lt={openDoor,leaveRoom,openCenter,state:()=>({inRoom,busy,centerState})}}
 Promise.race([document.fonts.load('800 40px "Shippori Mincho"'),new Promise(r=>setTimeout(r,1500))]).finally(()=>{start();if(window.__pend){const b=$(window.__pend);window.__pend=null;if(b){b.classList.remove('waiting');setTimeout(()=>b.click(),300)}}});
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.removeAttribute('data-boot')));
 }

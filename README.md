@@ -38,11 +38,11 @@ Edit `days.js` in any text editor. The notes at the top explain each field: `kin
 
 "Make one for someone" opens the maker. It has three screens:
 
-- **Your lanterns**: every lantern made on this device, with Edit, Copy link and Remove.
+- **Your lanterns**: every lantern made on this device, with Edit, Gift link, Edit link and Remove.
 - **The editor**: pick a door and write a letter, add a photo, a video or song link, or record a voice note. It saves online as you type.
-- **Share**: a short link like `…#l=abcd2345` to send. Whoever opens it gets the tower, no app or sign-up. You can also set a 6-digit PIN, so you can edit the lantern from another device by pasting the link and the PIN.
+- **Share**: a short link like `…#l=abcd2345` to send. Whoever opens it gets the tower, no app or sign-up. Under it is a private edit link (`…#e=abcd2345.<key>`). Open it on any other phone or computer to keep editing there.
 
-There are no accounts. Each device keeps a long secret key for the lanterns it made. The PIN only lets another device get its own key, and five wrong PINs lock it for 15 minutes.
+There are no accounts. Each device keeps a long secret key for the lanterns it made, and the edit link carries that key. Anyone with the edit link can edit, so it is shown with a keep-it-private note. Opening it removes the key from the address bar.
 
 ## Online storage (Supabase, free plan)
 

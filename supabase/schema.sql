@@ -83,7 +83,7 @@ begin
   return new_id;
 end $$;
 create or replace function public.get_lantern(p_id text) returns jsonb language sql stable security definer set search_path='' as $$
-  select jsonb_build_object('id',id,'to',to_name,'from',from_name,'days',days,'updated',updated_at,'hasPin',pin_hash is not null) from public.lanterns where id=p_id and not hidden $$;
+  select jsonb_build_object('id',id,'to',to_name,'from',from_name,'days',days,'updated',updated_at) from public.lanterns where id=p_id and not hidden $$;
 create or replace function public.update_lantern(p_id text,p_key text,p_to text,p_from text,p_days jsonb) returns timestamptz language plpgsql security definer set search_path='' as $$
 declare t timestamptz;
 begin
@@ -92,31 +92,18 @@ begin
   update public.lanterns set to_name=left(coalesce(p_to,'you'),60),from_name=left(coalesce(p_from,'a friend'),60),days=p_days,updated_at=now() where id=p_id returning updated_at into t;
   return t;
 end $$;
-create or replace function public.set_pin(p_id text,p_key text,p_pin text) returns boolean language plpgsql security definer set search_path='' as $$
+-- another device: the private edit link carries the key; this checks it before the device saves it
+create or replace function public.check_owner(p_id text,p_key text) returns boolean language plpgsql security definer set search_path='' as $$
 begin
-  if not private.owner_ok(p_id,p_key) then raise exception 'You can only change lanterns you made.'; end if;
-  if p_pin !~ '^[0-9]{6}$' then raise exception 'The PIN must be 6 digits.'; end if;
-  update public.lanterns set pin_hash=extensions.crypt(p_pin,extensions.gen_salt('bf',8)),pin_fails=0,pin_locked_until=null where id=p_id;
-  return true;
+  perform private.rate('owner',30,interval '1 hour');
+  if length(coalesce(p_key,''))<32 then return false; end if;
+  return private.owner_ok(p_id,p_key) and exists(select 1 from public.lanterns where id=p_id and not hidden);
 end $$;
--- another device: the share link + PIN gives that device its own key. 5 wrong PINs lock it for 15 minutes.
-create or replace function public.claim_lantern(p_id text,p_pin text,p_new_key text) returns jsonb language plpgsql security definer set search_path='' as $$
-declare l public.lanterns;
-begin
-  perform private.rate('pin',20,interval '1 hour');
-  if length(coalesce(p_new_key,''))<32 then raise exception 'Bad key'; end if;
-  select * into l from public.lanterns where id=p_id and not hidden for update;
-  if l.id is null or l.pin_hash is null then raise exception 'That lantern has no PIN set.'; end if;
-  if l.pin_locked_until is not null and l.pin_locked_until>now() then raise exception 'Too many wrong PINs. Try again in 15 minutes.'; end if;
-  if extensions.crypt(coalesce(p_pin,''),l.pin_hash)<>l.pin_hash then
-    if l.pin_fails+1>=5 then update public.lanterns set pin_fails=0,pin_locked_until=now()+interval '15 minutes' where id=p_id;
-    else update public.lanterns set pin_fails=l.pin_fails+1 where id=p_id; end if;
-    return jsonb_build_object('error','That PIN is not right.');
-  end if;
-  update public.lanterns set pin_fails=0,pin_locked_until=null where id=p_id;
-  insert into public.lantern_keys(lantern_id,key_hash) values(p_id,private.hash(p_new_key)) on conflict do nothing;
-  return public.get_lantern(p_id);
-end $$;
+revoke all on function public.check_owner(text,text) from public;
+grant execute on function public.check_owner(text,text) to anon,authenticated;
+-- the old PIN flow was replaced by edit links
+drop function if exists public.set_pin(text,text,text);
+drop function if exists public.claim_lantern(text,text,text);
 create or replace function public.hide_lantern(p_id text,p_key text) returns boolean language plpgsql security definer set search_path='' as $$
 begin
   if not private.owner_ok(p_id,p_key) then raise exception 'You can only remove lanterns you made.'; end if;

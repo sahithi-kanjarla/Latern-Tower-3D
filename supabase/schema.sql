@@ -127,6 +127,8 @@ on conflict (id) do nothing;
 -- visitor counts: an anonymous random id per browser, no names, no IPs stored here
 create table if not exists private.visitors(vid text primary key,first_seen timestamptz not null default now(),last_seen timestamptz not null default now(),visits int not null default 1,days int not null default 1,gift_opens int not null default 0);
 create table if not exists private.visit_days(day date not null,vid text not null,primary key(day,vid));
+alter table private.visitors enable row level security;
+alter table private.visit_days enable row level security;
 create or replace function public.track_visit(p_vid text,p_kind text) returns void language plpgsql security definer set search_path='' as $$
 declare new_day boolean;
 begin

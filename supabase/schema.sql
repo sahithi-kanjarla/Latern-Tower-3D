@@ -123,3 +123,27 @@ end $$;
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
 values('media','media',true,4194304,array['image/jpeg','image/webp','image/png','audio/webm','audio/ogg','audio/mpeg','audio/mp4','audio/aac','audio/wav','audio/x-m4a'])
 on conflict (id) do nothing;
+
+-- visitor counts: an anonymous random id per browser, no names, no IPs stored here
+create table if not exists private.visitors(vid text primary key,first_seen timestamptz not null default now(),last_seen timestamptz not null default now(),visits int not null default 1,days int not null default 1,gift_opens int not null default 0);
+create table if not exists private.visit_days(day date not null,vid text not null,primary key(day,vid));
+create or replace function public.track_visit(p_vid text,p_kind text) returns void language plpgsql security definer set search_path='' as $$
+declare new_day boolean;
+begin
+  if p_vid is null or p_vid !~ '^[a-z0-9]{16,40}$' then return; end if;
+  perform private.rate('visit',60,interval '1 hour');
+  insert into private.visit_days(day,vid) values((now() at time zone 'Asia/Kolkata')::date,p_vid) on conflict do nothing;
+  get diagnostics new_day = row_count;
+  insert into private.visitors as v(vid,gift_opens) values(p_vid,case when p_kind='gift' then 1 else 0 end)
+  on conflict(vid) do update set last_seen=now(),visits=v.visits+1,days=v.days+case when new_day then 1 else 0 end,gift_opens=v.gift_opens+case when p_kind='gift' then 1 else 0 end;
+end $$;
+revoke all on function public.track_visit(text,text) from public;
+grant execute on function public.track_visit(text,text) to anon,authenticated;
+-- run "select * from private.visitor_stats;" in the SQL Editor to see the numbers
+create or replace view private.visitor_stats as
+select (select count(*) from private.visitors) as visitors,
+       (select count(*) from private.visitors where days>1) as came_back_another_day,
+       (select coalesce(sum(visits),0) from private.visitors) as total_visits,
+       (select count(*) from private.visitors where gift_opens>0) as opened_a_gift_link,
+       (select count(*) from private.visit_days where day=(now() at time zone 'Asia/Kolkata')::date) as visitors_today,
+       (select count(*) from public.lanterns where not hidden) as lanterns_made;

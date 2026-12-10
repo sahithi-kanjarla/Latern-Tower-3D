@@ -1,65 +1,84 @@
 # The Lantern Tower
 
-A 3D advent calendar. A lantern tower stands on a floating winter island, and one of its 24 doors glows open every night in December. Step through a door and you're inside a cosy room with something waiting for you.
+**A 3D advent calendar you can give to someone.**
 
-Open `index.html` in Chrome, Edge, Safari or Firefox. It needs an internet connection, because the 3D library (three.js) and the fonts load from the web.
+A lantern tower stands on a small floating island in the snow. It has 24 doors, and one of them glows open each night in December. Step through a door and you're in a cosy little room with a letter, a photo, a song or a voice note waiting for you.
 
-## What's on the landing page
+You can read the public calendar, or make your own with 24 doors for someone you care about and send it to them as a single link.
 
-The page opens on the floating island under a violet night sky, with two options:
+**[Open The Lantern Tower →](https://latern-tower.vercel.app)**
 
-- **Open the calendar** shows the 24 days written in `days.js`.
-- **Make one for someone** lets anyone write their own 24 doors and send them as a gift.
+![The Lantern Tower: walking around the tower and stepping into the first room](docs/demo.gif)
 
-Click "The Lantern Tower" in the top corner at any time to come back here.
+[Watch the full 30-second demo (MP4)](docs/demo.mp4)
 
-## Inside the calendar
+---
 
-- Drag to walk around the tower and tap a door to step inside.
-- The **Calendar** button opens a December date grid. Tap a ready date to go into that room, or a locked date to fly to its door and see when it opens.
-- Doors open on their own date. To try every door early, add `#preview` to the address, for example `index.html#preview`.
+## How it works
 
-Each door holds one of four things:
+**Open the calendar.** Drag to walk around the tower and tap any lit door to step inside. The Calendar button shows every date in December. Tap a date that's ready to go straight into its room, or tap a locked one to see when it opens. Each door unlocks on its own day.
 
-| Kind | In the room |
+**Make one for someone.** Add their name and yours, then fill as many of the 24 doors as you like. A door can hold:
+
+| Kind | What they see |
 | --- | --- |
-| Letter | A paper letter card. Long letters split into pages, with Next and Back. |
-| Photo | A framed picture with a caption. |
-| Video | A YouTube video, a Spotify song, or a video link. |
-| Voice | A voice note with a play button, and a little radio in the room. |
+| Letter | A paper letter. Long letters turn into pages on their own. |
+| Picture | A framed photo with a caption. |
+| Video or song | A YouTube video, a Spotify song or a video link. |
+| Voice note | A recording of your voice, playing from a little radio in the room. |
 
-Each opened door shows a small peek of what was inside: a framed print, an envelope, a record, a screen or a radio.
+Your work saves as you type. When you're done, you get two links:
 
-## Filling in your own days
+- **The gift link** (`…#l=abcd2345`) is the one you send. It opens their tower, with nothing to install and no sign-up.
+- **The private edit link** (`…#e=abcd2345.<key>`) is just for you. Open it on another phone or computer to keep editing there. Anyone who has it can edit, so keep it to yourself.
 
-Edit `days.js` in any text editor. The notes at the top explain each field: `kind`, `title`, `message`, `photo`, `link` and `audio`. `to` and `from` set the names on the plaque.
+There are no accounts. Each device keeps a long secret key for the lanterns it made, and the edit link carries that key. Opening the edit link removes the key from the address bar straight away.
 
-## Making one for someone
+## Built with
 
-"Make one for someone" opens the maker. It has three screens:
+- **[three.js](https://threejs.org)** for the 3D scene. It's self-hosted in `vendor/` and cached by the browser, so the island loads quickly.
+- **Plain HTML, CSS and JavaScript** in one `index.html` file. There's no framework and no build step.
+- **[Supabase](https://supabase.com)** to store lanterns, photos and voice notes.
+- **[Vercel](https://vercel.com)** for hosting. Every push to `main` goes live on its own.
 
-- **Your lanterns**: every lantern made on this device, with Edit, Gift link, Edit link and Remove.
-- **The editor**: pick a door and write a letter, add a photo, a video or song link, or record a voice note. It saves online as you type.
-- **Share**: a short link like `…#l=abcd2345` to send. Whoever opens it gets the tower, no app or sign-up. Under it is a private edit link (`…#e=abcd2345.<key>`). Open it on any other phone or computer to keep editing there.
+## Project layout
 
-There are no accounts. Each device keeps a long secret key for the lanterns it made, and the edit link carries that key. Anyone with the edit link can edit, so it is shown with a keep-it-private note. Opening it removes the key from the address bar.
+```
+index.html                    the whole site: scene, rooms, maker and sharing
+days.js                       the public calendar's 24 doors (used if the database can't be reached)
+vendor/three-0.147.0.js       three.js with OrbitControls and RoundedBoxGeometry
+supabase/schema.sql           tables, security rules and the functions the site calls
+supabase/functions/media/     checks and stores photo and voice uploads
+vercel.json                   long-term caching for vendor/
+docs/                         demo video and GIF for this README
+```
 
-## Online storage (Supabase, free plan)
+## Running it yourself
 
-Lanterns, photos and voice notes are stored in a free Supabase project. The setup is in `supabase/`:
+1. Clone the repo and serve the folder with any static server, for example `npx serve .` or `python3 -m http.server`.
+2. Open it in Chrome, Edge, Safari or Firefox.
+3. To try every door before its date, add `#preview` to the address.
 
-- `supabase/schema.sql`: tables, security rules and the functions the site calls.
-- `supabase/functions/media/index.ts`: checks and stores photo and voice uploads. Photos up to 1.5 MB, voice notes up to about 3 minutes, 60 files per lantern. New uploads stop at 900 MB with "The tower is full for now".
+Reading the public calendar works straight away. To save and share your own lanterns, point the site at a Supabase project:
 
-To change the public calendar, open the `public_days` table in the Supabase Table Editor and edit a day. The site reads it on load. `days.js` is only the fallback when the database can't be reached.
+1. Create a free Supabase project and run `supabase/schema.sql` in the SQL Editor.
+2. Deploy the `media` edge function in `supabase/functions/media/`.
+3. Put your project URL and publishable key into the `SUPA` setting in `index.html`.
 
-## Putting it online (free)
+## Editing the public calendar
 
-Deploy this folder as a static site on Vercel, Netlify or Cloudflare Pages. There is no build step. Test saving and sharing on the online site rather than a file opened from your computer.
+The live site reads its 24 doors from the `public_days` table in Supabase, so you can change a door from the Table Editor without redeploying. `days.js` holds the same content as a fallback. Keep the two in step.
+
+## Safety and limits
+
+- Row-level security is on for every table. The public calendar is read-only.
+- Creating, editing and removing a lantern all go through database functions that check the owner's key. Keys are stored only as hashes.
+- New lanterns are limited to 15 a day per visitor, and edit-link checks to 30 an hour.
+- Uploads accept images and audio only. Photos can be up to 1.5 MB, voice notes up to about 3 minutes, and each lantern can hold 60 files.
 
 ## Photo credits
 
-The public lantern's pictures come from Wikimedia Commons and are stored in the Supabase `media` bucket under `public-days/`. Each file page lists its author and license:
+The public calendar's pictures come from Wikimedia Commons. Each file page lists its author and license.
 
 - Door 1: [Field-of-fireflies-wilkes-ecology-preserve-photo-by-tyler-savitski.jpg](https://commons.wikimedia.org/wiki/File:Field-of-fireflies-wilkes-ecology-preserve-photo-by-tyler-savitski.jpg)
 - Door 2: [Glowing Christmas Tree Lights in the Winter Night.jpg](https://commons.wikimedia.org/wiki/File:Glowing_Christmas_Tree_Lights_in_the_Winter_Night.jpg)
@@ -81,3 +100,7 @@ The public lantern's pictures come from Wikimedia Commons and are stored in the 
 - Door 22: [Warm lights.jpg](https://commons.wikimedia.org/wiki/File:Warm_lights.jpg)
 - Door 23: [Kitten in Slipper.jpg](https://commons.wikimedia.org/wiki/File:Kitten_in_Slipper.jpg)
 - Door 24: [Snowclad houses in the night.jpg](https://commons.wikimedia.org/wiki/File:Snowclad_houses_in_the_night.jpg)
+
+---
+
+Made by [Sahithi Kanjarla](https://github.com/sahithi-kanjarla). If it made someone's December a little warmer, that's all it was for.

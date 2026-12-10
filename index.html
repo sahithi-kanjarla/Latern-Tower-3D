@@ -308,7 +308,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 #vShare .pinBox{margin-top:18px;padding:14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}#vShare .pinBox small{display:block;color:var(--mute);margin:4px 0 6px}#vShare .ebox{border-color:rgba(255,196,107,.35);background:rgba(255,196,107,.06)}#vShare .ebox code{font-size:12px;opacity:.85;margin:8px 0 10px}.elHint{display:block;margin-top:12px}
 @media(max-width:600px){.mkTop{white-space:nowrap;padding:0 14px;font-size:13px}
 .mkTop{flex-shrink:0}.mkTop .mkShort{display:none;align-items:center;gap:6px}
-@media(max-width:420px){.mkTop .mkLong{display:none}.mkTop .mkShort{display:inline-flex}.mkTop{padding:0 14px}}}
+@media(max-width:420px){.mkTop .mkLong{display:none}.mkTop .mkShort{display:inline-flex}.mkTop{padding:0 13px;font-size:12.5px}}}
 .letter .sig:empty{display:none!important}
 @media(max-width:600px){.letter{height:auto!important;max-height:74vh!important;min-height:0!important}.letter .lbody>:first-child:not(:empty),.letter .lbody>.media:empty+h2{margin-top:0!important}.letter .lbody>.sig{margin-bottom:0!important}.letter .lbody{flex:0 1 auto}}
 .letter .lbody{scroll-behavior:smooth}
@@ -327,7 +327,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 <div class="ui" id="mainUI">
   <div class="top">
     <div class="title" id="titleHome" role="link" tabindex="0" title="Back to the start"><div class="eyebrow">An advent calendar</div><h1>The Lantern Tower</h1><div class="sub" id="sub"></div></div>
-    <div class="tr"><button class="pill main mkTop" id="mkTop" aria-label="Make your own"><span class="mkLong">Make your own</span><span class="mkShort"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2.5l2.5 2.5L6 12.5 3 13l.5-3z"/></svg>Edit</span></button><button class="round" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button></div>
+    <div class="tr"><button class="pill main mkTop" id="mkTop"><span class="mkLong">Make your own</span><span class="mkShort">My lantern</span></button><button class="round" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button></div>
   </div>
   <div class="hint" id="hint">Drag to walk around the tower. Tap any door to step inside.</div>
   <div class="foot"><div class="pill" id="cnt"><b>0</b> of 24 rooms lit</div><button class="tonight" id="tonight" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#f2c46d" stroke-width="1.6" stroke-linecap="round"><rect x="2.5" y="4" width="15" height="13.5" rx="2.5"/><path d="M2.5 8.5h15M6.5 2.5v3M13.5 2.5v3"/></svg>Calendar <span id="tN">7</span></button></div>
@@ -1476,7 +1476,7 @@ $('fImg').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileRe
 $('fClr').onclick=()=>showImg(null);
 $('save').onclick=()=>{autoSave();if(sel<24){sel++;renderDays();loadDay();$('fT').focus&&$('fT').focus()}else toast('That was the last door. Tap Share when you are ready.')};
 function applyMine(){names.to=$('fTo').value.trim()||'you';names.from=$('fFrom').value.trim()||'a friend';content=SAMPLE.map((a,i)=>mine[i+1]||{kind:a[0],t:a[1],b:a[2]});for(let d=1;d<=24;d++)setPhoto(d,mine[d]&&mine[d].img);$('sub').textContent=`For ${names.to}, from ${names.from}`;drawPlaque()}
-$('apply').onclick=()=>{applyMine();$('dr').classList.remove('on');preview=true;doors.forEach(h=>h&&(h.lit=null));toast('Preview: every door opens for you. Tap Make your own to keep editing.')};
+$('apply').onclick=()=>{applyMine();$('dr').classList.remove('on');preview=true;doors.forEach(h=>h&&(h.lit=null));toast('Preview: every door opens for you. Tap '+(innerWidth<=420?'My lantern':'Make your own')+' to keep editing.')};
 $('send').onclick=async()=>{applyMine();const n=Object.keys(mine).length;if(!n){toast('Write at least one door first.');return}
  $('send').disabled=true;try{await syncNow()}catch(e){toast(e.message);$('send').disabled=false;return}$('send').disabled=false;
  $('url').textContent=shareUrl(curL.id);$('shT').textContent='Send it to '+(names.to||'them');setView('share');$('warn').textContent=n<24?`${n} of 24 doors written. The rest show the sample messages.`:'';$('eurl').textContent=editUrl(curL.id,curL.key)};

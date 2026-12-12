@@ -90,7 +90,6 @@ The public calendar's pictures come from Wikimedia Commons. Each file page lists
 - Door 9: [Bamboo Forest, Arashiyama, Kyoto, Japan.jpg](https://commons.wikimedia.org/wiki/File:Bamboo_Forest%2C_Arashiyama%2C_Kyoto%2C_Japan.jpg)
 - Door 10: [Bokeh the lights of Christmas (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Bokeh_the_lights_of_Christmas_%28Unsplash%29.jpg)
 - Door 11: [Christmas Tree Lights Bokeh.jpg](https://commons.wikimedia.org/wiki/File:Christmas_Tree_Lights_Bokeh.jpg)
-- Door 12: [Capybara.jpg](https://commons.wikimedia.org/wiki/File:Capybara.jpg)
 - Door 13: [Kintsugi.jpg](https://commons.wikimedia.org/wiki/File:Kintsugi.jpg)
 - Door 15: [Aurora borealis over Lapland (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Aurora_borealis_over_Lapland_%28Unsplash%29.jpg)
 - Door 17: [Winter Cabin - Wild River State Park, Minnesota (39126789754).jpg](https://commons.wikimedia.org/wiki/File:Winter_Cabin_-_Wild_River_State_Park%2C_Minnesota_%2839126789754%29.jpg)

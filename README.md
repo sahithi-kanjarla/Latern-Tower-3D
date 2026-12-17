@@ -10,7 +10,6 @@ You can read the public calendar, or make your own with 24 doors for someone you
 
 ![The Lantern Tower: walking around the tower and stepping into the first room](docs/demo.gif)
 
-[Watch the full 30-second demo (MP4)](docs/demo.mp4)
 
 ---
 

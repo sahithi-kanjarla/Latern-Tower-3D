@@ -66,7 +66,7 @@ Reading the public calendar works straight away. To save and share your own lant
 
 ## Editing the public calendar
 
-The live site reads its 24 doors from the `public_days` table in Supabase, so you can change a door from the Table Editor without redeploying. `days.js` holds the same content as a fallback. Keep the two in step.
+The live site reads its 24 doors from the `public_days` table in Supabase, so you can change a door from the Table Editor without redeploying. `days.js` holds the same content as a fallback. Keep the two in step. Game doors (10, 16, 18 and 19) always come from `days.js`.
 
 ## Safety and limits
 
@@ -75,4 +75,6 @@ The live site reads its 24 doors from the `public_days` table in Supabase, so yo
 - New lanterns are limited to 15 a day per visitor, and edit-link checks to 30 an hour.
 - Uploads accept images and audio only. Photos can be up to 1.5 MB, voice notes up to about 3 minutes, and each lantern can hold 60 files.
 
-https://github.com/sahithi-kanjarla). If it made someone's December a little warmer, that's all it was for.
+---
+
+Made by [Sahithi](https://github.com/sahithi-kanjarla). If it made someone's December a little warmer, that's all it was for.

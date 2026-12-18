@@ -1482,7 +1482,7 @@ function openDoor(d){if(busy||inRoom||mode==='choose')return;hideHint();const h=
  if(!DOOR_BEAT){glideTo([camera.position.clone(),ap,end],[controls.target.clone(),c.clone(),c.clone().addScaledVector(n,-1)],dur,3.2,rem=>{burst(c.clone().addScaledVector(n,.15),n);portal={k:0,dur:rem,out:false,done:()=>enterRoom(d)}},null);return}
  const WIDE=innerWidth/innerHeight>=1.1;
  flyTo(ap,c.clone(),WIDE?Math.min(1.35,Math.max(1.2,.5+dist*.05)):Math.min(1.2,Math.max(.8,.5+dist*.05)),()=>{setTimeout(()=>{burst(c.clone().addScaledVector(n,.15),n);const d2=WIDE?.7:.55;flyTo(end,c.clone().addScaledVector(n,-1),d2,null,k=>k*k*(1.6-.6*k));portal={k:0,dur:d2,out:false,done:()=>enterRoom(d)}},DOOR_BEAT)},k=>k*k*(3-2*k))}
-function prepareRoom(d){cur=d;const hh=doors[d],cc=content[d-1]||{},sty=ROOMSTYLE[cc.room]?cc.room:STYLES[(d*7+hh.f)%STYLES.length],rs2=ROOMSTYLE[sty],rp=ROOMPAL[(hh.f+hh.s)%3];RP.wallM.map=rs2.wall==='p0'?RP.papers[rp.paper]:RP.walls[rs2.wall];RP.wallM.needsUpdate=true;RP.flM.map=RP.floors[rs2.floor];RP.flM.needsUpdate=true;RP.wain.color.setHex(sty==='hearth'?rp.wain:rs2.wain);RP.vel.color.setHex(sty==='hearth'?rp.vel:rs2.vel);RP.chM.color.setHex(sty==='hearth'?rp.ch:rs2.ch);for(const k in RP.extra)RP.extra[k].visible=k===sty;
+function prepareRoom(d){cur=d;const hh=doors[d],cc=content[d-1]||{},sty=Object.prototype.hasOwnProperty.call(ROOMSTYLE,cc.room||'')?cc.room:STYLES[(d*7+hh.f)%STYLES.length],rs2=ROOMSTYLE[sty],rp=ROOMPAL[(hh.f+hh.s)%3];RP.wallM.map=rs2.wall==='p0'?RP.papers[rp.paper]:RP.walls[rs2.wall];RP.wallM.needsUpdate=true;RP.flM.map=RP.floors[rs2.floor];RP.flM.needsUpdate=true;RP.wain.color.setHex(sty==='hearth'?rp.wain:rs2.wain);RP.vel.color.setHex(sty==='hearth'?rp.vel:rs2.vel);RP.chM.color.setHex(sty==='hearth'?rp.ch:rs2.ch);for(const k in RP.extra)RP.extra[k].visible=k===sty;
  RP.propSpot.clear();const tk=ROOMS[d-1](RP.propSpot);RP.propTick=typeof tk==='function'?tk:null;RP.propSpot.traverse(o=>{if(o.isMesh)o.castShadow=false});
  buildCenter(d);$('rN').innerHTML=d+'<small>December</small>';
  rcam.aspect=innerWidth/innerHeight;rcam.fov=innerWidth/innerHeight<.8?62:46;rcam.updateProjectionMatrix();
@@ -1780,7 +1780,8 @@ function drawFlakes(t){flk(t)}
  $('lchipT').textContent=chip;$('lcount').innerHTML=cnt}
 function loadShort(){const id=idFrom(location.hash);if(!id)return;rpc('get_lantern',{p_id:id}).then(L=>{if(!L){toast('This lantern could not be found. Ask for a new link.');return}applyData({to:L.to,from:L.from,days:L.days},true);loadPhotos();mode='gift';setMode('gift');refreshNames();toast(`A calendar for ${names.to}, from ${names.from}.`)}).catch(e=>toast(e.message))}
 function loadPublicDays(){if(typeof fetch!=='function')return;fetch(SUPA.url+'/rest/v1/public_days?select=day,kind,title,message,photo,link&order=day',{headers:sbH()}).then(r=>r.ok?r.json():null).then(rows=>{if(!rows||!rows.length)return;
- PUBLIC_DATA=Object.assign({},PUBLIC_DATA||{},{days:rows.map(r=>({day:r.day,kind:r.kind,title:r.title,message:r.message,photo:r.photo||'',link:r.link||''}))});
+ const JS=((window.ADVENT_DAYS||{}).days)||[];
+ PUBLIC_DATA=Object.assign({},PUBLIC_DATA||{},{days:rows.map(r=>{const g=JS[r.day-1];if(g&&g.kind==='Game'&&r.kind!=='Game')return Object.assign({day:r.day},g);return{day:r.day,kind:r.kind,title:r.title,message:r.message,photo:r.photo||'',link:r.link||''}})});
  if(mode==='public'){applyData(PUBLIC_DATA,false);loadPhotos()}}).catch(()=>{})}
 async function openEditLink(){const m=location.hash.match(/^#e=([a-z0-9]{8})\.([0-9a-f]{32,})$/i);if(!m)return;const id=m[1].toLowerCase(),key=m[2].toLowerCase();
  history.replaceState(null,'',baseUrl());

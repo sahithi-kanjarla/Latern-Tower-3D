@@ -26,7 +26,7 @@ create table public.lantern_keys(
 -- the calendar everyone sees under "Open the calendar" (edit it in the Table Editor)
 create table public.public_days(
   day int primary key check(day between 1 and 24),
-  kind text not null default 'Letter' check(kind in ('Letter','Photo','Video','Voice')),
+  kind text not null default 'Letter' check(kind in ('Letter','Photo','Video','Voice','Game')),
   title text not null default '',
   message text not null default '',
   photo text,
@@ -45,7 +45,11 @@ create policy "public calendar is readable" on public.public_days for select to 
 
 create schema if not exists private;
 create or replace function private.ip() returns text language sql stable set search_path='' as $$
-  select coalesce(nullif(trim(split_part(coalesce(current_setting('request.headers',true)::json->>'x-forwarded-for',''),',',1)),''),'unknown') $$;
+  select coalesce(
+    nullif(trim(current_setting('request.headers',true)::json->>'cf-connecting-ip'),''),
+    nullif(trim(current_setting('request.headers',true)::json->>'x-real-ip'),''),
+    nullif(trim(split_part(coalesce(current_setting('request.headers',true)::json->>'x-forwarded-for',''),',',1)),''),
+    'unknown') $$;
 create or replace function private.hash(k text) returns text language sql immutable set search_path='' as $$
   select encode(extensions.digest(k,'sha256'),'hex') $$;
 create or replace function private.rate(p_action text,p_max int,p_window interval) returns void language plpgsql security definer set search_path='' as $$
@@ -71,6 +75,8 @@ create or replace function public.create_lantern(p_key text,p_to text,p_from tex
 declare new_id text; abc text:='abcdefghjkmnpqrstuvwxyz23456789'; i int;
 begin
   if length(coalesce(p_key,''))<32 then raise exception 'Bad key'; end if;
+  if (select count(*) from public.lanterns where created_at>now()-interval '1 day')>=3000 then
+    raise exception 'The tower is very busy right now. Please try again tomorrow.'; end if;
   perform private.rate('create',15,interval '1 day');
   perform private.check_days(p_days);
   loop
